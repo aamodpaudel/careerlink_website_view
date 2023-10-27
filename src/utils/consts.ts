@@ -1,0 +1,24 @@
+export const LAYOUT = "px-4 py-6 md:px-16 2xl:px-40 ";
+export const careerlinkLogo = "./images/careerlink.png";
+export const careerlinkURL = "https://app.careerlink.ai/";
+export const starLogo = "./images/Scholars_Across_Borders.png";
+export const sdgLogo = "./images/sdg-connect.png";
+export const careerlinkVideo =
+  "https://starleaders-dev.s3.amazonaws.com/media/videos/3e1068ce8ede307bac79f695465456f6422e3399-video.mp4";
+export const PRIMARY_COLOR = "bg-pink-600";
+export const PRIMARY_TEXT_COLOR = "text-white";
+export const SECONDARY_COLOR = "bg-white";
+export const SECONDARY_TEXT_COLOR = "text-pink-600";
+export const LIGHT_BG_COLOR = "bg-pink-100";
+export const NEWSLETTER_COLOR = "bg-pink-500";
+export const IconWidth = 41;
+export const IconHeight = 38;
+export const LogoWidth = 140;
+export const LogoHeight = 30;
+export const RightBand1Color = "#FFE4F9";
+export const RightBand2Color = "#FFB1E0";
+export const RightBand3Color = "#ECD2F2";
+export const LeftBand1Color = "#ECD2F2";
+export const LeftBand2Color = "#FFB1E0";
+export const IconColor = "#DB2777"; //Hex of PRIMARY_COLOR
+export const FB_PAGE_ID = "133601643177899";
