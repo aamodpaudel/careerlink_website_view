@@ -104,7 +104,7 @@ export const TestimonialItems = [
     position: "Software Engineer",
   },
   {
-    logo: careerlinkLogo,
+    logo: sdgLogo,
     description:
       "“Careerlink platform's design and user experience has surpassed expectations in design and strategic functionality, playing a vital role in our talent acquisition and recruitment efforts.”",
     name: "Chris R. Glass",
@@ -121,18 +121,18 @@ export const NavItemsData: NavItemsType[] = [
     type: "text",
   },
   {
-    title: "Services",
-    path: "/services",
-    type: "text",
-  },
-  {
     title: "FAQ",
     path: "/faq",
     type: "text",
   },
   {
-    title: "Book a Demo",
+    title: "Contact Us",
     path: "/contact",
+    type: "text",
+  },
+  {
+    title: "Book a Demo",
+    path: "/book-a-demo",
     type: "button",
   },
 ];
