@@ -1,5 +1,10 @@
 import React, { Fragment } from "react";
 import { motion } from "framer-motion";
+import {
+  SECONDARY_TEXT_COLOR,
+  ShadowColor,
+  ShadowColorHover,
+} from "../../utils";
 
 interface CardData {
   title: string;
@@ -8,6 +13,7 @@ interface CardData {
 interface CardTextSectionProps {
   data: CardData[];
 }
+// hover:shadow-pink-200
 const CardTextSection: React.FC<CardTextSectionProps> = ({ data }) => {
   return (
     <Fragment>
@@ -20,9 +26,9 @@ const CardTextSection: React.FC<CardTextSectionProps> = ({ data }) => {
             whileInView={{ y: 0 }}
             transition={{ duration: 0.4 }}
             viewport={{ once: true, amount: 0.2 }}
-            className="flex flex-col rounded-md py-4 px-4 gap-2 my-6 shadow-xl shadow-pink-100 hover:shadow-pink-200 mx-4"
+            className={`flex flex-col rounded-md py-4 px-4 gap-2 my-6 shadow-xl ${ShadowColor} hover:${ShadowColorHover} mx-4`}
           >
-            <div className="text-xl font-medium text-pink-600">
+            <div className={`text-xl font-medium ${SECONDARY_TEXT_COLOR}`}>
               {data.title}
             </div>
             <div className="text-md text-slate-600">{data.description}</div>

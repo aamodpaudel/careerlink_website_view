@@ -2,14 +2,20 @@ import React, { Fragment } from "react";
 import { Link } from "react-router-dom";
 import { Headingtext, Button } from "../../components";
 import { Arrowdown } from "../../assets/icons";
-import { careerlinkURL, LAYOUT, SECONDARY_TEXT_COLOR } from "../../utils";
+import {
+  careerlinkURL,
+  GradientColorfrom,
+  GradientColorto,
+  LAYOUT,
+  SECONDARY_TEXT_COLOR,
+} from "../../utils";
 const Playbook: React.FC = () => {
   return (
     <Fragment>
       <div
         className={
           LAYOUT +
-          "md:mb-14 bg-gradient-to-tl from-pink-100 via-white to-pink-100 pt-16 pb-16"
+          `md:mb-14 bg-gradient-to-tl ${GradientColorfrom} via-white ${GradientColorto} pt-16 pb-16`
         }
       >
         <div className="flex flex-col items-center justify-center">
