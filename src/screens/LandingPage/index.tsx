@@ -8,12 +8,14 @@ import Newsletter from "../NewsLetter/Newsletter";
 import Organizations from "./Organizations";
 import Testimonials from "./Testimonials";
 import { FooterItemsData } from "../../utils";
+import UniqueSection from "./UniqueSection";
 
 const LandingPage: React.FC = () => {
   return (
     <Fragment>
       <HeroSection />
       <Playbook />
+      <UniqueSection />
       <Feature />
       <Journey />
       <Organizations />

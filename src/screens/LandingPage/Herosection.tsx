@@ -33,7 +33,7 @@ const HeroSection: React.FC = () => {
                   meet your people.
                 </p>
               </div>
-              <div className="md:mt-24">
+              <div className="md:mt-12 lg:mt-24">
                 <Link to={careerlinkURL} target="_blank">
                   <Button size="large">Get Started</Button>
                 </Link>

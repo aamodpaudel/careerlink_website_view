@@ -4,7 +4,7 @@ import { Headingtext, ImgTextSection } from "../../components";
 
 const Journey: React.FC = () => {
   return (
-    <div id = "journey" className={LAYOUT + "mt-20 md:mb-14 lg:mt-40"}>
+    <div id = "journey" className={LAYOUT + "mt-20 md:mb-14 lg:mt-36"}>
       <div className="flex flex-col items-center justify-center">
         <div className="text-center space-y-4 px-10 pb-12 lg:px-40">
           <Headingtext

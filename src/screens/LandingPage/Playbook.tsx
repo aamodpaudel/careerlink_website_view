@@ -1,17 +1,17 @@
 import React, { Fragment } from "react";
 import { Link } from "react-router-dom";
-import { Headingtext, Button, Strips } from "../../components";
+import { Headingtext, Button } from "../../components";
 import { Arrowdown } from "../../assets/icons";
-import {
-  careerlinkURL,
-  careerlinkVideo,
-  LAYOUT,
-  SECONDARY_TEXT_COLOR,
-} from "../../utils";
+import { careerlinkURL, LAYOUT, SECONDARY_TEXT_COLOR } from "../../utils";
 const Playbook: React.FC = () => {
   return (
     <Fragment>
-      <div className={LAYOUT + "mt-10 md:mb-14"}>
+      <div
+        className={
+          LAYOUT +
+          "py-20 md:mb-14 bg-gradient-to-tl from-pink-100 via-white to-pink-100"
+        }
+      >
         <div className="flex flex-col items-center justify-center">
           <div className="text-center space-y-4 px-10 md:px-20 lg:px-40">
             <Headingtext
@@ -34,18 +34,6 @@ const Playbook: React.FC = () => {
             </span>
           </a>
         </div>
-      </div>
-      <div className="overflow-x-clip">
-        <Strips />
-      </div>
-
-      <div className="flex flex-col items-center justify-center md:py-2">
-        <video
-          className="h-full w-full px-2 rounded-2xl md:w-8/12 md:-mt-96 z-10 xl:w-1/2 xl:mr-28"
-          controls
-        >
-          <source src={careerlinkVideo} type="video/mp4" />
-        </video>
       </div>
     </Fragment>
   );

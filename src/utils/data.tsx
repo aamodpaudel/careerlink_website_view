@@ -151,3 +151,26 @@ export const FooterItemsData: FooterItemsType[] = [
     path: "/privacy-policy",
   },
 ];
+
+export const UniqueSectionData = [
+  {
+    title: "You Are Our Focus",
+    description:
+      "Our platform is built around you as a person because we know that your success drives organizations' success.",
+  },
+  {
+    title: "Career Building Never Stops",
+    description:
+      "We understand that careers are a lifelong journey, starting early and evolving constantly.",
+  },
+  {
+    title: "Focus on Experience",
+    description:
+      "We believe in personalized experience where people learn from respected professionals in small, close-knit groups called Circles.",
+  },
+  {
+    title: "Empowering Hidden Talents",
+    description:
+      "Empowering underserved communities by providing hope, opportunities, and support to unlock their potential.",
+  },
+];
