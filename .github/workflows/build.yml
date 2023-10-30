@@ -1,8 +1,9 @@
 name: Application Build Check
 
 on:
-  pull_request:
-    branches: [master]
+  push:
+    branches:
+      - main
 
 jobs:
   build:
@@ -11,7 +12,7 @@ jobs:
 
     strategy:
       matrix:
-        node-version: [14, 16, 18]
+        node-version: [16, 18]
 
     steps:
       - name: Checkout Code
@@ -28,3 +29,12 @@ jobs:
 
       - name: Build Project
         run: yarn run build
+
+      - name: Slack Notification
+        uses: rtCamp/action-slack-notify@v2
+        env:
+          SLACK_WEBHOOK: ${{ secrets.SLACK_WEBHOOK }}
+          SLACK_CHANNEL: ci-cd
+          SLACK_COLOR: ${{ job.status }}
+          SLACK_ICON: https://starleaders.io/wp-content/uploads/elementor/thumbs/StarLeader-logo-pixabay1-pucdbcg3j5jbhu2czgsx1ftzclzofk6zdzou679l6c.jpg?size=48
+          SLACK_USERNAME: careerlink-website-bot
