@@ -9,7 +9,7 @@ const Playbook: React.FC = () => {
       <div
         className={
           LAYOUT +
-          "py-20 md:mb-14 bg-gradient-to-tl from-pink-100 via-white to-pink-100"
+          "md:mb-14 bg-gradient-to-tl from-pink-100 via-white to-pink-100 pt-16 pb-16"
         }
       >
         <div className="flex flex-col items-center justify-center">

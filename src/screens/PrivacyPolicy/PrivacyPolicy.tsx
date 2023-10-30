@@ -1,4 +1,5 @@
 import React from "react";
+import { LogoIcon } from "../../assets/icons";
 import { LAYOUT } from "../../utils";
 
 const headingH1class = "text-4xl md:text-5xl font-bold";
@@ -8,6 +9,9 @@ const headingH4class = "text-xl md:text-2xl font-bold";
 const PrivacyPolicy: React.FC = () => {
   return (
     <>
+      <div className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-10">
+        <LogoIcon />
+      </div>
       <div className={LAYOUT + "md:mt-20"}>
         <h1 className={headingH1class}>Privacy Policy</h1>
         <p className="mt-4">Last updated: October 25, 2023</p>
@@ -529,14 +533,16 @@ const PrivacyPolicy: React.FC = () => {
         <ul className="list-disc">
           <li className="ml-16">Comply with a legal obligation</li>
           <br />
-          <li className="ml-16">Protect and defend the rights or property of the Company</li>
+          <li className="ml-16">
+            Protect and defend the rights or property of the Company
+          </li>
           <br />
           <li className="ml-16">
             Prevent or investigate possible wrongdoing in connection with the
             Service
           </li>
           <br />
-          <li className="ml-16"> 
+          <li className="ml-16">
             Protect the personal safety of Users of the Service or the public
           </li>
           <br />
