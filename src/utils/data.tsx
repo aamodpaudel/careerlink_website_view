@@ -128,13 +128,8 @@ export const NavItemsData: NavItemsType[] = [
   {
     title: "Contact Us",
     path: "/contact",
-    type: "text",
-  },
-  {
-    title: "Book a Demo",
-    path: "/book-a-demo",
     type: "button",
-  },
+  }
 ];
 
 export const FooterItemsData: FooterItemsType[] = [
@@ -171,6 +166,6 @@ export const UniqueSectionData = [
   {
     title: "Empowering Hidden Talents",
     description:
-      "Empowering underserved communities by providing hope, opportunities, and support to unlock their potential.",
+      "We empower underserved communities by providing hope, opportunities, and support to unlock their potential.",
   },
 ];
