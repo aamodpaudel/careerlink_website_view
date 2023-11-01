@@ -28,7 +28,7 @@ const Playbook: React.FC = () => {
         </div>
         <div className="lg:flex-1 space-x-8 mt-12 text-center px-4">
           <Link to={careerlinkURL} target="_blank">
-            <Button size="large">Take CareerGPT</Button>
+            <Button size="large">Try CareerGPS</Button>
           </Link>
           <a
             className={`cursor-pointer py-3 px-12 text-xl ${SECONDARY_TEXT_COLOR} rounded-lg inline-flex mt-8 scroll-smooth`}
