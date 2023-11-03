@@ -7,8 +7,12 @@ import Jobmatching from "./Jobmatching";
 import Network from "./Network";
 import Resource from "./Resource";
 import Arrowdown from "./Arrowdown";
+import LeftArrow from "./LeftArrow";
+import RightArrow from "./RightArrow";
 import LogoColor from "./LogoColor";
 import LogoBW from "./LogoBW";
+import Minus from "./Minus";
+import Plus from "./Plus";
 import RightBand1 from "./RightBand1";
 import RightBand2 from "./RightBand2";
 import RightBand3 from "./RightBand3";
@@ -36,4 +40,8 @@ export {
   LeftBand2,
   LogoIcon,
   Pattern,
+  Minus,
+  Plus,
+  LeftArrow,
+  RightArrow,
 };

@@ -9,3 +9,5 @@ export * from "./Strips";
 export * from "./Spinner";
 export * from "./ScrollToTop";
 export * from "./Chat";
+export * from "./Accordion";
+export * from "./Pagination"

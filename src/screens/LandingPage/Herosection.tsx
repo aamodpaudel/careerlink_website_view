@@ -7,7 +7,10 @@ import { LAYOUT, careerlinkURL } from "../../utils";
 const HeroSection: React.FC = () => {
   return (
     <Fragment>
-      <div className="md:mt-20 w-full min-h-screen bg-[url('../public/images/hero-bg.png')] bg-no-repeat bg-cover bg-center">
+      <div
+        className="md:mt-20 w-full min-h-screen bg-[url('../public/images/hero-bg.png')] bg-no-repeat bg-cover bg-center"
+        rel="preload"
+      >
         <div className="w-full min-h-screen backdrop-blur-[4px] bg-black bg-opacity-20">
           <div className={LAYOUT}>
             <motion.div

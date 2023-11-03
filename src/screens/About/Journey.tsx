@@ -11,7 +11,7 @@ const Journey: React.FC = () => {
         <div className="flex flex-row justify-between">
           <div className="flex flex-col md:mt-8">
             <span className="text-white text-2xl font-bold md:text-3xl lg:text-4xl lg:py-4 xl:text-5xl">
-              Start your journey today.
+              Start Your Journey Today.
             </span>
             <span className="text-white text-md lg:text-xl lg:w-10/12 py-2">
               We invite you to join us on this journey, to explore uncharted

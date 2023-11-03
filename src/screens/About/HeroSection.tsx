@@ -47,7 +47,10 @@ const HeroSection: React.FC = () => {
             unique.
           </div>
         </motion.div>
-        <div className="col-span-4 bg-[url('../public/images/about-hero.png')] bg-no-repeat bg-cover bg-center w-full min-h-[75vh]"></div>
+        <div
+          className="col-span-4 bg-[url('../public/images/about-hero.png')] bg-no-repeat bg-cover bg-center w-full min-h-[75vh]"
+          rel="preload"
+        ></div>
         <div className="col-span-1 bg-pink-600 "></div>
       </div>
     </Fragment>

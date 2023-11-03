@@ -191,3 +191,74 @@ export const AboutPageBodyData = [
       "We envision a world where CareerLink is synonymous with career building. When you think about advancing your career, we want you to think about us. We're here to make the journey less daunting, and success more achievable. Your career is our mission, and we're here to help you reach your dreams.",
   },
 ];
+export const FAQData = [
+  {
+    id: 1,
+    question: "What is CareerLink, and why should I use it?",
+    answer:
+      "CareerLink is a revolutionary platform designed to empower individuals in building their careers on their own terms. We believe that your success drives organizational success. Whether you're just starting your career or looking to enhance it, CareerLink provides the community, tools, and support you need for a better way to build your career.",
+  },
+  {
+    id: 2,
+    question:
+      "What sets CareerLink apart from other career development platforms?",
+    answer:
+      "CareerLink stands out for its focus on personalization, community, and continuous learning. We offer a Career GPS tool that provides personalized career guidance, microcommunities for project-based learning, 360º feedback from peers and mentors, and AI-powered insights. Unlike traditional platforms like LinkedIn, we are here to help you truly build your career, not just network.",
+  },
+  {
+    id: 3,
+    question: "How does the Career GPS tool work, and how can it benefit me?",
+    answer:
+      "Our Career GPS tool assesses your unique career goals and provides you with a personalized career playbook to help you achieve them. It's like having a GPS for your career, guiding you every step of the way to success.",
+  },
+  {
+    id: 4,
+    question: "Tell me more about these 'Circles' you mentioned.",
+    answer:
+      "Circles are small, close-knit groups of individuals working on similar projects or sharing common interests. They offer practical, project-based learning and allow you to build a portfolio with real-world relevance. Joining Circles is a great way to collaborate and network with like-minded professionals.",
+  },
+  {
+    id: 5,
+    question: "How can I get feedback and guidance on CareerLink?",
+    answer:
+      "You can get feedback and support from your peers and mentors within our community. Our platform is built around the idea that success is a collective effort, and we're here to facilitate that by connecting you with individuals who are invested in your success.",
+  },
+  {
+    id: 6,
+    question: "Is CareerLink limited to specific industries or professions?",
+    answer:
+      "Absolutely not! CareerLink is open to professionals from all industries and backgrounds. Our goal is to empower individuals from diverse fields, as we believe that every career journey is unique and deserves support.",
+  },
+  {
+    id: 7,
+    question:
+      "Is CareerLink suitable for both job seekers and experienced professionals?",
+    answer:
+      "CareerLink caters to professionals at every stage of their careers. Whether you're a recent graduate or an experienced executive, our platform offers tools and resources to help you advance and enhance your career.",
+  },
+  {
+    id: 8,
+    question: "How does CareerLink empower underserved communities?",
+    answer:
+      "We are committed to providing hope, opportunities, and support to unlock the potential of underserved communities. We offer resources, mentorship, and a platform for individuals from all backgrounds to thrive.",
+  },
+  {
+    id: 9,
+    question: "How can organizations benefit from CareerLink?",
+    answer:
+      "CareerLink also supports visionary companies in pioneering the future of their industries. We offer opportunities for organizations to engage with and support their employees' career development, ultimately contributing to their success.",
+  },
+  {
+    id: 10,
+    question:
+      "Is CareerLink a free platform, or are there subscription fees involved?",
+    answer:
+      "While some features on CareerLink may be available for free, we also offer premium subscription options with additional benefits. You can check our website or contact our support team for specific pricing details.",
+  },
+  {
+    id: 11,
+    question: "Where can I sign up for CareerLink and get more information?",
+    answer:
+      "You can sign up for CareerLink and find detailed information on our features and offerings by visiting our official website. Additionally, you can subscribe to our newsletter to receive the latest product news and updates. Rest assured, we prioritize your data privacy; you can read our privacy policy for more information.",
+  },
+];
