@@ -26,3 +26,5 @@ export const GradientColorfrom = "from-pink-100";
 export const GradientColorto = "to-pink-100";
 export const IconColor = "#DB2777"; //Hex of PRIMARY_COLOR
 export const FB_PAGE_ID = "133601643177899";
+export const MaxWords = 250; // Max number of words in the text area
+export const BoldShadowColor = "shadow-pink-300";

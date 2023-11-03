@@ -15,6 +15,7 @@ import RightBand3 from "./RightBand3";
 import LeftBand1 from "./LeftBand1";
 import LeftBand2 from "./LeftBand2";
 import LogoIcon from "./LogoIcon";
+import { Pattern } from "./Pattern";
 
 export {
   Cross,
@@ -34,4 +35,5 @@ export {
   LeftBand1,
   LeftBand2,
   LogoIcon,
+  Pattern,
 };

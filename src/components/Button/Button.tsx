@@ -6,12 +6,15 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   size?: "small" | "medium" | "large";
   variant?: "primary" | "secondary";
   color?: string;
+  type?: "button" | "submit" | "reset";
+  onSubmit?: () => void;
 }
 
 const Button: React.FC<ButtonProps> = ({
   size = "medium",
   variant = "primary",
   color = `${PRIMARY_COLOR} text-white`,
+  type = "button",
   ...props
 }) => {
   const [isPressed, setIsPressed] = useState(false);
@@ -44,6 +47,8 @@ const Button: React.FC<ButtonProps> = ({
       onClick={handleButtonClick}
       whileHover={{ scale: 1.05 }}
       whileTap={{ scale: 0.95 }}
+      type={type}
+      onSubmit={props.onSubmit}
     >
       {props.children}
     </motion.button>
