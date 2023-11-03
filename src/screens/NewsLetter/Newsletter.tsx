@@ -26,17 +26,13 @@ const Newsletter: React.FC = () => {
     },
   });
   return (
-    <div
-      className={
-        LAYOUT + `${NEWSLETTER_COLOR} h-48 md:h-64 lg:h-96 opacity-80 mt-4`
-      }
-    >
+    <div className={LAYOUT + `${NEWSLETTER_COLOR} opacity-80 mt-4`}>
       <div className="flex flex-row justify-between">
         <div className="flex flex-col md:mt-8">
-          <span className="text-white text-xl font-semibold md:text-3xl lg:text-4xl lg:py-4 xl:text-5xl">
+          <span className="text-white text-xl font-bold md:text-3xl lg:text-4xl lg:py-4 xl:text-5xl">
             Want product news and updates?
           </span>
-          <span className="text-white text-xl font-semibold md:text-3xl lg:text-4xl xl:text-5xl">
+          <span className="text-white text-xl font-bold md:text-3xl lg:text-4xl xl:text-5xl">
             Sign up for our newsletter.
           </span>
           <div className="mt-2 lg:mt-12">

@@ -16,7 +16,7 @@ const HeroSection: React.FC = () => {
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 1 }}
             >
-              <div className="text-white font-semibold text-[3rem] md:text-[4rem] w-full 2xl:w-4/12 leading-[4rem] md:leading-[5rem]">
+              <div className="text-white font-bold text-[3rem] md:text-[4rem] w-full 2xl:w-4/12 leading-[4rem] md:leading-[5rem]">
                 <span>
                   Build your <br /> career on your <br />
                   own terms.

@@ -30,7 +30,7 @@ const IconSection: React.FC<iconSectionProps> = (props) => {
               <div className="flex flex-row justify-center mb-6">
                 {data.icon}
               </div>
-              <h1 className="text-xl font-medium mb-2 break-normal">
+              <h1 className="text-xl font-semibold mb-2 break-normal">
                 {data.title}
               </h1>
               <p className="break-normal">{data.description}</p>

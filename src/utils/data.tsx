@@ -48,7 +48,7 @@ export const featuresList = [
   },
   {
     icon: <Career />,
-    title: "Job 360º Feedback and Guidance",
+    title: "360º Feedback and Guidance",
     description: "Get feedback from peers and mentors in our community",
   },
   {
@@ -129,7 +129,7 @@ export const NavItemsData: NavItemsType[] = [
     title: "Contact Us",
     path: "/contact",
     type: "button",
-  }
+  },
 ];
 
 export const FooterItemsData: FooterItemsType[] = [
@@ -167,5 +167,27 @@ export const UniqueSectionData = [
     title: "Empowering Hidden Talents",
     description:
       "We empower underserved communities by providing hope, opportunities, and support to unlock their potential.",
+  },
+];
+
+export const AboutPageBodyData = [
+  {
+    title: "Our Stories",
+    subTitle: "“Embark on a Journey Through the Rich Tapestry of Our Stories”",
+    description:
+      "CareerLink is our answer to that yearning for guidance. Our mission is to empower students and early to mid-career professionals to build their careers from the very start. We don't just connect you; we provide the tools, wisdom, and connections needed to illuminate your career path.",
+  },
+  {
+    title: "Our Vision",
+    subTitle:
+      "“Unveiling Our Vision: Illuminating the Path to Shape a Brighter Tomorrow”",
+    description:
+      "CareerLink is more than just a technology platform. It has been created from our passion to completely transform the career building process by focusing on individuals and their experience. We've been in your shoes, faced the early career crossroads, and wished we had a guiding star. Those moments of uncertainty, missed opportunities, and late realizations have inspired us. We've had those late-night conversations with countless professionals, and they all echoed the same sentiments - a small nudge, an early insight, a guiding hand would have made all the difference.",
+  },
+  {
+    title: "Our Mission",
+    subTitle: "“Embracing Our Mission: Empowering Change and Inspiring Impact”",
+    description:
+      "We envision a world where CareerLink is synonymous with career building. When you think about advancing your career, we want you to think about us. We're here to make the journey less daunting, and success more achievable. Your career is our mission, and we're here to help you reach your dreams.",
   },
 ];
