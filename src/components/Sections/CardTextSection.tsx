@@ -28,7 +28,7 @@ const CardTextSection: React.FC<CardTextSectionProps> = ({ data }) => {
             viewport={{ once: true, amount: 0.2 }}
             className={`flex flex-col rounded-md py-4 px-4 gap-2 my-6 shadow-xl ${ShadowColor} hover:${ShadowColorHover} mx-4`}
           >
-            <div className={`text-xl font-medium ${SECONDARY_TEXT_COLOR}`}>
+            <div className={`text-xl font-semibold ${SECONDARY_TEXT_COLOR}`}>
               {data.title}
             </div>
             <div className="text-md text-slate-600">{data.description}</div>

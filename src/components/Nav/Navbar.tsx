@@ -28,8 +28,8 @@ const Navbar: React.FC<NavbarProps> = ({ NavItems }) => {
         key={index}
         className={({ isActive }) =>
           isActive
-            ? `${SECONDARY_TEXT_COLOR} px-6 py-2 rounded-md font-medium`
-            : `hover:${SECONDARY_TEXT_COLOR} px-6 py-2 rounded-md font-medium`
+            ? `${SECONDARY_TEXT_COLOR} px-6 py-2 rounded-md font-semibold`
+            : `hover:${SECONDARY_TEXT_COLOR} px-6 py-2 rounded-md font-semibold`
         }
       >
         {item.title}

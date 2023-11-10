@@ -7,7 +7,10 @@ import { LAYOUT, careerlinkURL } from "../../utils";
 const HeroSection: React.FC = () => {
   return (
     <Fragment>
-      <div className="md:mt-20 w-full min-h-screen bg-[url('../public/images/hero-bg.png')] bg-no-repeat bg-cover bg-center">
+      <div
+        className="md:mt-20 w-full min-h-screen bg-[url('../public/images/hero-bg.png')] bg-no-repeat bg-cover bg-center"
+        rel="preload"
+      >
         <div className="w-full min-h-screen backdrop-blur-[4px] bg-black bg-opacity-20">
           <div className={LAYOUT}>
             <motion.div
@@ -16,7 +19,7 @@ const HeroSection: React.FC = () => {
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 1 }}
             >
-              <div className="text-white font-semibold text-[3rem] md:text-[4rem] w-full 2xl:w-4/12 leading-[4rem] md:leading-[5rem]">
+              <div className="text-white font-bold text-[3rem] md:text-[4rem] w-full 2xl:w-4/12 leading-[4rem] md:leading-[5rem]">
                 <span>
                   Build your <br /> career on your <br />
                   own terms.

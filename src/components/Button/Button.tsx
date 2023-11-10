@@ -20,9 +20,9 @@ const Button: React.FC<ButtonProps> = ({
   const [isPressed, setIsPressed] = useState(false);
 
   const sizeClasses = {
-    small: "h-10 px-3 py-2 text-base rounded-lg",
-    medium: "h-12 px-5 py-2 text-base rounded-md font-medium",
-    large: "px-16 py-3 text-xl rounded-md font-medium",
+    small: "h-10 px-3 py-2 text-base rounded-lg font-medium",
+    medium: "h-12 px-5 py-2 text-base rounded-md font-semibold",
+    large: "px-16 py-3 text-xl rounded-md font-semibold",
   }[size];
   const variantClasses = {
     primary: color,

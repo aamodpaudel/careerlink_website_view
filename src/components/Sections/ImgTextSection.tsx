@@ -44,7 +44,7 @@ const ImgTextSection: React.FC<ImgTextSectionProps> = (props) => {
           />
           <div className="flex flex-col items-start">
             <div
-              className={`text-3xl xl:text-5xl font-medium ${SECONDARY_TEXT_COLOR} p-4`}
+              className={`text-3xl xl:text-5xl font-semibold ${SECONDARY_TEXT_COLOR} p-4`}
             >
               {data.title}
             </div>

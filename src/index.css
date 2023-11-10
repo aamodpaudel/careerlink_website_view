@@ -32,5 +32,6 @@ body::-webkit-scrollbar-thumb {
 @layer base {
   html {
     @apply scroll-smooth;
+    @apply font-inter
   }
 }

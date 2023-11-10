@@ -8,7 +8,7 @@ interface TextInputProps {
   errorMessage?: string;
   isTouched?: boolean;
   required?: boolean;
-  onChange?: ChangeEventHandler;
+  onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
   value?: string;
   onBlur?: (e: ChangeEvent<HTMLInputElement>) => void;
   type?: string;

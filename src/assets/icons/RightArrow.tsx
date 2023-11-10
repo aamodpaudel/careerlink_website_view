@@ -1,0 +1,23 @@
+import React from "react";
+
+const RightArrow: React.FC = () => {
+  return (
+    <svg
+      width="9"
+      height="14"
+      viewBox="0 0 9 14"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M1.5 1.1665L7.33333 6.99984L1.5 12.8332"
+        stroke="#94A3B8"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+};
+
+export default RightArrow;
