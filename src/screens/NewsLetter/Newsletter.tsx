@@ -69,7 +69,7 @@ const Newsletter: React.FC = () => {
             </div>
           </div>
         </div>
-        <div className="hidden lg:block lg:-mt-3">
+        <div className="hidden lg:block">
           <LogoIcon />
         </div>
       </div>

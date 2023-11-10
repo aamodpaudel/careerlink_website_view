@@ -62,7 +62,7 @@ const FAQPage: React.FC = () => {
             onChange={handleSearch}
             placeholder="Search..."
           />
-          <Button>Search</Button>
+          <Button className="mt-1">Search</Button>
         </div>
         {currentItems.length != 0 ? (
           currentItems.map((data, index) => (

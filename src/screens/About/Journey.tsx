@@ -29,7 +29,7 @@ const Journey: React.FC = () => {
               </Button>
             </Link>
           </div>
-          <div className="hidden lg:block lg:-mt-3">
+          <div className="hidden lg:block">
             <LogoIcon/>
           </div>
         </div>
