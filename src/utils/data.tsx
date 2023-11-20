@@ -79,7 +79,7 @@ export const TestimonialItems = [
   {
     logo: starLogo,
     description:
-      "“Career Link has revolutionized the way we connect with top talent. Its innovative tools and vast network have elevated our recruitment efforts to new heights.”",
+      "“Careerlink has revolutionized the way we connect with top talent. Its innovative tools and vast network have elevated our recruitment efforts to new heights.”",
     name: "Natalie I. Cruz",
     profilePicture:
       "https://i0.wp.com/starscholars.org/wp-content/uploads/2022/06/Professional-pic.jpg?resize=150%2C150&ssl=1",
@@ -97,7 +97,7 @@ export const TestimonialItems = [
   {
     logo: careerlinkLogo,
     description:
-      "“I can't thank Career Link enough for helping me find my dream job. The platform's search filters, AMA and personalized job recommendations were spot on!.”",
+      "“I can't thank Careerlink enough for helping me find my dream job. The platform's search filters, AMA and personalized job recommendations were spot on!.”",
     name: "Arpan Pokharel",
     profilePicture:
       "https://avatars.githubusercontent.com/u/59884329?s=400&u=be7fbe30d706a0cc1f455c125d00f61ef4bbe97c&v=4",
