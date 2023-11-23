@@ -6,23 +6,25 @@ import { LogoIcon } from "../../assets/icons";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import { toast } from "react-toastify";
+import { NewsletterDataType } from "../../types";
+import { subscribeNewsletter } from "../../services/api/postService";
 
-interface NewsletterFormValues {
-  email: string;
-}
 const NewsletterSchema = Yup.object().shape({
   email: Yup.string().required("Email is required").email(),
 });
 const Newsletter: React.FC = () => {
-  const newsletterForm = useFormik<NewsletterFormValues>({
+  const newsletterForm = useFormik<NewsletterDataType>({
     initialValues: {
       email: "",
     },
     validationSchema: NewsletterSchema,
     onSubmit: (values) => {
-      toast.success("Newsletter subscribed successfully");
       newsletterForm.resetForm();
-      console.log(values);
+      toast.promise(subscribeNewsletter(values), {
+        pending: "Subscribing...",
+        success: "Newsletter Subscribed successfully",
+        error: "You have already subscribed",
+      });
     },
   });
   return (

@@ -29,3 +29,12 @@ export interface IconProps {
 export interface BandProps {
   color?: string;
 }
+
+export type ContactDataType = {
+  name: string;
+  email: string;
+  message: string;
+};
+export type NewsletterDataType = {
+  email: string;
+};

@@ -12,12 +12,9 @@ import {
 import { Button, Headingtext, TextArea, Textfield } from "../../components";
 import { Pattern } from "../../assets/icons";
 import { useFormik } from "formik";
+import { submitContactForm } from "../../services/api/postService";
+import { ContactDataType } from "../../types";
 
-interface ContactFormValues {
-  name: string;
-  email: string;
-  message: string;
-}
 const contactSchema = Yup.object().shape({
   name: Yup.string()
     .required("Name is required")
@@ -38,7 +35,7 @@ const contactSchema = Yup.object().shape({
     ),
 });
 const Contact: React.FC = () => {
-  const contactForm = useFormik<ContactFormValues>({
+  const contactForm = useFormik<ContactDataType>({
     initialValues: {
       name: "",
       email: "",
@@ -46,9 +43,12 @@ const Contact: React.FC = () => {
     },
     validationSchema: contactSchema,
     onSubmit: (values) => {
-      toast.success("Message sent successfully");
       contactForm.resetForm();
-      console.log(values);
+      toast.promise(submitContactForm(values), {
+        pending: "Sending...",
+        success: "Message sent successfully",
+        error: "Failed to send message",
+      });
     },
   });
   return (
