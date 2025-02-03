@@ -1,6 +1,6 @@
 export const LAYOUT = "px-4 py-6 md:px-16 2xl:px-40 ";
 export const careerlinkLogo = "./images/careerlink.png";
-export const careerlinkURL = "https://app.careerlink.ai/";
+export const careerlinkURL = "https://careerlink.ai/";
 export const starLogo = "./images/Scholars_Across_Borders.png";
 export const sdgLogo = "./images/sdg-connect.png";
 export const careerlinkVideo =
