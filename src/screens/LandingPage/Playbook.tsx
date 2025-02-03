@@ -27,7 +27,7 @@ const Playbook: React.FC = () => {
           </div>
         </div>
         <div className="lg:flex-1 space-x-8 mt-12 text-center px-4">
-          <Link to={careerlinkURL} target="_blank">
+          <Link to={careerlinkURL + "careergps"} target="_blank">
             <Button size="large">Try CareerGPS</Button>
           </Link>
           <a
