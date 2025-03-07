@@ -14,7 +14,7 @@ export default function CareerChargePromo() {
           Join 50,000+ professionals using Careerlink to take the next big step.
         </p>
         <div className="mt-10">
-          <Link href="https://community.careerlink.ai/careergps">
+          <Link href="https://gps.careerlink.ai/careergps">
             <Button
               size="lg"
               className="mt-6 bg-pink-600 hover:bg-pink-700 text-lg hover:cursor-pointer h-14 w-full md:w-auto"

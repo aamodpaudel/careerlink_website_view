@@ -1,6 +1,10 @@
-import ImgMarquee from "@/components/imgMarquee";
+import ImgGallery from "@/components/imgGallery";
 import React from "react";
 export const orgImages = [
+  {
+    src: "/images/cosmic.png",
+    alt: "sdg",
+  },
   {
     src: "/images/star.png",
     alt: "star",
@@ -8,10 +12,6 @@ export const orgImages = [
   {
     src: "/images/ioe.png",
     alt: "ioe",
-  },
-  {
-    src: "/images/cosmic.png",
-    alt: "sdg",
   },
 ];
 export default function OrganizationSection() {
@@ -27,7 +27,7 @@ export default function OrganizationSection() {
           industries
         </p>
         <div className="flex items-center justify-center">
-          <ImgMarquee images={orgImages} />
+          <ImgGallery images={orgImages} />
         </div>
       </div>
     </section>
