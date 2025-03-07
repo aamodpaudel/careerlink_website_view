@@ -80,7 +80,7 @@ export default function Communities() {
 
             <div className="px-6 pb-6 mt-auto">
               <Button
-                className="w-full bg-pink-500 hover:bg-pink-600 text-white"
+                className="w-full bg-pink-600 hover:bg-pink-700 text-white"
                 asChild
               >
                 <Link
@@ -137,7 +137,7 @@ export default function Communities() {
 
             <div className="px-6 pb-6 mt-auto">
               <Button
-                className="w-full bg-pink-500 hover:bg-pink-600 text-white"
+                className="w-full bg-pink-600 hover:bg-pink-700 text-white"
                 asChild
               >
                 <Link
@@ -211,7 +211,7 @@ export default function Communities() {
             <div className="px-6 pb-6 mt-auto">
               {selectedOrg ? (
                 <Button
-                  className="w-full bg-pink-500 hover:bg-pink-600 text-white"
+                  className="w-full bg-pink-600 hover:bg-pink-700 text-white"
                   onClick={() => window.open(selectedOrg, "_blank")}
                 >
                   <ExternalLink className="mr-2 h-4 w-4" />
