@@ -150,7 +150,7 @@ export default function UniqueValues() {
             ))}
           </motion.div>
           <motion.div
-            className="relative h-[500px] rounded-2xl overflow-hidden shadow-2xl hidden lg:block"
+            className="relative h-[500px] rounded-2xl overflow-hidden shadow-2xl  lg:block"
             initial={{ opacity: 0, x: 30 }}
             animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 30 }}
             transition={{ duration: 0.6, delay: 0.4 }}
