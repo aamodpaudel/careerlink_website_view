@@ -8,12 +8,15 @@ import {
   Heart,
   ArrowRight,
 } from "lucide-react";
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { cn } from "@/lib/utils";
 import Image from "next/image";
+import { motion, useInView } from "framer-motion";
 
 export default function UniqueValues() {
   const [activeValue, setActiveValue] = useState(0);
+  const sectionRef = useRef(null);
+  const isInView = useInView(sectionRef, { once: true, amount: 0.2 });
 
   const values = [
     {
@@ -87,9 +90,14 @@ export default function UniqueValues() {
   ];
 
   return (
-    <section className="md:py-20 px-4 md:px-6">
+    <section className="md:py-20 px-4 md:px-6" ref={sectionRef}>
       <div className="container mx-auto max-w-6xl">
-        <div className="md:text-center mb-16">
+        <motion.div
+          className="md:text-center mb-16"
+          initial={{ opacity: 0, y: 20 }}
+          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+          transition={{ duration: 0.5 }}
+        >
           <h2 className="text-4xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none md:p-2">
             We are <span className="text-pink-600">Unique!</span>
           </h2>
@@ -97,10 +105,15 @@ export default function UniqueValues() {
             Unlike other social networking tools, our platform is guided from
             core values
           </p>
-        </div>
+        </motion.div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
-          <div className="space-y-4">
+          <motion.div
+            className="space-y-4"
+            initial={{ opacity: 0, y: 30 }}
+            animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+          >
             {values.map((value, index) => (
               <div
                 key={index}
@@ -135,8 +148,13 @@ export default function UniqueValues() {
                 </div>
               </div>
             ))}
-          </div>
-          <div className="relative h-[500px] rounded-2xl overflow-hidden shadow-2xl hidden lg:block">
+          </motion.div>
+          <motion.div
+            className="relative h-[500px] rounded-2xl overflow-hidden shadow-2xl hidden lg:block"
+            initial={{ opacity: 0, x: 30 }}
+            animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 30 }}
+            transition={{ duration: 0.6, delay: 0.4 }}
+          >
             <div
               className={cn(
                 "absolute inset-0 transition-all duration-500 opacity-80",
@@ -175,7 +193,7 @@ export default function UniqueValues() {
                 </ul>
               </div>
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>
