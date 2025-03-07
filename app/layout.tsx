@@ -10,7 +10,7 @@ const manRope = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "Careerlink - Build your career on your own terms",
+  title: "Careerlink - Your Career Journey Starts Here",
   description:
     "Connect with the community, tools, and support you need for a better way to build your career. If the traditional path doesn't fit who you are, it's time to meet your people.",
   openGraph: {

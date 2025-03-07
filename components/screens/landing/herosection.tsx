@@ -152,7 +152,7 @@ export default function Herosection() {
               </motion.div>
             </div>
 
-            <div className="-z-20 relative h-[300px] md:h-[600px] scale-[0.5] lg:scale-95 order-first lg:order-last">
+            <div className="-z-20 relative h-[300px] md:h-[600px] scale-95 order-first lg:order-last">
               <motion.div
                 className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-5/12 w-[750px] h-[750px] rounded-full bg-gradient-to-b from-pink-100 to-white opacity-80"
                 initial="hidden"
