@@ -29,7 +29,7 @@ function FeatureCard({ icon, title, description, features }: FeatureCardProps) {
             </li>
           ))}
         </ul>
-        <Link href="https://community.careerlink.ai/careergps">
+        <Link href="https://gps.careerlink.ai/careergps">
           <Button
             size="lg"
             className="bg-emerald-600 hover:bg-emerald-700 text-white text-md hover:cursor-pointer w-full md:w-auto "

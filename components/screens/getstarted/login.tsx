@@ -79,7 +79,7 @@ export default function Login() {
               asChild
             >
               <a
-                href="https://community.careerlink.ai/login"
+                href="https://gps.careerlink.ai/login"
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -130,7 +130,7 @@ export default function Login() {
               asChild
             >
               <a
-                href="https://community.careerlink.ai/signup"
+                href="https://gps.careerlink.ai/signup"
                 target="_blank"
                 rel="noopener noreferrer"
               >

@@ -38,7 +38,7 @@ export default function HeroSection() {
             using CareerGPS
           </p>
         </div>
-        <Link href="https://community.careerlink.ai/careergps">
+        <Link href="https://gps.careerlink.ai/careergps">
           <Button
             size="lg"
             className="mt-6 bg-pink-600 hover:bg-pink-700 text-lg hover:cursor-pointer h-14 w-full md:w-auto"
