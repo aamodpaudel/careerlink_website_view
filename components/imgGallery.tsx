@@ -18,7 +18,7 @@ const ImgGallery: React.FC<ImagePropsType> = ({ images }) => {
           <Image
             src={image.src}
             alt={image.alt}
-            className="w-auto h-10 md:h-12"
+            className="w-auto h-10 md:h-13"
             width={300}
             height={200}
           />

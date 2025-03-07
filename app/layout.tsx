@@ -32,16 +32,18 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body
-        className={
-          manRope.className +
-          " w-screen h-screen max-w-[1680px] mx-auto px-4 md:px-8 lg:px-16 overflow-x-hidden"
-        }
-      >
-        <Navbar />
-        {children}
-        <Toaster />
-        <Footer />
+      <body>
+        <div
+          className={
+            manRope.className +
+            " w-screen h-screen max-w-[1680px] mx-auto px-4 md:px-8 lg:px-16"
+          }
+        >
+          <Navbar />
+          {children}
+          <Toaster />
+          <Footer />
+        </div>
       </body>
     </html>
   );
