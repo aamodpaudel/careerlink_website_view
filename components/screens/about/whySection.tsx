@@ -10,7 +10,7 @@ export default function WhySection() {
           <Heart className="text-pink-600 h-10 w-10 animate-bounce" />
         </div>
         <h1 className="text-4xl md:text-5xl font-extrabold leading-tight tracking-tighter max-w-2xl">
-          Why We Started <span className="text-pink-600">CareerLink</span>?
+          Why We Started <span className="text-pink-600">Careerlink</span>?
         </h1>
         <p className="text-lg md:text-xl text-gray-600 mt-4">
           A Journey We All Share
@@ -49,7 +49,7 @@ export default function WhySection() {
             <p className="pl-4 font-medium text-foreground">
               I experienced this challenge at every stage of my journey—and I
               wasn&apos;`t alone. That&apos;s why I created{" "}
-              <span className="text-pink-600 font-semibold">CareerLink</span>: a
+              <span className="text-pink-600 font-semibold">Careerlink</span>: a
               platform where everyone, regardless of background, can access
               mentorship, clear guidance, and the right opportunities to
               succeed.
