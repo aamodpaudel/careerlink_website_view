@@ -2,16 +2,16 @@ import ImgGallery from "@/components/imgGallery";
 import React from "react";
 export const orgImages = [
   {
-    src: "/images/ioe.png",
-    alt: "ioe",
+    src: "/images/cosmic.png",
+    alt: "sdg",
   },
   {
     src: "/images/star.png",
     alt: "star",
   },
   {
-    src: "/images/cosmic.png",
-    alt: "sdg",
+    src: "/images/ioe.png",
+    alt: "ioe",
   },
 ];
 export default function OrganizationSection() {

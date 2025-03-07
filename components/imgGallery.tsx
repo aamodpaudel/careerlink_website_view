@@ -12,14 +12,14 @@ interface ImageType {
 
 const ImgGallery: React.FC<ImagePropsType> = ({ images }) => {
   return (
-    <div className="grid grid-cols-2 sm:grid-cols-3 gap-8 p-4">
+    <div className="flex items-center md:justify-center gap-8 flex-wrap pt-4">
       {images.map((image, index) => (
-        <div key={index} className="flex justify-center items-center">
+        <div key={index} className="">
           <Image
             src={image.src}
             alt={image.alt}
-            className="w-full"
-            width={250}
+            className="w-auto h-10 md:h-12"
+            width={300}
             height={200}
           />
         </div>
