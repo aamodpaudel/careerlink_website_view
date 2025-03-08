@@ -86,7 +86,7 @@ const solutions = [
 
 export function SolutionsSection() {
   return (
-    <section className="py-24 md:py-32 relative overflow-hidden bg-gradient-to-b from-pink-50 to-white">
+    <section className="py-24 md:py-32 relative overflow-hidden bg-pink-50 rounded-2xl">
       <div className="container mx-auto px-4 md:px-6 relative z-10">
         <motion.div
           className="text-center mb-20"
@@ -118,11 +118,11 @@ export function SolutionsSection() {
               viewport={{ once: true }}
               className="h-full"
             >
-              <div className="relative h-full group bg-white">
+              <div className="relative h-full group ">
                 <div
                   className="absolute inset-0 rounded-3xl transition-all duration-300 
                   group-hover:shadow-[0_8px_30px_rgba(249,168,212,0.15)] 
-                  border border-pink-100 group-hover:border-pink-200 overflow-hidden"
+                  border border-pink-100 group-hover:border-pink-200 overflow-hidden bg-white"
                 >
                   <div
                     className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${solution.color}`}
