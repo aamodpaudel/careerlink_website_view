@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   Check,
@@ -9,6 +9,7 @@ import {
   Building,
   Briefcase,
   Brain,
+  Loader,
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -20,23 +21,30 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
+import { getAppConfigGroup } from "@/services/api/getService";
 
 type Organization = {
-  value: string;
-  label: string;
+  name: string;
+  domain: string;
 };
 
-const ORGANIZATIONS: Organization[] = [
-  { value: "https://app.starscholars.org", label: "Star Scholars" },
-  { value: "https://app.cosmicglobaltech.com", label: "Cosmic Global" },
-];
-
 export default function Communities() {
+  const [appConfigGroup, setAppConfigGroup] = useState<Organization[] | null>(
+    null
+  );
   const [selectedOrg, setSelectedOrg] = useState<string>("");
 
   const handleOrgChange = (value: string): void => {
     setSelectedOrg(value);
   };
+
+  useEffect(() => {
+    getAppConfigGroup()
+      .then((res) => setAppConfigGroup(res.data.results))
+      .catch((error) => {
+        console.error("Error fetching data", error);
+      });
+  }, []);
 
   return (
     <section className="py-16 bg-white">
@@ -178,11 +186,17 @@ export default function Communities() {
                     <SelectValue placeholder="Choose an organization" />
                   </SelectTrigger>
                   <SelectContent>
-                    {ORGANIZATIONS.map((org) => (
-                      <SelectItem key={org.value} value={org.value}>
-                        {org.label}
-                      </SelectItem>
-                    ))}
+                    {appConfigGroup ? (
+                      appConfigGroup.map((org) => (
+                        <SelectItem key={org.domain} value={org.domain}>
+                          {org.name}
+                        </SelectItem>
+                      ))
+                    ) : (
+                      <div className="flex items-center justify-center p-4">
+                        <Loader className="h-4 w-4 text-pink-600 animate-spin" />
+                      </div>
+                    )}
                   </SelectContent>
                 </Select>
               </div>
@@ -212,7 +226,9 @@ export default function Communities() {
               {selectedOrg ? (
                 <Button
                   className="w-full bg-pink-600 hover:bg-pink-700 text-white"
-                  onClick={() => window.open(selectedOrg, "_blank")}
+                  onClick={() =>
+                    window.open("https://" + selectedOrg, "_blank")
+                  }
                 >
                   <ExternalLink className="mr-2 h-4 w-4" />
                   Access Organization Portal
