@@ -1,13 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import {
-  Compass,
-  Briefcase,
-  Users2,
-  ArrowRight,
-  CheckCircle2,
-} from "lucide-react";
+import { Compass, Briefcase, Users2, Check, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 
@@ -31,10 +25,7 @@ const solutions = [
       "Watch how CareerGPS provides personalized guidance for your career journey",
     ctaText: "Try CareerGPS",
     href: "/careergps",
-    color: "from-pink-400 to-pink-600",
-    lightColor: "bg-pink-50",
-    textColor: "text-pink-600",
-    iconColor: "text-pink-500",
+    popular: true,
   },
   {
     id: "businessgps",
@@ -53,10 +44,7 @@ const solutions = [
     videoDescription: "Discover how BusinessGPS transforms business operations",
     ctaText: "Try BusinessGPS",
     href: "/businessgps",
-    color: "from-rose-400 to-pink-500",
-    lightColor: "bg-rose-50",
-    textColor: "text-rose-600",
-    iconColor: "text-rose-500",
+    popular: false,
   },
   {
     id: "careercircles",
@@ -77,22 +65,19 @@ const solutions = [
       "See how Career Circles foster professional growth through community",
     ctaText: "Join a Circle",
     href: "/career-circle",
-    color: "from-fuchsia-400 to-pink-500",
-    lightColor: "bg-fuchsia-50",
-    textColor: "text-fuchsia-600",
-    iconColor: "text-fuchsia-500",
+    popular: false,
   },
 ];
 
 export function SolutionsSection() {
   return (
-    <section className="py-24 md:py-32 relative overflow-hidden bg-pink-50 rounded-2xl">
-      <div className="container mx-auto px-4 md:px-6 relative z-10">
+    <section className="py-16 md:py-24">
+      <div className="container mx-auto px-4 md:px-6">
         <motion.div
-          className="text-center mb-20"
-          initial={{ opacity: 0, y: 30 }}
+          className="text-center mb-16"
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: "easeOut" }}
+          transition={{ duration: 0.5 }}
           viewport={{ once: true }}
         >
           <h2 className="md:text-center text-4xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none mb-4">
@@ -108,94 +93,71 @@ export function SolutionsSection() {
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
           {solutions.map((solution, index) => (
             <motion.div
               key={solution.id}
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: index * 0.15 }}
+              transition={{ duration: 0.4, delay: index * 0.1 }}
               viewport={{ once: true }}
-              className="h-full"
+              className="relative bg-white rounded-xl border border-slate-100 shadow-sm overflow-hidden"
             >
-              <div className="relative h-full group ">
-                <div
-                  className="absolute inset-0 rounded-3xl transition-all duration-300 
-                  group-hover:shadow-[0_8px_30px_rgba(249,168,212,0.15)] 
-                  border border-pink-100 group-hover:border-pink-200 overflow-hidden bg-white"
-                >
-                  <div
-                    className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${solution.color}`}
-                  ></div>
+              <div className="p-6 flex flex-col h-full">
+                <div className="flex justify-between items-start mb-4">
+                  <div className="h-10 w-10 rounded-lg bg-pink-50 flex items-center justify-center">
+                    <solution.icon className="h-5 w-5 text-pink-500" />
+                  </div>
+                  {solution.popular && (
+                    <span className="inline-block px-2.5 py-1 rounded-full text-xs font-medium bg-pink-50 text-pink-600">
+                      Popular
+                    </span>
+                  )}
                 </div>
 
-                <div className="relative p-8 flex flex-col h-full">
-                  <div className="mb-6">
-                    <div
-                      className={`inline-flex items-center justify-center w-14 h-14 rounded-2xl ${solution.lightColor} mb-5 transition-transform duration-300 group-hover:scale-110`}
-                    >
-                      <solution.icon
-                        className={`h-7 w-7 ${solution.iconColor}`}
-                      />
-                    </div>
-                    <h3 className="font-bold text-2xl text-slate-800 mb-2 group-hover:text-slate-900 transition-colors duration-300">
-                      {solution.title}
-                    </h3>
-                    <p className={`${solution.textColor} font-medium`}>
-                      {solution.subtitle}
-                    </p>
-                  </div>
-
-                  <p className="text-slate-600 mb-7 group-hover:text-slate-700 transition-colors duration-300">
+                <div className="mb-4">
+                  <h3 className="text-xl font-semibold text-slate-900 mb-1">
+                    {solution.title}
+                  </h3>
+                  <p className="text-pink-600 text-sm font-medium mb-2">
+                    {solution.subtitle}
+                  </p>
+                  <p className="text-slate-600 text-sm">
                     {solution.description}
                   </p>
+                </div>
 
-                  <ul className="space-y-3 mb-8 flex-grow">
+                <div className="mb-6">
+                  <h4 className="font-medium text-slate-900 mb-3">
+                    What You&apos;ll Get
+                  </h4>
+                  <ul className="space-y-2">
                     {solution.features.map((feature, idx) => (
-                      <motion.li
-                        key={idx}
-                        initial={{ opacity: 0, x: -10 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        transition={{ duration: 0.3, delay: idx * 0.05 }}
-                        viewport={{ once: true }}
-                        className="flex items-start text-slate-700"
-                      >
-                        <CheckCircle2
-                          className={`mr-3 h-5 w-5 flex-shrink-0 ${solution.iconColor}`}
-                        />
-                        <span>{feature}</span>
-                      </motion.li>
+                      <li key={idx} className="flex items-start">
+                        <Check className="h-4 w-4 text-pink-500 mt-1 mr-2 flex-shrink-0" />
+                        <span className="text-sm text-slate-600">
+                          {feature}
+                        </span>
+                      </li>
                     ))}
                   </ul>
-
-                  <div className="mt-auto">
-                    <div className="mb-6">
-                      <span
-                        className={`inline-block px-4 py-1.5 ${solution.lightColor} ${solution.textColor} rounded-full text-sm font-medium`}
-                      >
-                        {solution.stats}
-                      </span>
-                    </div>
-
-                    <Link href={solution.href} className="block">
-                      <Button
-                        className={`w-full h-14 bg-gradient-to-r ${solution.color} hover:brightness-105 text-white rounded-xl font-medium text-base transition-all duration-300 shadow-sm hover:shadow-md overflow-hidden`}
-                      >
-                        <span className="inline-flex items-center justify-center">
-                          <span>{solution.ctaText}</span>
-                          <span className="relative ml-2 inline-flex items-center justify-center w-5 h-5 overflow-hidden">
-                            <span className="inline-flex items-center justify-center absolute transition-all duration-300 transform group-hover:translate-x-8">
-                              <ArrowRight className="h-5 w-5" />
-                            </span>
-                            <span className="inline-flex items-center justify-center absolute transition-all duration-300 transform -translate-x-8 group-hover:translate-x-0">
-                              <ArrowRight className="h-5 w-5" />
-                            </span>
-                          </span>
-                        </span>
-                      </Button>
-                    </Link>
-                  </div>
                 </div>
+
+                <div className="mb-6 mt-auto">
+                  <span className="inline-block px-3 py-1 bg--50 text-pink-600 rounded-full text-xs font-medium">
+                    {solution.stats}
+                  </span>
+                </div>
+
+                <Link href={solution.href} className="block">
+                  <Button
+                    size="lg"
+                    className="w-full bg-pink-600 hover:bg-pink-700 text-white hover:cursor-pointer"
+                  >
+                    {solution.ctaText}
+                    <ArrowRight className="w-4 h-4 ml-2" />
+                  </Button>
+                </Link>
               </div>
             </motion.div>
           ))}
