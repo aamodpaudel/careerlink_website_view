@@ -141,7 +141,7 @@ export default function Herosection() {
                 variants={textVariants}
                 transition={{ delay: 0.4 }}
               >
-                <Link href="/get-started">
+                <Link href="/portal">
                   <Button
                     size="lg"
                     className="bg-pink-600 hover:bg-pink-700 text-lg hover:cursor-pointer h-14 w-full md:w-auto"

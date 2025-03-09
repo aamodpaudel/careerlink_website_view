@@ -21,7 +21,7 @@ function FeatureCard({ icon, title, description }: FeatureCardProps) {
           <h3 className="text-xl font-semibold">{title}</h3>
           <p className="text-sm text-muted-foreground">{description}</p>
         </div>
-        <Link href="/get-started">
+        <Link href="/portal">
           <Button
             size="lg"
             className="bg-emerald-600 hover:bg-emerald-700 text-white text-md hover:cursor-pointer w-full md:w-auto "
