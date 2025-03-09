@@ -87,7 +87,7 @@ export default function CareerChargePromo() {
                 size="lg"
                 onMouseEnter={() => setIsHovered(true)}
                 onMouseLeave={() => setIsHovered(false)}
-                className="hover:cursor-pointer relative group mt-6 bg-pink-600 hover:bg-pink-700 text-lg h-14 px-8 shadow-lg shadow-pink-500/20 hover:shadow-pink-500/40 transition-all duration-300"
+                className="hover:cursor-pointer relative group mt-6 bg-pink-600 hover:bg-pink-700 text-lg h-14 px-8 shadow-lg shadow-pink-500/20 hover:shadow-pink-500/40 transition-all duration-300 rounded-2xl"
               >
                 <span className="relative z-10 flex items-center">
                   Try CareerGPS for Free
