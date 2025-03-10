@@ -14,12 +14,15 @@ export const getFooterData = {
       title: "Solutions",
       items: [
         { label: "BusinessGPS", href: "/businessgps" },
-        { label: "CareerGPS", href: "/careergps" },
+        { label: "Career Circle", href: "/career-circle" },
       ],
     },
     {
-      title: "Careerlink",
-      items: [{ label: "Circles", href: "/career-circle" }],
+      title: "CareerGPS",
+      items: [
+        { label: "Individual", href: "/careergps/individual" },
+        { label: "Organization", href: "/careergps/organization" },
+      ],
     },
     {
       title: "Company & Legal",
