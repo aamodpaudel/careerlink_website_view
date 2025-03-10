@@ -3,16 +3,9 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Users } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
-import { cn } from "@/lib/utils";
-import Image from "next/image";
-const Avatar_URLS = [
-  "/images/hero-avatar-2.png",
-  "/images/hero-avatar-1.png",
-  "/images/hero-avatar-3.png",
-  "/images/hero-avatar-4.png",
-];
+
 export default function CareerChargePromo() {
   const [isHovered, setIsHovered] = useState(false);
 
@@ -55,25 +48,6 @@ export default function CareerChargePromo() {
               Join <span className="font-semibold text-pink-700">50000+</span>{" "}
               professionals using Careerlink to take the next big step.
             </p>
-
-            <div className="flex items-center justify-center mt-6 space-x-2">
-              <div className="flex -space-x-2">
-                {Avatar_URLS.map((src, index) => (
-                  <Image
-                    key={index}
-                    src={src}
-                    width={40}
-                    height={40}
-                    alt={`user${index + 1}`}
-                    className="rounded-full w-auto h-8 border-2 border-white shadow-md"
-                  />
-                ))}
-              </div>
-              <div className="flex items-center text-sm text-gray-600">
-                <Users className="w-4 h-4 mr-1" />
-                <span>Trusted by teams at Google, Microsoft & more</span>
-              </div>
-            </div>
           </motion.div>
 
           <motion.div
@@ -82,7 +56,10 @@ export default function CareerChargePromo() {
             transition={{ duration: 0.5, delay: 0.6 }}
             className="mt-10"
           >
-            <Link href="https://gps.careerlink.ai/careergps">
+            <Link
+              href="https://gps.careerlink.ai/careergps"
+              className="rounded-2xl"
+            >
               <Button
                 size="lg"
                 onMouseEnter={() => setIsHovered(true)}

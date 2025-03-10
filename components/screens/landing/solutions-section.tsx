@@ -72,7 +72,7 @@ const solutions = [
 export function SolutionsSection() {
   return (
     <section className="py-16 md:py-24">
-      <div className="container mx-auto px-4 md:px-6">
+      <div className="container max-w-7xl mx-auto px-4 md:px-6">
         <motion.div
           className="text-center mb-16"
           initial={{ opacity: 0, y: 20 }}
