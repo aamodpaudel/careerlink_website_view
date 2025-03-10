@@ -1,4 +1,5 @@
 "use client";
+import { BUSINESS_GPS_CONSULTATIONS, CAREER_CIRCLES_COMPLETED, CAREER_GPS_CONSULTATIONS, NO_OF_PROFESSIONALS } from "@/consts";
 import { motion, useInView } from "framer-motion";
 import { useRef, useEffect } from "react";
 import { useState } from "react";
@@ -11,25 +12,25 @@ interface StatProps {
 
 const stats: StatProps[] = [
   {
-    value: 50000,
+    value: NO_OF_PROFESSIONALS,
     suffix: "+",
     description: "Registered Community Members",
     subtext: "From 25+ countries",
   },
   {
-    value: 45000,
+    value: CAREER_GPS_CONSULTATIONS,
     suffix: "+",
     description: "Career GPS Consultations",
     subtext: "Personalized Career Advice",
   },
   {
-    value: 10,
+    value: BUSINESS_GPS_CONSULTATIONS,
     suffix: "+",
     description: "Business GPS Consultations",
     subtext: "AI Investment and Talent Strategy",
   },
   {
-    value: 25,
+    value: CAREER_CIRCLES_COMPLETED,
     suffix: "+",
     description: "Career Circles Completed",
     subtext: "Collaboration on Trending topics",

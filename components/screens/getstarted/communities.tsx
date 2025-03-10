@@ -22,6 +22,7 @@ import {
 } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
 import { getAppConfigGroup } from "@/services/api/getService";
+import { COMMUNITY_URL } from "@/consts";
 
 type Organization = {
   name: string;
@@ -92,7 +93,7 @@ export default function Communities() {
                 asChild
               >
                 <Link
-                  href="https://gps.careerlink.ai/"
+                  href={COMMUNITY_URL}
                   target="_blank"
                   className="flex items-center"
                 >

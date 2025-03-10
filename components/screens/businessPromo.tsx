@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
+import { CAREER_GPS_URL } from "@/consts";
 
 export default function BusinessPromo() {
   const [isHovered, setIsHovered] = useState(false);
@@ -59,7 +60,7 @@ export default function BusinessPromo() {
             className="mt-10"
           >
             <Link
-              href="https://gps.careerlink.ai/careergps"
+              href={CAREER_GPS_URL}
               className="rounded-2xl"
             >
               <Button

@@ -3,6 +3,7 @@ import { GraduationCap, Users, Network, ArrowRight } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
+import { CAREER_GPS_URL } from "@/consts";
 
 interface FeatureCardProps {
   icon: React.ReactNode;
@@ -29,7 +30,7 @@ function FeatureCard({ icon, title, description, features }: FeatureCardProps) {
             </li>
           ))}
         </ul>
-        <Link href="https://gps.careerlink.ai/careergps">
+        <Link href={CAREER_GPS_URL}>
           <Button
             size="lg"
             className="bg-emerald-600 hover:bg-emerald-700 text-white text-md hover:cursor-pointer w-full md:w-auto "

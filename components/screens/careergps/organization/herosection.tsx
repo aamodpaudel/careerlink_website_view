@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { CAREER_GPS_URL } from "@/consts";
 
 const Avatar_URLS = [
   "/images/hero-avatar-2.png",
@@ -41,7 +42,7 @@ export default function HeroSection() {
             organizations trust CareerGPS
           </p>
         </div>
-        <Link href="https://gps.careerlink.ai/careergps">
+        <Link href={CAREER_GPS_URL}>
           <Button
             size="lg"
             className="mt-6 bg-pink-600 hover:bg-pink-700 text-lg hover:cursor-pointer h-14 w-full md:w-auto"

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
+import { CAREER_GPS_URL, NO_OF_PROFESSIONALS } from "@/consts";
 
 export default function CareerChargePromo() {
   const [isHovered, setIsHovered] = useState(false);
@@ -45,7 +46,10 @@ export default function CareerChargePromo() {
             className="mt-8"
           >
             <p className="text-xl leading-8 text-gray-700">
-              Join <span className="font-semibold text-pink-700">50000+</span>{" "}
+              Join{" "}
+              <span className="font-semibold text-pink-700">
+                {NO_OF_PROFESSIONALS}+
+              </span>{" "}
               professionals using Careerlink to take the next big step.
             </p>
           </motion.div>
@@ -56,10 +60,7 @@ export default function CareerChargePromo() {
             transition={{ duration: 0.5, delay: 0.6 }}
             className="mt-10"
           >
-            <Link
-              href="https://gps.careerlink.ai/careergps"
-              className="rounded-2xl"
-            >
+            <Link href={CAREER_GPS_URL} className="rounded-2xl">
               <Button
                 size="lg"
                 onMouseEnter={() => setIsHovered(true)}

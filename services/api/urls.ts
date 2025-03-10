@@ -1,5 +1,7 @@
+import { COMMUNITY_URL } from "@/consts";
+
 const REMOTE_URL =
-  process.env.NEXT_PUBLIC_REMOTE_URL || "https://gps.careerlink.ai/";
+  process.env.NEXT_PUBLIC_REMOTE_URL || {COMMUNITY_URL};
 
 const apiEndpoints = {
   contact: "api/v1/contact-us/",
