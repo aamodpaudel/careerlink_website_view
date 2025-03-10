@@ -13,6 +13,7 @@ type FeaturedCircle = {
   title: string;
   description: string;
   leader: CircleLeader;
+  href: string;
 };
 type Topic = {
   id: string;
@@ -31,26 +32,30 @@ const featuredCircles: FeaturedCircle[] = [
   {
     id: "circle-1",
     badge: "Popular",
-    title: "AI Careers Circle",
+    title: "Generative AI - Understanding the Disruptive Technology!",
     description:
-      "Navigate the future of AI with expert guidance and peer support",
+      "Join the circle to learn about the latest advancements in AI and how it is shaping the future",
     leader: {
-      name: "Dr. John Doe",
-      title: "AI Research Lead",
-      avatar: "/images/hero-avatar-1.png",
+      name: "Thakur Gyawali",
+      title: "Senior Director, Solution Engineering and DevOps",
+      avatar:
+        "https://starleaders.s3.amazonaws.com/media/account_pictures/f408ef070291a10151f3730c5ef8cc64d53ff092-picture.png",
     },
+    href: "https://gps.careerlink.ai/org/genai-interactive-webinars-74f99d388d",
   },
   {
     id: "circle-2",
     badge: "Popular",
-    title: "AI Careers Circle",
+    title: "Leading the AI-Driven Organization",
     description:
-      "Navigate the future of AI with expert guidance and peer support",
+      " Learn how to lead an AI-driven organization and drive innovation",
     leader: {
-      name: "Dr. John Doe",
-      title: "AI Research Lead",
-      avatar: "/images/hero-avatar-1.png",
+      name: "Thakur Gyawali",
+      title: "Senior Director, Solution Engineering and DevOps",
+      avatar:
+        "https://starleaders.s3.amazonaws.com/media/account_pictures/f408ef070291a10151f3730c5ef8cc64d53ff092-picture.png",
     },
+    href: "https://ai.careerlink.ai/org/leading-the-ai-driven-organization-77f0413d7f",
   },
 ];
 function CircleCard({ circle }: { circle: FeaturedCircle }) {
@@ -91,13 +96,15 @@ function CircleCard({ circle }: { circle: FeaturedCircle }) {
 }
 function TopicCard({ topic }: { topic: Topic }) {
   return (
-    <div className="bg-amber-600/15 rounded-lg p-6">
-      <h3 className="text-xl text-slate-700 font-bold mb-2">{topic.title}</h3>
-      <div className="flex items-center text-gray-700">
-        <span>Explore Circles</span>
-        <ArrowRight className="ml-2 h-4 w-4" />
+    <Link href="/portal" passHref>
+      <div className="bg-amber-600/15 rounded-lg p-6">
+        <h3 className="text-xl text-slate-700 font-bold mb-2">{topic.title}</h3>
+        <div className="flex items-center text-gray-700">
+          <span>Explore Circles</span>
+          <ArrowRight className="ml-2 h-4 w-4" />
+        </div>
       </div>
-    </div>
+    </Link>
   );
 }
 export default function FeaturedCircles() {
