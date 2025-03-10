@@ -85,7 +85,7 @@ function CircleCard({ circle }: { circle: FeaturedCircle }) {
       </div>
 
       <Link
-        href="#"
+        href={circle.href}
         className="flex items-center justify-center bg-emerald-600 text-white py-3 px-4 rounded-md hover:bg-emerald-600 transition-colors"
       >
         <span>Join Circle</span>
