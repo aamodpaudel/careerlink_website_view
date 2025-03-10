@@ -1,4 +1,5 @@
-const REMOTE_URL = process.env.NEXT_PUBLIC_REMOTE_URL || "";
+const REMOTE_URL =
+  process.env.NEXT_PUBLIC_REMOTE_URL || "https://gps.careerlink.ai/";
 
 const apiEndpoints = {
   contact: "api/v1/contact-us/",
