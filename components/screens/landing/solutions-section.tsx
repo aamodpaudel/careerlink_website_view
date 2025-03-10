@@ -24,7 +24,7 @@ const solutions = [
     videoDescription:
       "Watch how CareerGPS provides personalized guidance for your career journey",
     ctaText: "Try CareerGPS",
-    href: "/careergps",
+    href: "/careergps/individual",
     popular: true,
   },
   {
