@@ -112,7 +112,8 @@ export default function Herosection() {
                   variant="secondary"
                   className="w-fit bg-amber-50 text-amber-600 hover:bg-amber-50 text-sm"
                 >
-                  <Sparkles className="mr-1 h-4 w-4" /> AI POWERED
+                  <Sparkles className="mr-1 h-4 w-4" /> Human & AI Working
+                  Together
                 </Badge>
               </motion.div>
 
@@ -124,9 +125,11 @@ export default function Herosection() {
                 transition={{ delay: 0.2 }}
               >
                 <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none">
-                  Your <span className="text-pink-600">Career Journey </span>
-                  <br />
-                  Starts Here
+                  Build Career with{" "}
+                  <br/>
+                  <span className="text-pink-600">Clarity </span>
+                  and {" "}
+                  <span className="text-pink-600">Confidence </span>
                 </h1>
                 <p className="text-muted-foreground md:text-xl">
                   Connect with the community, tools, and support you need for a
@@ -242,7 +245,7 @@ export default function Herosection() {
                 variants={floatingItemVariants}
               >
                 <Users className="text-blue-600" size={24} />
-                <span className="text-sm font-medium">50K+ Users</span>
+                <span className="text-sm font-medium">50K+ Community Members</span>
               </motion.div>
 
               <motion.div
@@ -253,7 +256,7 @@ export default function Herosection() {
                 variants={floatingItemVariants}
               >
                 <Award className="text-green-600" size={24} />
-                <span className="text-sm font-medium">Top Career Tool</span>
+                <span className="text-sm font-medium">5+ Achievements</span>
               </motion.div>
 
               <motion.div
@@ -264,7 +267,7 @@ export default function Herosection() {
                 variants={floatingItemVariants}
               >
                 <Briefcase className="text-yellow-600" size={24} />
-                <span className="text-sm font-medium">1000+ Jobs Matched</span>
+                <span className="text-sm font-medium">10+ Jobs Matched</span>
               </motion.div>
 
               <motion.div

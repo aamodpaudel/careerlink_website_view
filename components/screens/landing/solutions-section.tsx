@@ -144,7 +144,7 @@ export function SolutionsSection() {
                 </div>
 
                 <div className="mb-6 mt-auto">
-                  <span className="inline-block px-3 py-1 bg--50 text-pink-600 rounded-full text-xs font-medium">
+                  <span className="inline-block px-3 py-1 bg--50 text-pink-600 bg-pink-50 rounded-full text-xs font-medium">
                     {solution.stats}
                   </span>
                 </div>
