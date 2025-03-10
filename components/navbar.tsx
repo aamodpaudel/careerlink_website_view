@@ -2,19 +2,40 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu } from "lucide-react";
+import { Menu, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { useState } from "react";
 
 export default function Navbar() {
   const pathname = usePathname();
+  const [careerGpsOpen, setCareerGpsOpen] = useState(false);
 
   const navLinks = [
-    { href: "/careergps", label: "CareerGPS" },
+    {
+      href: "/careergps",
+      label: "CareerGPS",
+      hasSubmenu: true,
+      submenu: [
+        { href: "/careergps/individual", label: "Individual" },
+        { href: "/careergps/organization", label: "Organization" },
+      ],
+    },
     { href: "/businessgps", label: "BusinessGPS" },
     { href: "/career-circle", label: "Career Circle" },
     { href: "/about", label: "About Us" },
   ];
+
+  const isCareerGpsActive =
+    pathname === "/careergps" ||
+    pathname === "/careergps/individual" ||
+    pathname === "/careergps/organization";
 
   return (
     <header className="w-full bg-white">
@@ -30,17 +51,45 @@ export default function Navbar() {
         </Link>
 
         <nav className="hidden items-center space-x-5 text-lg md:flex">
-          {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className={`transition-colors duration-200 hover:text-pink-600${
-                pathname === link.href ? " text-pink-600 font-medium" : ""
-              }`}
-            >
-              {link.label}
-            </Link>
-          ))}
+          {navLinks.map((link) =>
+            link.hasSubmenu ? (
+              <DropdownMenu key={link.href}>
+                <DropdownMenuTrigger
+                  className={`flex items-center transition-colors duration-200 hover:text-pink-600${
+                    isCareerGpsActive ? " text-pink-600 font-medium" : ""
+                  }`}
+                >
+                  {link.label} <ChevronDown className="ml-1 h-4 w-4" />
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="center">
+                  {link.submenu?.map((subItem) => (
+                    <DropdownMenuItem key={subItem.href} asChild>
+                      <Link
+                        href={subItem.href}
+                        className={`w-full px-4 py-2 transition-colors duration-200 hover:text-pink-600${
+                          pathname === subItem.href
+                            ? " text-pink-600 font-medium"
+                            : ""
+                        }`}
+                      >
+                        {subItem.label}
+                      </Link>
+                    </DropdownMenuItem>
+                  ))}
+                </DropdownMenuContent>
+              </DropdownMenu>
+            ) : (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={`transition-colors duration-200 hover:text-pink-600${
+                  pathname === link.href ? " text-pink-600 font-medium" : ""
+                }`}
+              >
+                {link.label}
+              </Link>
+            )
+          )}
         </nav>
 
         <Sheet>
@@ -58,26 +107,70 @@ export default function Navbar() {
               />
             </div>
             <nav className="flex flex-col p-4">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className={`flex items-center rounded-lg px-4 py-3 text-lg transition-all duration-200
-            ${
-              pathname === link.href
-                ? "bg-pink-50 text-pink-600 font-medium"
-                : "text-gray-700 hover:bg-gray-50 hover:text-pink-600"
-            }
-          `}
-                >
-                  {link.label}
-                  {pathname === link.href && (
-                    <div className="ml-auto">
-                      <div className="h-2 w-2 rounded-full bg-pink-600" />
-                    </div>
-                  )}
-                </Link>
-              ))}
+              {navLinks.map((link) =>
+                link.hasSubmenu ? (
+                  <div key={link.href} className="flex flex-col">
+                    <button
+                      onClick={() => setCareerGpsOpen(!careerGpsOpen)}
+                      className={`flex items-center justify-between rounded-lg px-4 py-3 text-lg transition-all duration-200
+                        ${
+                          isCareerGpsActive
+                            ? "bg-pink-50 text-pink-600 font-medium"
+                            : "text-gray-700 hover:bg-gray-50 hover:text-pink-600"
+                        }`}
+                    >
+                      {link.label}
+                      <ChevronDown
+                        className={`h-4 w-4 transition-transform ${
+                          careerGpsOpen ? "rotate-180" : ""
+                        }`}
+                      />
+                    </button>
+
+                    {careerGpsOpen && (
+                      <div className="ml-4 mt-1 flex flex-col space-y-1">
+                        {link.submenu?.map((subItem) => (
+                          <Link
+                            key={subItem.href}
+                            href={subItem.href}
+                            className={`rounded-lg px-4 py-2 text-lg transition-all duration-200
+                              ${
+                                pathname === subItem.href
+                                  ? "bg-pink-50 text-pink-600 font-medium"
+                                  : "text-gray-700 hover:bg-gray-50 hover:text-pink-600"
+                              }`}
+                          >
+                            {subItem.label}
+                            {pathname === subItem.href && (
+                              <div className="ml-auto">
+                                <div className="h-2 w-2 rounded-full bg-pink-600" />
+                              </div>
+                            )}
+                          </Link>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                ) : (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    className={`flex items-center rounded-lg px-4 py-3 text-lg transition-all duration-200
+                      ${
+                        pathname === link.href
+                          ? "bg-pink-50 text-pink-600 font-medium"
+                          : "text-gray-700 hover:bg-gray-50 hover:text-pink-600"
+                      }`}
+                  >
+                    {link.label}
+                    {pathname === link.href && (
+                      <div className="ml-auto">
+                        <div className="h-2 w-2 rounded-full bg-pink-600" />
+                      </div>
+                    )}
+                  </Link>
+                )
+              )}
             </nav>
             <div className="absolute bottom-4 left-4 right-4">
               <div className="rounded-lg bg-gray-50 p-4">
