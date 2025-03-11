@@ -7,12 +7,10 @@ import { Loader, Send } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent
-} from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
+import { submitContactForm } from "@/services/api/postService";
 
 export default function Contact() {
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -32,14 +30,20 @@ export default function Contact() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-
-    setTimeout(() => {
-      toast("Message sent!", {
-        description: "We'll get back to you as soon as possible.",
+    submitContactForm(formData)
+      .then(() => {
+        toast("Message sent!", {
+          description: "We'll get back to you as soon as possible.",
+        });
+        setIsSubmitting(false);
+        setFormData({ name: "", email: "", message: "" });
+      })
+      .catch((error) => {
+        toast("Error", {
+          description: "Something went wrong. Please try again later." + error,
+        });
+        setIsSubmitting(false);
       });
-      setIsSubmitting(false);
-      setFormData({ name: "", email: "", message: "" });
-    }, 1500);
   };
 
   return (
