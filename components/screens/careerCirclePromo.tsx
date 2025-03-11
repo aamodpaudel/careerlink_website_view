@@ -61,13 +61,13 @@ export default function CareerCirclePromo() {
           >
             <Link
               href="/portal"
-              className="rounded-2xl"
+              className=""
             >
               <Button
                 size="lg"
                 onMouseEnter={() => setIsHovered(true)}
                 onMouseLeave={() => setIsHovered(false)}
-                className="hover:cursor-pointer relative group mt-6 bg-pink-600 hover:bg-pink-700 text-lg h-14 px-8 shadow-lg shadow-pink-500/20 hover:shadow-pink-500/40 transition-all duration-300 rounded-2xl"
+                className="hover:cursor-pointer relative group mt-6 bg-pink-600 hover:bg-pink-700 text-lg h-14 px-8 shadow-lg shadow-pink-500/20 hover:shadow-pink-500/40 transition-all duration-300"
               >
                 <span className="relative z-10 flex items-center">
                  Find your Circle
@@ -78,8 +78,6 @@ export default function CareerCirclePromo() {
                     <ArrowRight className="ml-2" />
                   </motion.div>
                 </span>
-                <span className="absolute inset-0 w-full h-full transition-all duration-300 bg-gradient-to-r from-pink-600 to-pink-500 group-hover:opacity-0" />
-                <span className="absolute inset-0 w-full h-full transition-all duration-300 bg-gradient-to-r from-pink-700 to-pink-600 opacity-0 group-hover:opacity-100" />
               </Button>
             </Link>
 
