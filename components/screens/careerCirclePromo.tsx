@@ -26,7 +26,7 @@ export default function CareerCirclePromo() {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-gray-900"
           >
-            Ready to
+            Ready to{" "}
             <span className="relative inline-block">
               <span className="relative z-10 text-pink-600">Grow?</span>
               <motion.span

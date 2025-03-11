@@ -46,7 +46,7 @@ const featuredCircles: FeaturedCircle[] = [
   {
     id: "circle-2",
     badge: "Popular",
-    title: "Leading the AI-Driven Organization",
+    title: " Leading the AI - Driven Organization and Driving Innovation",
     description:
       " Learn how to lead an AI-driven organization and drive innovation",
     leader: {
