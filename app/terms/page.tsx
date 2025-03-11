@@ -43,8 +43,8 @@ export default function TermsPage() {
               materials;
             </li>
             <li>
-              Transfer the materials to another person or "mirror" the materials
-              on any other server.
+              Transfer the materials to another person or &quot;mirror&quot; the
+              materials on any other server.
             </li>
           </ul>
         </section>
@@ -52,12 +52,12 @@ export default function TermsPage() {
         <section className="space-y-4">
           <h2 className="text-2xl font-semibold">3. Disclaimer</h2>
           <p>
-            The materials on our website are provided on an 'as is' basis. We
-            make no warranties, expressed or implied, and hereby disclaim and
-            negate all other warranties including, without limitation, implied
-            warranties or conditions of merchantability, fitness for a
-            particular purpose, or non-infringement of intellectual property or
-            other violation of rights.
+            The materials on our website are provided on an &apos;as is&apos;
+            basis. We make no warranties, expressed or implied, and hereby
+            disclaim and negate all other warranties including, without
+            limitation, implied warranties or conditions of merchantability,
+            fitness for a particular purpose, or non-infringement of
+            intellectual property or other violation of rights.
           </p>
         </section>
 
@@ -90,7 +90,7 @@ export default function TermsPage() {
             We have not reviewed all of the sites linked to our website and are
             not responsible for the contents of any such linked site. The
             inclusion of any link does not imply endorsement by us of the site.
-            Use of any such linked website is at the user's own risk.
+            Use of any such linked website is at the user&apos;s own risk.
           </p>
         </section>
 
