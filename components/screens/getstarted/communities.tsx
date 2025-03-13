@@ -97,7 +97,7 @@ export default function Communities() {
 
   return (
     <div className="py-8 md:py-16 bg-white">
-      <section className="container px-4 mx-auto mb-12 md:mb-20">
+      <section className="container px-4 mx-auto mb-12 md:mb-20" >
         <div className="text-center mb-8 md:mb-12">
           <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-2 md:mb-3">
             Career <span className="text-pink-600">Communities</span>
@@ -224,7 +224,7 @@ export default function Communities() {
         </div>
       </section>
 
-      <section className="container px-4 mx-auto">
+      <section className="container px-4 mx-auto" id="organizations">
         <div className="text-center mb-6 md:mb-10">
           <h2 className="text-3xl md:text-4xl font-bold text-pink-600 mb-2 md:mb-3">
             Organization <span className="text-slate-900">Portal</span>

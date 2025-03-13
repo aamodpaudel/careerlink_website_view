@@ -7,9 +7,11 @@ import {
   Award,
   BrainCircuit,
   Briefcase,
+  Building2,
   CheckCircle,
   Lightbulb,
   Sparkles,
+  User,
   Users,
 } from "lucide-react";
 import Image from "next/image";
@@ -17,6 +19,12 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 export default function Herosection() {
   const videoRef = useRef(null);
@@ -142,14 +150,36 @@ export default function Herosection() {
                 variants={textVariants}
                 transition={{ delay: 0.4 }}
               >
-                <Link href="/portal">
-                  <Button
-                    size="lg"
-                    className="bg-pink-600 hover:bg-pink-700 text-lg hover:cursor-pointer h-14 w-full md:w-auto"
-                  >
-                    Get Started <ArrowRight className="ml-2" />
-                  </Button>
-                </Link>
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <Button
+                      size="lg"
+                      className="bg-pink-600 hover:bg-pink-700 text-lg hover:cursor-pointer h-14 w-full md:w-auto"
+                    >
+                      Get Started <ArrowRight className="ml-2" />
+                    </Button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="start" className="w-56">
+                    <DropdownMenuItem asChild>
+                      <Link
+                        href="/portal#communities"
+                        className="w-full cursor-pointer"
+                      >
+                        <User className="mr-2 h-4 w-4" />
+                        Individual
+                      </Link>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem asChild>
+                      <Link
+                        href="/portal#organizations"
+                        className="w-full cursor-pointer"
+                      >
+                        <Building2 className="mr-2 h-4 w-4" />
+                        Organization
+                      </Link>
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
                 <Link href="/careergps/individual#ai-section">
                   <Button
                     size="lg"
