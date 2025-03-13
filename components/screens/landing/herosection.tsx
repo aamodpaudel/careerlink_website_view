@@ -124,7 +124,7 @@ export default function Herosection() {
                 variants={textVariants}
                 transition={{ delay: 0.2 }}
               >
-                <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none">
+                <h1 className="text-3xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none">
                   Build Career with <br />
                   <span className="text-pink-600">Clarity </span>
                   and <span className="text-pink-600">Confidence </span>

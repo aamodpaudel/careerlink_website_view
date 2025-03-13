@@ -74,19 +74,19 @@ export function SolutionsSection() {
     <section className="py-16 md:py-24">
       <div className="container max-w-7xl mx-auto px-4 md:px-6">
         <motion.div
-          className="text-center mb-16"
+          className=" mb-16"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
           viewport={{ once: true }}
         >
-          <h2 className="md:text-center text-4xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none mb-4">
+          <h2 className="text-left md:text-center text-4xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none mb-4">
             One Platform{" "}
             <span className="text-pink-600 dark:text-pink-400">
               Many Solutions.
             </span>
           </h2>
-          <p className=" max-w-3xl md:text-center text-muted-foreground md:text-xl mb-16  mx-auto">
+          <p className=" max-w-3xl text-left md:text-center text-muted-foreground md:text-xl mb-16  mx-auto">
             Comprehensive tools and services designed to empower your career
             journey and business growth through AI-driven insights and community
             support.
