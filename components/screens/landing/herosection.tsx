@@ -125,11 +125,9 @@ export default function Herosection() {
                 transition={{ delay: 0.2 }}
               >
                 <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none">
-                  Build Career with{" "}
-                  <br/>
+                  Build Career with <br />
                   <span className="text-pink-600">Clarity </span>
-                  and {" "}
-                  <span className="text-pink-600">Confidence </span>
+                  and <span className="text-pink-600">Confidence </span>
                 </h1>
                 <p className="text-muted-foreground md:text-xl">
                   Connect with the community, tools, and support you need for a
@@ -138,7 +136,7 @@ export default function Herosection() {
               </motion.div>
 
               <motion.div
-                className="flex items-center space-x-4"
+                className="flex flex-col space-y-4 md:flex-row md:space-x-4 md:space-y-0"
                 initial="hidden"
                 animate="visible"
                 variants={textVariants}
@@ -150,6 +148,15 @@ export default function Herosection() {
                     className="bg-pink-600 hover:bg-pink-700 text-lg hover:cursor-pointer h-14 w-full md:w-auto"
                   >
                     Get Started <ArrowRight className="ml-2" />
+                  </Button>
+                </Link>
+                <Link href="/careergps/individual#ai-section">
+                  <Button
+                    size="lg"
+                    variant="outline"
+                    className="text-lg hover:cursor-pointer h-14 w-full md:w-auto border-pink-600 text-pink-600 hover:bg-pink-50 hover:text-pink-600"
+                  >
+                    Learn AI skill <BrainCircuit className="ml-2" />
                   </Button>
                 </Link>
               </motion.div>
@@ -245,7 +252,9 @@ export default function Herosection() {
                 variants={floatingItemVariants}
               >
                 <Users className="text-blue-600" size={24} />
-                <span className="text-sm font-medium">50K+ Community Members</span>
+                <span className="text-sm font-medium">
+                  50K+ Community Members
+                </span>
               </motion.div>
 
               <motion.div

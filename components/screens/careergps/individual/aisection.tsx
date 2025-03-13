@@ -51,7 +51,7 @@ const features = [
 ];
 export default function AiSection() {
   return (
-    <section className="container py-12 md:py-24 max-w-7xl mx-auto bg bg-pink-50 rounded-2xl">
+    <section className="container py-12 md:py-24 max-w-7xl mx-auto bg bg-pink-50 rounded-2xl" id="ai-section">
       <div className="container mx-auto px-4 max-w-5xl">
         <h2 className="md:text-center text-4xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none mb-4">
           Must-Learn{" "}
