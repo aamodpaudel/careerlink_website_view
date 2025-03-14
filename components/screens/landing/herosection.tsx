@@ -7,9 +7,11 @@ import {
   Award,
   BrainCircuit,
   Briefcase,
+  Building2,
   CheckCircle,
   Lightbulb,
   Sparkles,
+  User,
   Users,
 } from "lucide-react";
 import Image from "next/image";
@@ -17,6 +19,12 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 export default function Herosection() {
   const videoRef = useRef(null);
@@ -124,12 +132,10 @@ export default function Herosection() {
                 variants={textVariants}
                 transition={{ delay: 0.2 }}
               >
-                <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none">
-                  Build Career with{" "}
-                  <br/>
+                <h1 className="text-3xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none">
+                  Build Career with <br />
                   <span className="text-pink-600">Clarity </span>
-                  and {" "}
-                  <span className="text-pink-600">Confidence </span>
+                  and <span className="text-pink-600">Confidence </span>
                 </h1>
                 <p className="text-muted-foreground md:text-xl">
                   Connect with the community, tools, and support you need for a
@@ -138,18 +144,49 @@ export default function Herosection() {
               </motion.div>
 
               <motion.div
-                className="flex items-center space-x-4"
+                className="flex flex-col space-y-4 md:flex-row md:space-x-4 md:space-y-0"
                 initial="hidden"
                 animate="visible"
                 variants={textVariants}
                 transition={{ delay: 0.4 }}
               >
-                <Link href="/portal">
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <Button
+                      size="lg"
+                      className="bg-pink-600 hover:bg-pink-700 text-lg hover:cursor-pointer h-14 w-full md:w-auto"
+                    >
+                      Get Started <ArrowRight className="ml-2" />
+                    </Button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="start" className="w-56">
+                    <DropdownMenuItem asChild>
+                      <Link
+                        href="/portal#communities"
+                        className="w-full cursor-pointer"
+                      >
+                        <User className="mr-2 h-4 w-4" />
+                        Individual
+                      </Link>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem asChild>
+                      <Link
+                        href="/portal#organizations"
+                        className="w-full cursor-pointer"
+                      >
+                        <Building2 className="mr-2 h-4 w-4" />
+                        Organization
+                      </Link>
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+                <Link href="/careergps/individual#ai-section">
                   <Button
                     size="lg"
-                    className="bg-pink-600 hover:bg-pink-700 text-lg hover:cursor-pointer h-14 w-full md:w-auto"
+                    variant="outline"
+                    className="text-lg hover:cursor-pointer h-14 w-full md:w-auto border-pink-600 text-pink-600 hover:bg-pink-50 hover:text-pink-600"
                   >
-                    Get Started <ArrowRight className="ml-2" />
+                    Learn AI skill <BrainCircuit className="ml-2" />
                   </Button>
                 </Link>
               </motion.div>
@@ -245,7 +282,9 @@ export default function Herosection() {
                 variants={floatingItemVariants}
               >
                 <Users className="text-blue-600" size={24} />
-                <span className="text-sm font-medium">50K+ Community Members</span>
+                <span className="text-sm font-medium">
+                  50K+ Community Members
+                </span>
               </motion.div>
 
               <motion.div

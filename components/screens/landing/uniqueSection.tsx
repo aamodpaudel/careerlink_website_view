@@ -21,7 +21,7 @@ export default function UniqueValues() {
   const values = [
     {
       icon: <Users className="h-10 w-10" />,
-      title: "You Are Our Focus",
+      title: "Your Career is Our Focus",
       description:
         "Our platform is built around you as a person because we know that your success drives organizations' success.",
       color: "bg-gradient-to-br from-blue-500 to-purple-500",
