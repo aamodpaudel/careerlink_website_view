@@ -233,12 +233,10 @@ function CircleCard({ circle }: { circle: FeaturedCircle }) {
 
 export function TopicCard({ topic }: { topic: Topic }) {
   return (
-    <Link href="/portal" className="block h-full">
-      <div className="group relative h-full overflow-hidden rounded-xl border border-amber-500/20 bg-amber-600/15 p-6 shadow-sm transition-all duration-300 hover:shadow-md hover:shadow-amber-500/30 hover:-translate-y-1">
-        <div className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-amber-500/10 transition-transform duration-500 group-hover:scale-150"></div>
-
+    <Link href="/portal">
+      <div className="group relative h-full overflow-hidden rounded-xl border border-amber-500/20 bg-amber-600/15 px-4 py-4">
         <div className="flex items-center">
-          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-amber-500/20 text-amber-600 transition-colors duration-300 group-hover:bg-amber-500/30">
+          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-amber-500/20 text-amber-600">
             {topic.icon}
           </div>
           <h3 className="ml-3 text-xl font-medium text-gray-800 transition-colors duration-300 group-hover:text-amber-800">
