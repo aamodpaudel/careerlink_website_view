@@ -10,6 +10,7 @@ import {
   Building2,
   CheckCircle,
   Lightbulb,
+  Play,
   Sparkles,
   User,
   Users,
@@ -17,8 +18,7 @@ import {
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { useInView } from "framer-motion";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -27,8 +27,8 @@ import {
 } from "@/components/ui/dropdown-menu";
 
 export default function Herosection() {
-  const videoRef = useRef(null);
-  const isVideoInView = useInView(videoRef, { once: true, amount: 0.3 });
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [isPlaying, setIsPlaying] = useState(false);
 
   const textVariants = {
     hidden: { opacity: 0, y: 20 },
@@ -37,6 +37,13 @@ export default function Herosection() {
       y: 0,
       transition: { duration: 0.6 },
     },
+  };
+
+  const handlePlayClick = () => {
+    if (videoRef.current) {
+      videoRef.current.play();
+      setIsPlaying(true);
+    }
   };
 
   const circleVariants = {
@@ -335,20 +342,38 @@ export default function Herosection() {
         </div>
       </section>
 
-      <section className="lg:min-h-screen mt-12 lg:-mt-23" ref={videoRef}>
+      <section className="lg:min-h-screen mt-12 lg:-mt-23">
         <motion.div
-          className="aspect-video w-full"
+          className="aspect-video w-full relative"
           initial="hidden"
-          animate={isVideoInView ? "visible" : "hidden"}
+          animate="visible"
           variants={videoVariants}
         >
           <video
-            controls
+            ref={videoRef}
             className="object-cover w-full h-full rounded-3xl drop-shadow-3xl"
             poster="/images/landing-thumbnail.png"
+            controls
+            onPlay={() => setIsPlaying(true)}
+            onPause={() => setIsPlaying(false)}
+            onEnded={() => setIsPlaying(false)}
           >
             <source src={CAREERLINK_VIDEO_URL} type="video/mp4" />
           </video>
+
+          {!isPlaying && (
+            <div className="absolute inset-0 flex items-center justify-center rounded-3xl">
+              <Button
+                onClick={handlePlayClick}
+                className="lg:w-26 lg:h-26 rounded-full bg-pink-600/90 hover:bg-pink-700/90 hover:scale-105 transition-all duration-300 flex items-center justify-center group hover:cursor-pointer"
+              >
+                <Play
+                  size={48}
+                  className="text-white fill-white group-hover:text-white md:scale-200"
+                />
+              </Button>
+            </div>
+          )}
         </motion.div>
       </section>
     </>
