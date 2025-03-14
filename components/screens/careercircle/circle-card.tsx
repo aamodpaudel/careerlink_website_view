@@ -226,7 +226,7 @@ export default function CircleCard({ circle }: CircleCardProps) {
                 ? "bg-gray-100 text-gray-400 cursor-not-allowed"
                 : cn(
                     "bg-emerald-600 text-white hover:bg-emerald-700",
-                    isHovered && !isFull ? "shadow-md shadow-pink-600/20" : ""
+                    isHovered && !isFull ? "shadow-md shadow-amber-600/20" : ""
                   )
             )}
           >

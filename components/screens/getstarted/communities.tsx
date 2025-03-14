@@ -350,7 +350,7 @@ export default function Communities() {
                               <Image
                                 src={org.logo}
                                 alt={org.name}
-                                width={128}
+                                width={132}
                                 height={64}
                                 className="h-10 w-full object-contain"
                               />
