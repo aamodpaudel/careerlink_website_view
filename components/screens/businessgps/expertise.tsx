@@ -1,8 +1,6 @@
 import type React from "react";
-import { Users, Brain, BarChart3, ArrowRight } from "lucide-react";
+import { Users, Brain, BarChart3 } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import Link from "next/link";
 
 interface FeatureCardProps {
   icon: React.ReactNode;

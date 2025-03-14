@@ -97,7 +97,7 @@ export default function Communities() {
 
   return (
     <div className="py-8 md:py-16 bg-white">
-      <section className="container px-4 mx-auto mb-12 md:mb-20" >
+      <section className="container px-4 mx-auto mb-12 md:mb-20">
         <div className="text-center mb-8 md:mb-12">
           <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-2 md:mb-3">
             Career <span className="text-pink-600">Communities</span>
@@ -320,7 +320,7 @@ export default function Communities() {
                 {showResults && filteredOrgs.length === 0 && searchTerm && (
                   <div className="absolute z-10 mt-1 w-full bg-white rounded-lg border border-slate-200 shadow-lg p-4 text-center">
                     <p className="text-slate-600">
-                      No organizations found matching "{searchTerm}"
+                      No organizations found matching &quot;{searchTerm}&quot;
                     </p>
                   </div>
                 )}
