@@ -1,7 +1,14 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Compass, Briefcase, Users2, Check, ArrowRight } from "lucide-react";
+import {
+  Compass,
+  Briefcase,
+  Users2,
+  Check,
+  ArrowRight,
+  Star,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 
@@ -71,80 +78,109 @@ const solutions = [
 
 export function SolutionsSection() {
   return (
-    <section className="py-16 md:py-24">
-      <div className="container max-w-7xl mx-auto px-4 md:px-6">
+    <section className="py-20 md:py-32 relative overflow-hidden">
+      <div className="absolute inset-0 z-0 opacity-5">
+        <div
+          className="absolute inset-0"
+          style={{
+            backgroundImage:
+              "radial-gradient(circle at 25px 25px, #f472b6 2px, transparent 0)",
+            backgroundSize: "50px 50px",
+          }}
+        />
+      </div>
+
+      <div className="container max-w-7xl mx-auto px-4 md:px-6 relative z-10">
         <motion.div
-          className=" mb-16"
-          initial={{ opacity: 0, y: 20 }}
+          className="mb-20"
+          initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
+          transition={{ duration: 0.6 }}
           viewport={{ once: true }}
         >
-          <h2 className="text-left md:text-center text-4xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none mb-4">
+          <h2 className="text-left md:text-center text-4xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none mb-6">
             One Platform{" "}
-            <span className="text-pink-600 dark:text-pink-400">
-              Many Solutions.
+            <span className="text-pink-600 dark:text-pink-400 relative">
+              Many Solutions
             </span>
           </h2>
-          <p className=" max-w-3xl text-left md:text-center text-muted-foreground md:text-xl mb-16  mx-auto">
+          <p className="max-w-3xl text-left md:text-center text-muted-foreground text-lg md:text-xl mb-16 mx-auto">
             Comprehensive tools and services designed to empower your career
             journey and business growth through AI-driven insights and community
             support.
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10">
           {solutions.map((solution, index) => (
             <motion.div
               key={solution.id}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: index * 0.1 }}
+              transition={{ duration: 0.5, delay: index * 0.15 }}
               viewport={{ once: true }}
-              className="relative bg-white rounded-xl border border-slate-100 shadow-sm overflow-hidden"
+              className="relative bg-white rounded-2xl border border-slate-100 shadow-lg overflow-hidden group"
+              style={{ boxShadow: "0 10px 30px -5px rgba(0, 0, 0, 0.05)" }}
             >
-              <div className="p-6 flex flex-col h-full">
-                <div className="flex justify-between items-start mb-4">
-                  <div className="h-10 w-10 rounded-lg bg-pink-50 flex items-center justify-center">
-                    <solution.icon className="h-5 w-5 text-pink-500" />
+              <div
+                className="absolute inset-0 rounded-2xl bg-gradient-to-br from-pink-400 to-purple-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                style={{ padding: "1px" }}
+              >
+                <div className="absolute inset-0 bg-white rounded-2xl" />
+              </div>
+
+              <div className="p-8 flex flex-col h-full relative z-10">
+                <div className="flex justify-between items-start mb-6">
+                  <div className="h-14 w-14 rounded-2xl bg-pink-50 flex items-center justify-center group-hover:bg-pink-100 transition-colors duration-300">
+                    <solution.icon className="h-7 w-7 text-pink-500" />
                   </div>
                   {solution.popular && (
-                    <span className="inline-block px-2.5 py-1 rounded-full text-xs font-medium bg-pink-50 text-pink-600">
+                    <div className="flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-pink-50 text-pink-600 border border-pink-100">
+                      <Star className="h-3.5 w-3.5 mr-1 fill-pink-500 text-pink-500" />
                       Popular
-                    </span>
+                    </div>
                   )}
                 </div>
 
-                <div className="mb-4">
-                  <h3 className="text-xl font-semibold text-slate-900 mb-1">
+                <div className="mb-6">
+                  <h3 className="text-xl font-bold text-slate-900 mb-2">
                     {solution.title}
                   </h3>
-                  <p className="text-pink-600 text-sm font-medium mb-2">
+                  <p className="text-pink-600 text-sm font-medium mb-3">
                     {solution.subtitle}
                   </p>
-                  <p className="text-slate-600 text-sm">
+                  <p className="text-slate-600 text-sm leading-relaxed">
                     {solution.description}
                   </p>
                 </div>
 
-                <div className="mb-6">
-                  <h4 className="font-medium text-slate-900 mb-3">
+                <div className="mb-8">
+                  <h4 className="font-semibold text-base text-slate-900 mb-4">
                     What You&apos;ll Get
                   </h4>
-                  <ul className="space-y-2">
+                  <ul className="space-y-3">
                     {solution.features.map((feature, idx) => (
-                      <li key={idx} className="flex items-start">
-                        <Check className="h-4 w-4 text-pink-500 mt-1 mr-2 flex-shrink-0" />
-                        <span className="text-sm text-slate-600">
+                      <motion.li
+                        key={idx}
+                        className="flex items-start"
+                        initial={{ opacity: 0, x: -10 }}
+                        whileInView={{ opacity: 1, x: 0 }}
+                        transition={{ duration: 0.3, delay: 0.1 * idx }}
+                        viewport={{ once: true }}
+                      >
+                        <div className="h-5 w-5 rounded-full bg-pink-100 flex items-center justify-center mr-3 flex-shrink-0 mt-0.5">
+                          <Check className="h-3 w-3 text-pink-600" />
+                        </div>
+                        <span className="text-sm text-slate-700">
                           {feature}
                         </span>
-                      </li>
+                      </motion.li>
                     ))}
                   </ul>
                 </div>
 
-                <div className="mb-6 mt-auto">
-                  <span className="inline-block px-3 py-1 bg--50 text-pink-600 bg-pink-50 rounded-full text-xs font-medium">
+                <div className="mb-8 mt-auto">
+                  <span className="inline-block px-3 py-1.5 bg-pink-50 text-pink-600 rounded-full text-xs font-medium border border-pink-100">
                     {solution.stats}
                   </span>
                 </div>
