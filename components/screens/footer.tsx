@@ -13,21 +13,21 @@ export const getFooterData = {
     {
       title: "Solutions",
       items: [
-        { label: "BusinessGPS", href: "/organizations" },
+        { label: "For Organizations", href: "/organizations" },
         { label: "Career Circle", href: "/careercircle" },
+        { label: "CareerGPS", href: "/careergps" },
       ],
     },
     {
-      title: "CareerGPS",
+      title: "Company",
       items: [
-        { label: "Individual", href: "/careergps/individual" },
-        { label: "Organization", href: "/careergps/organization" },
-      ],
-    },
-    {
-      title: "Company & Legal",
-      items: [
+        { label: "About", href: "/about" },
         { label: "Contact", href: "/about#contact" },
+      ],
+    },
+    {
+      title: "Legal",
+      items: [
         { label: "Terms", href: "/terms" },
         { label: "Privacy", href: "/privacy" },
       ],

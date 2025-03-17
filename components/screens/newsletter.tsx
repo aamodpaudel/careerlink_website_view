@@ -11,12 +11,16 @@ export default function NewsletterSection() {
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubscribe = async (e) => {
+  interface SubscribeFormProps {
+    email: string;
+  }
+
+  const handleSubscribe = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!email || !email.includes("@")) return;
 
     setIsSubmitting(true);
-    await subscribeToNewsletter({ email });
+    await subscribeToNewsletter({ email } as SubscribeFormProps);
     toast.success("You've successfully subscribed to our newsletter!");
     setIsSubmitting(false);
     setIsSubmitted(true);
