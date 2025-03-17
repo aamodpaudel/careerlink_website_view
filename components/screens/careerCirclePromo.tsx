@@ -3,27 +3,33 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Rocket, Target, Award, Briefcase } from "lucide-react";
+import {
+  ArrowRight,
+  Users,
+  Lightbulb,
+  CalendarCheck,
+  TrendingUp,
+} from "lucide-react";
 import { motion } from "framer-motion";
 import { CAREER_GPS_URL } from "@/consts";
 import NewsletterSection from "./newsletter";
 
 const FEATURES = [
   {
-    icon: <Rocket className="h-4 w-4" />,
-    text: "Personalized career roadmaps",
+    icon: <Users className="h-4 w-4" />,
+    text: "Exclusive professional networking",
   },
   {
-    icon: <Target className="h-4 w-4" />,
-    text: "Access to industry experts",
+    icon: <Lightbulb className="h-4 w-4" />,
+    text: "Mentorship & career coaching",
   },
   {
-    icon: <Briefcase className="h-4 w-4" />,
-    text: "Exclusive job opportunities",
+    icon: <CalendarCheck className="h-4 w-4" />,
+    text: "Workshops & career events",
   },
   {
-    icon: <Award className="h-4 w-4" />,
-    text: "Skills assessment & development",
+    icon: <TrendingUp className="h-4 w-4" />,
+    text: "Career growth & upskilling",
   },
 ];
 
@@ -43,8 +49,7 @@ const TextSection = () => {
         transition={{ duration: 0.5, delay: 0.1 }}
         className="text-4xl sm:text-5xl font-bold tracking-tight mb-6 text-gray-900"
       >
-        Ready to {" "}
-        <span className="mt-1 text-pink-600">Grow?</span>
+        Ready to <span className="mt-1 text-pink-600">Grow?</span>
       </motion.h1>
 
       <motion.p

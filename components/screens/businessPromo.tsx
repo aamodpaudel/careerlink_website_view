@@ -3,27 +3,32 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Rocket, Target, Award, Briefcase } from "lucide-react";
+import {
+  ArrowRight,
+  Handshake,
+  BarChart,
+  Globe,
+  Building,
+} from "lucide-react";
 import { motion } from "framer-motion";
 import { CAREER_GPS_URL } from "@/consts";
 import NewsletterSection from "./newsletter";
-
 const FEATURES = [
   {
-    icon: <Rocket className="h-4 w-4" />,
-    text: "Personalized career roadmaps",
+    icon: <Handshake className="h-4 w-4" />,
+    text: "High-value business networking",
   },
   {
-    icon: <Target className="h-4 w-4" />,
-    text: "Access to industry experts",
+    icon: <BarChart className="h-4 w-4" />,
+    text: "Growth strategies & insights",
   },
   {
-    icon: <Briefcase className="h-4 w-4" />,
-    text: "Exclusive job opportunities",
+    icon: <Globe className="h-4 w-4" />,
+    text: "Global market access",
   },
   {
-    icon: <Award className="h-4 w-4" />,
-    text: "Skills assessment & development",
+    icon: <Building className="h-4 w-4" />,
+    text: "Exclusive business opportunities",
   },
 ];
 
