@@ -3,6 +3,8 @@ import { ArrowRight, CheckCircle, Dot, Mail } from "lucide-react";
 import { useState } from "react";
 import { Input } from "../ui/input";
 import { Button } from "../ui/button";
+import { subscribeToNewsletter } from "@/services/api/postService";
+import { toast } from "sonner";
 
 export default function NewsletterSection() {
   const [email, setEmail] = useState("");
@@ -14,7 +16,8 @@ export default function NewsletterSection() {
     if (!email || !email.includes("@")) return;
 
     setIsSubmitting(true);
-    await new Promise((resolve) => setTimeout(resolve, 1000));
+    await subscribeToNewsletter({ email });
+    toast.success("You've successfully subscribed to our newsletter!");
     setIsSubmitting(false);
     setIsSubmitted(true);
     setEmail("");
