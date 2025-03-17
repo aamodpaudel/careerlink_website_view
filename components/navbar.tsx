@@ -26,7 +26,7 @@ export default function Navbar() {
   //   },
   const navLinks = [
     {
-      href: "/careergps/individual",
+      href: "/careergps",
       label: "CareerGPS",
       hasSubmenu: false,
     },
