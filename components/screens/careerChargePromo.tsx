@@ -3,17 +3,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import {
-  ArrowRight,
-  Mail,
-  CheckCircle,
-  Rocket,
-  Target,
-  Award,
-  Briefcase,
-} from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import { ArrowRight, Rocket, Target, Award, Briefcase } from "lucide-react";
+import { motion } from "framer-motion";
 import { CAREER_GPS_URL } from "@/consts";
 import NewsletterSection from "./newsletter";
 
@@ -36,7 +27,6 @@ const FEATURES = [
   },
 ];
 
-// Text Section Component
 const TextSection = () => {
   const [isHovered, setIsHovered] = useState(false);
 

@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, CheckCircle, Mail } from "lucide-react";
+import { ArrowRight, CheckCircle, Dot, Mail } from "lucide-react";
 import { useState } from "react";
 import { Input } from "../ui/input";
 import { Button } from "../ui/button";
@@ -105,17 +105,7 @@ export default function NewsletterSection() {
                   </Button>
                 </form>
                 <p className="text-xs text-gray-600 flex items-center">
-                  <svg
-                    className="h-3 w-3 mr-1 text-pink-500"
-                    fill="currentColor"
-                    viewBox="0 0 20 20"
-                  >
-                    <path
-                      fillRule="evenodd"
-                      d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z"
-                      clipRule="evenodd"
-                    />
-                  </svg>
+                  <Dot className="h-2 w-2 mr-1" />
                   We respect your privacy. Unsubscribe anytime.
                 </p>
               </motion.div>
@@ -135,7 +125,7 @@ export default function NewsletterSection() {
                   <CheckCircle className="text-pink-600 h-6 w-6" />
                 </div>
                 <h4 className="text-xl font-semibold text-gray-800 mb-2">
-                  You're in!
+                  You&apos;re in!
                 </h4>
                 <p className="text-gray-600 text-center mb-3">
                   Thanks for subscribing to our newsletter!
