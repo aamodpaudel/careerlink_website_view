@@ -9,3 +9,11 @@ export type ContactDataType = {
 export const submitContactForm = (postData: ContactDataType) => {
   return api.post(getApiEndpoint("contact"), postData);
 };
+
+export type NewsletterDataType = {
+  email: string;
+};
+
+export const subscribeToNewsletter = (postData: NewsletterDataType) => {
+  return api.post(getApiEndpoint("newsletter"), postData);
+};
