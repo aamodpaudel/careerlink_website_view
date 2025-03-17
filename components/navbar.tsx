@@ -8,7 +8,6 @@ import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import {
   DropdownMenu,
   DropdownMenuContent,
-  DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { useState } from "react";
@@ -16,20 +15,24 @@ import { useState } from "react";
 export default function Navbar() {
   const pathname = usePathname();
   const [careerGpsOpen, setCareerGpsOpen] = useState(false);
-
+  //  {   For  CareerGPS submenu
+  //     href: "/careergps",
+  //     label: "CareerGPS",
+  //     hasSubmenu: true,
+  //     submenu: [
+  //       { href: "/careergps/individual", label: "Individual" },
+  //       { href: "/careergps/organization", label: "Organization" },
+  //     ],
+  //   },
   const navLinks = [
     {
-      href: "/careergps",
+      href: "/careergps/individual",
       label: "CareerGPS",
-      hasSubmenu: true,
-      submenu: [
-        { href: "/careergps/individual", label: "Individual" },
-        { href: "/careergps/organization", label: "Organization" },
-      ],
+      hasSubmenu: false,
     },
-    { href: "/businessgps", label: "BusinessGPS" },
-    { href: "/career-circle", label: "Career Circle" },
-    { href: "/about", label: "About Us" },
+    { href: "/businessgps", label: "BusinessGPS", hasSubmenu: false },
+    { href: "/career-circle", label: "Career Circle", hasSubmenu: false },
+    { href: "/about", label: "About Us", hasSubmenu: false },
   ];
 
   const isCareerGpsActive =
@@ -62,7 +65,7 @@ export default function Navbar() {
                   {link.label} <ChevronDown className="ml-1 h-4 w-4" />
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="center">
-                  {link.submenu?.map((subItem) => (
+                  {/* {link.submenu?.map((subItem) => (
                     <DropdownMenuItem key={subItem.href} asChild>
                       <Link
                         href={subItem.href}
@@ -75,7 +78,7 @@ export default function Navbar() {
                         {subItem.label}
                       </Link>
                     </DropdownMenuItem>
-                  ))}
+                  ))} */}
                 </DropdownMenuContent>
               </DropdownMenu>
             ) : (
@@ -129,7 +132,7 @@ export default function Navbar() {
 
                     {careerGpsOpen && (
                       <div className="ml-4 mt-1 flex flex-col space-y-1">
-                        {link.submenu?.map((subItem) => (
+                        {/* {link.submenu?.map((subItem) => (
                           <Link
                             key={subItem.href}
                             href={subItem.href}
@@ -147,7 +150,7 @@ export default function Navbar() {
                               </div>
                             )}
                           </Link>
-                        ))}
+                        ))} */}
                       </div>
                     )}
                   </div>
