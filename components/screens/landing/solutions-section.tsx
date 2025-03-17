@@ -50,7 +50,7 @@ const solutions = [
     ],
     videoDescription: "Discover how BusinessGPS transforms business operations",
     ctaText: "Try BusinessGPS",
-    href: "/businessgps",
+    href: "/organizations",
     popular: false,
   },
   {
@@ -71,7 +71,7 @@ const solutions = [
     videoDescription:
       "See how Career Circles foster professional growth through community",
     ctaText: "Join a Circle",
-    href: "/career-circle",
+    href: "/careercircle",
     popular: false,
   },
 ];
