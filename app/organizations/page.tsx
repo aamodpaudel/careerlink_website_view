@@ -10,10 +10,10 @@ export default function BusinessGPS() {
   return (
     <>
       <Herosection />
-      <ImpactSection />
-      <BusinessGPSHelp />
-      <ExpertiseSection />
       <OrganizationSection />
+      <BusinessGPSHelp />
+      <ImpactSection />
+      <ExpertiseSection />
       <BusinessPromo />
     </>
   );
