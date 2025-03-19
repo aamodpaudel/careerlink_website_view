@@ -186,13 +186,13 @@ export default function Herosection() {
                     </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
-                <Link href="/careergps/individual#ai-section">
+                <Link href="/aicircle">
                   <Button
                     size="lg"
                     variant="outline"
                     className="text-lg hover:cursor-pointer h-14 w-full md:w-auto border-pink-600 text-pink-600 hover:bg-pink-50 hover:text-pink-600"
                   >
-                    Learn AI skill <BrainCircuit className="ml-2" />
+                    Learn AI skills <BrainCircuit className="ml-2" />
                   </Button>
                 </Link>
               </motion.div>

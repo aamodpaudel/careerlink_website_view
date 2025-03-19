@@ -1,6 +1,6 @@
 import { COMMUNITY_URL } from "@/consts";
 
-const REMOTE_URL =
+export const REMOTE_URL =
   process.env.NEXT_PUBLIC_REMOTE_URL || COMMUNITY_URL;
 
 const apiEndpoints = {
