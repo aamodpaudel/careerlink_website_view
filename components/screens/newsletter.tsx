@@ -45,17 +45,8 @@ export default function NewsletterSection() {
                 className="space-y-6"
               >
                 <div>
-                  <div className="flex items-center mb-2">
-                    <div className="flex items-center justify-center h-7 w-7 rounded-full bg-pink-100 mr-2 text-pink-600">
-                      <Mail className="h-3.5 w-3.5" />
-                    </div>
-                    <span className="text-base font-medium text-pink-600">
-                      CAREER INSIDER
-                    </span>
-                  </div>
-
                   <h3 className="text-xl font-bold text-gray-800 mb-2">
-                    Get exclusive career insights
+                    Not ready yet?
                   </h3>
 
                   <div className="h-1 w-12 mb-3 bg-pink-500 rounded-full" />
@@ -136,10 +127,6 @@ export default function NewsletterSection() {
                 </h4>
                 <p className="text-gray-600 text-center mb-3">
                   Thanks for subscribing to our newsletter!
-                </p>
-                <p className="text-sm text-gray-500 text-center">
-                  Check your inbox for a confirmation email and exciting career
-                  content.
                 </p>
               </motion.div>
             )}

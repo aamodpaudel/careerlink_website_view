@@ -31,6 +31,7 @@ export default function Navbar() {
       hasSubmenu: false,
     },
     { href: "/careercircle", label: "Career Circle", hasSubmenu: false },
+    { href: "/aicircle", label: "AI Circle", hasSubmenu: false },
     { href: "/organizations", label: "For Organizations", hasSubmenu: false },
     { href: "/about", label: "About Us", hasSubmenu: false },
   ];

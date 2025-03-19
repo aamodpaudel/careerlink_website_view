@@ -3,29 +3,10 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Rocket, Target, Award, Briefcase } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
 import { CAREER_GPS_URL } from "@/consts";
 import NewsletterSection from "./newsletter";
-
-const FEATURES = [
-  {
-    icon: <Rocket className="h-4 w-4" />,
-    text: "Personalized career roadmaps",
-  },
-  {
-    icon: <Target className="h-4 w-4" />,
-    text: "Access to industry experts",
-  },
-  {
-    icon: <Briefcase className="h-4 w-4" />,
-    text: "Exclusive job opportunities",
-  },
-  {
-    icon: <Award className="h-4 w-4" />,
-    text: "Skills assessment & development",
-  },
-];
 
 const TextSection = () => {
   const [isHovered, setIsHovered] = useState(false);
@@ -63,23 +44,6 @@ const TextSection = () => {
         transition={{ duration: 0.5, delay: 0.3 }}
         className="space-y-8"
       >
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8 max-w-xl mx-auto lg:mx-0">
-          {FEATURES.map((feature, index) => (
-            <motion.div
-              key={index}
-              initial={{ x: -5, opacity: 0 }}
-              animate={{ x: 0, opacity: 1 }}
-              transition={{ delay: 0.4 + index * 0.1, duration: 0.3 }}
-              className="flex items-center space-x-2"
-            >
-              <div className="flex-shrink-0 h-6 w-6 rounded-full bg-white flex items-center justify-center text-pink-600">
-                {feature.icon}
-              </div>
-              <span className="text-gray-700">{feature.text}</span>
-            </motion.div>
-          ))}
-        </div>
-
         <div className="flex flex-col sm:flex-row items-center gap-3 justify-center lg:justify-start">
           <Link href={CAREER_GPS_URL} className="w-full sm:w-auto">
             <Button
@@ -112,7 +76,7 @@ const TextSection = () => {
 export default function CareerChargePromo() {
   return (
     <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-pink-50 via-pink-100 to-whites mt-8">
-      <div className="relative min-h-[65vh] flex items-center justify-center px-4 py-16">
+      <div className="relative min-h-[55vh] flex items-center justify-center px-4 py-16">
         <div className="w-full max-w-7xl mx-auto">
           <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
             <TextSection />

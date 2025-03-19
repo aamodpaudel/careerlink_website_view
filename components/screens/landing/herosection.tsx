@@ -25,6 +25,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import TextSwap from "@/components/text-swap";
 
 export default function Herosection() {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -111,6 +112,20 @@ export default function Herosection() {
       },
     },
   };
+  const taglines = [
+    {
+      heading: "Build Career with Clarity and Confidence",
+      subtext:
+        "Connect with the community, tools, and support for a better way to build your career",
+      highlightWords: ["Clarity", "Confidence"],
+    },
+    {
+      heading: "The Future Belongs to Those Who Embrace AI — Will You?",
+      subtext:
+        "AI is Transforming Every Job — Equip Yourself with the Skills to Thrive",
+      highlightWords: ["Will", "You", "Future", "AI", "?"],
+    },
+  ];
 
   return (
     <>
@@ -132,23 +147,7 @@ export default function Herosection() {
                 </Badge>
               </motion.div>
 
-              <motion.div
-                className="space-y-6"
-                initial="hidden"
-                animate="visible"
-                variants={textVariants}
-                transition={{ delay: 0.2 }}
-              >
-                <h1 className="text-3xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none">
-                  Build Career with <br />
-                  <span className="text-pink-600">Clarity </span>
-                  and <span className="text-pink-600">Confidence </span>
-                </h1>
-                <p className="text-muted-foreground md:text-xl">
-                  Connect with the community, tools, and support you need for a
-                  better way to build your career
-                </p>
-              </motion.div>
+              <TextSwap taglines={taglines} />
 
               <motion.div
                 className="flex flex-col space-y-4 md:flex-row md:space-x-4 md:space-y-0"
@@ -187,19 +186,19 @@ export default function Herosection() {
                     </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
-                <Link href="/careergps/individual#ai-section">
+                <Link href="/aicircle">
                   <Button
                     size="lg"
                     variant="outline"
                     className="text-lg hover:cursor-pointer h-14 w-full md:w-auto border-pink-600 text-pink-600 hover:bg-pink-50 hover:text-pink-600"
                   >
-                    Learn AI skill <BrainCircuit className="ml-2" />
+                    Learn AI skills <BrainCircuit className="ml-2" />
                   </Button>
                 </Link>
               </motion.div>
             </div>
 
-            <div className="-z-20 relative h-[300px] md:h-[600px] scale-95 order-first lg:order-last">
+            <div className="-z-20 relative h-[300px] md:h-[600px] scale-95 order-first lg:order-last hidden md:block">
               <motion.div
                 className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-5/12 w-[750px] h-[750px] rounded-full bg-gradient-to-b from-pink-100 to-white opacity-80"
                 initial="hidden"
@@ -313,7 +312,9 @@ export default function Herosection() {
                 variants={floatingItemVariants}
               >
                 <Briefcase className="text-yellow-600" size={24} />
-                <span className="text-sm font-medium">10+ Jobs Matched</span>
+                <span className="text-sm font-medium">
+                  10+ Ideal Jobs Available
+                </span>
               </motion.div>
 
               <motion.div

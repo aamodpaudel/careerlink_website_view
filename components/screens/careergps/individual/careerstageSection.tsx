@@ -33,9 +33,9 @@ function FeatureCard({ icon, title, description, features }: FeatureCardProps) {
         <Link href={CAREER_GPS_URL}>
           <Button
             size="lg"
-            className="bg-emerald-600 hover:bg-emerald-700 text-white text-md hover:cursor-pointer w-full md:w-auto "
+            className="bg-emerald-600 hover:bg-emerald-700 text-white text-md hover:cursor-pointer w-full md:w-auto"
           >
-            Try CareerGPS
+            Learn More
             <ArrowRight className="ml-2" />
           </Button>
         </Link>
@@ -48,32 +48,56 @@ export default function CareerStageSection() {
   const features = [
     {
       icon: <GraduationCap className="h-6 w-6" />,
-      title: "High School & College Students",
-      description: "Plan your academic and career path early",
+      title: "High School Students",
+      description:
+        "Explore passions, navigate college planning, and build skills",
       features: [
-        "Course selection guidance",
-        "Career exploration tools",
-        "College planning assistance",
+        "Interest exploration / career navigation ",
+        "College application process",
+        "Learn essential AI skills",
+        "Innovation & entrepreneurship ",
       ],
     },
     {
       icon: <Users className="h-6 w-6" />,
-      title: "Early-Mid Career Professionals",
-      description: "Build your foundation for success",
+      title: "College Students",
+      description: "Develop deeper expertise and collaborate for success",
       features: [
-        "Skill gap analysis",
-        "Job market insights",
-        "Career progression planning",
+        "Research collaboration",
+        "Job readiness",
+        "Learn essential AI skills",
+        "Innovation & entrepreneurship",
       ],
     },
     {
       icon: <Network className="h-6 w-6" />,
-      title: "Advanced Professionals",
-      description: "Stay ahead in leadership",
+      title: "Early Career Professionals (<5 yrs of work experience)",
+      description: "Advance your career, drive innovation, and grow",
       features: [
-        "Executive coaching",
-        "Industry trend analysis",
-        "Leadership development",
+        "Career growth or change",
+        "Learn essential AI skills",
+        "Innovation & entrepreneurship ",
+      ],
+    },
+    {
+      icon: <Network className="h-6 w-6" />,
+      title: "Mid Career Professionals (5-15 yrs)",
+      description: "Lead teams, enhance expertise, and elevate impact",
+      features: [
+        "Career growth or change",
+        "Learn essential AI skills",
+        "Innovation & entrepreneurship ",
+      ],
+    },
+    {
+      icon: <Network className="h-6 w-6" />,
+      title: "Advanced Professionals (15+ yrs)",
+      description: "Drive executive leadership, mentor others, and give back",
+      features: [
+        "Executive leadership",
+        "Giving back to society",
+        "Learn essential AI skills",
+        "Innovation & entrepreneurship",
       ],
     },
   ];
@@ -87,10 +111,26 @@ export default function CareerStageSection() {
       <p className="md:text-center text-muted-foreground md:text-xl mb-16 max-w-3xl mx-auto">
         Tailored guidance for wherever you are in your career journey
       </p>
-      <div className="grid gap-9 md:grid-cols-3">
-        {features.map((feature, index) => (
-          <FeatureCard key={index} {...feature} />
-        ))}
+
+      {/* Triangle layout container */}
+      <div className="flex flex-col items-center">
+        {/* Top row - 3 cards */}
+        <div className="flex flex-wrap justify-center gap-6 mb-6 w-full">
+          {features.slice(0, 3).map((feature, index) => (
+            <div key={index} className="w-full md:w-80">
+              <FeatureCard {...feature} />
+            </div>
+          ))}
+        </div>
+
+        {/* Bottom row - 2 cards */}
+        <div className="flex flex-wrap justify-center gap-6 w-full">
+          {features.slice(3, 5).map((feature, index) => (
+            <div key={index} className="w-full md:w-80">
+              <FeatureCard {...feature} />
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );

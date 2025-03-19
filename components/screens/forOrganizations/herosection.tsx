@@ -14,12 +14,11 @@ export default function HeroSection() {
     <section className="relative px-6 py-16 md:py-28 flex flex-col-reverse md:flex-row items-center justify-center gap-16">
       <div className="flex-1 space-y-6 text-left">
         <h1 className="text-4xl md:text-6xl font-bold tracking-tighter max-w-lg">
-          Your AI-Driven <span className="text-pink-600">Business</span>{" "}
-          Strategy Coach
+          Supercharge Your <span className="text-pink-600">Organization</span>
         </h1>
         <p className="text-muted-foreground md:text-lg max-w-2xl">
-          Transform your business with AI-powered insights and strategies. Stay
-          ahead of the competition in the digital age.
+          Empower your organization, enhance recruitment, and develop strategic AI
+          capabilities with careerlink.ai
         </p>
         <div className="flex items-center gap-4">
           <div className="flex -space-x-3">
@@ -35,8 +34,8 @@ export default function HeroSection() {
             ))}
           </div>
           <p className="text-sm text-gray-600">
-            <span className="font-semibold">100+</span> professionals are using
-            BusinessGPS
+            <span className="font-semibold">20000+</span> professionals are using 
+            careerlink
           </p>
         </div>
         <Link href="/portal">
@@ -44,7 +43,7 @@ export default function HeroSection() {
             size="lg"
             className="mt-6 bg-pink-600 hover:bg-pink-700 text-lg hover:cursor-pointer h-14 w-full md:w-auto"
           >
-            Try BusinessGPS for Free <ArrowRight className="ml-2" />
+            Try Careerlink for Free <ArrowRight className="ml-2" />
           </Button>
         </Link>
       </div>

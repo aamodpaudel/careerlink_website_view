@@ -1,5 +1,4 @@
 import CareerChargePromo from "@/components/screens/careerChargePromo";
-import AiSection from "@/components/screens/careergps/individual/aisection";
 import CareergpsWork from "@/components/screens/careergps/individual/careergpsWork";
 import CareerStageSection from "@/components/screens/careergps/individual/careerstageSection";
 import Herosection from "@/components/screens/careergps/individual/herosection";
@@ -10,7 +9,6 @@ export default function CareerGPS() {
     <>
       <Herosection />
       <CareerStageSection />
-      <AiSection />
       <CareergpsWork />
       <CareerChargePromo />
     </>
