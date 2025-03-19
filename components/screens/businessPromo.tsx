@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
-import { CAREER_GPS_URL } from "@/consts";
+import { COMMUNITY_URL } from "@/consts";
 import NewsletterSection from "./newsletter";
 
 const TextSection = () => {
@@ -35,7 +35,7 @@ const TextSection = () => {
         transition={{ duration: 0.5, delay: 0.2 }}
         className="text-xl leading-8 text-gray-700 mb-8 max-w-xl mx-auto lg:mx-0"
       >
-        Try BusinessGPS to discover how AI can drive growth for your
+        Try Careerlink to discover how AI can drive growth for your
         organization.
       </motion.p>
 
@@ -46,7 +46,7 @@ const TextSection = () => {
         className="space-y-8"
       >
         <div className="flex flex-col sm:flex-row items-center gap-3 justify-center lg:justify-start">
-          <Link href={CAREER_GPS_URL} className="w-full sm:w-auto">
+          <Link href={COMMUNITY_URL} className="w-full sm:w-auto">
             <Button
               size="lg"
               onMouseEnter={() => setIsHovered(true)}
@@ -54,7 +54,7 @@ const TextSection = () => {
               className="w-full sm:w-auto relative bg-pink-600 hover:bg-pink-700 text-white h-12 px-6 rounded-lg transition-all duration-200 shadow-md shadow-pink-500/10 hover:shadow-pink-500/20"
             >
               <span className="relative z-10 flex items-center">
-                Find your Circle
+                Try Careerlink for Free
                 <motion.div
                   animate={{ x: isHovered ? 3 : 0 }}
                   transition={{ duration: 0.2 }}

@@ -1,60 +1,64 @@
 import React from "react";
-import { Brain, BarChart3, GraduationCap } from "lucide-react";
-const steps = [
+import { Card, CardContent } from "@/components/ui/card";
+import {
+  Brain,
+  BarChart2,
+  Briefcase,
+  Lightbulb,
+} from "lucide-react";
+
+const features = [
   {
     icon: Brain,
-    title: "AI Investment Strategy",
+    title: "Career Development",
     description:
-      "Align AI investments with your business goals and market opportunities",
+      "Help employees navigate their career paths with CareerGPS and CareerCircle",
   },
   {
-    icon: GraduationCap,
-    title: "Workforce Upskilling",
-    description:
-      "Future-proof your team with AI-focused training and development programs",
+    icon: BarChart2,
+    title: "AI Skills Training",
+    description: "Train your workforce on essential AI skills for the future",
   },
   {
-    icon: BarChart3,
-    title: "Market Insights",
-    description: "Data-driven market analysis and competitive intelligence",
+    icon: Briefcase,
+    title: "Talent Recruitment",
+    description: "Find and attract top talent with AI-powered matching",
+  },
+  {
+    icon: Lightbulb,
+    title: "AI Strategy",
+    description: "Develop an AI investment strategy for business growth",
   },
 ];
 export default function BusinessGPSHelp() {
   return (
-    <section className="container py-12 md:py-24 max-w-7xl mx-auto bg-pink-50 rounded-2xl">
-      <div className="container mx-auto px-4 max-w-6xl">
+    <section
+      className="container py-12 md:py-24 max-w-7xl mx-auto bg bg-pink-50 rounded-2xl"
+      id="ai-section"
+    >
+      <div className="container mx-auto px-4 max-w-5xl">
         <h2 className="md:text-center text-4xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none mb-4">
-          How{" "}
-          <span className="text-pink-600 dark:text-pink-400">BusinessGPS</span>{" "}
-          Helps
+          How {" "}
+          <span className="text-pink-600 dark:text-pink-400">We</span> help
+          organizations
         </h2>
-        <p className="md:text-center text-muted-foreground md:text-xl mb-16 max-w-3xl mx-auto">
+        <p className="md:text-center text-muted-foreground md:text-xl mb-16  mx-auto">
           Blending digital intelligence with human expertise to guide your
           career growth journey
         </p>
-        <div className="container mx-auto px-4 py-12">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 ">
-            {steps.map((step) => {
-              const Icon = step.icon;
-              return (
-                <div
-                  key={step.title}
-                  className="flex flex-col text-center justify-center items-center "
-                >
-                  <div className="relative mb-4">
-                    <div className="w-20 h-20 bg-pink-600 rounded-full flex items-center justify-center shadow-sm">
-                      <Icon className="w-10 h-10 text-white" />
-                    </div>
+        <div className="mb-1">
+          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-2 max-w-4xl mx-auto">
+            {features.map((feature, index) => (
+              <Card key={index} className="bg-white border-0 shadow-sm">
+                <CardContent className="px-6 flex flex-col items-start space-y-4">
+                  <div className="p-2 rounded-full bg-pink-100">
+                    <feature.icon className="h-6 w-6 text-pink-600" />
                   </div>
-                  <div className="space-y-2  w-full max-w-xl">
-                    <h3 className="text-xl font-semibold">{step.title}</h3>
-                    <p className="text-sm text-muted-foreground">
-                      {step.description}
-                    </p>
-                  </div>
-                </div>
-              );
-            })}
+                  <h3 className="text-xl font-bold">{feature.title}</h3>
+                  <p className="text-muted-foreground">{feature.description}</p>
+                </CardContent>
+              </Card>
+            ))}
           </div>
         </div>
       </div>
