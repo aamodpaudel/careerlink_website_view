@@ -8,7 +8,7 @@ import { ArrowRight, Calendar, MapPin, Users, Clock } from "lucide-react";
 import { COMMUNITY_URL } from "@/consts";
 import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
-import { CircleCardProps } from "./featuredCareerCircles";
+import { CircleCardProps } from "../featuredCircles";
 
 function stripHtmlTags(html: string) {
   return html.replace(/<[^>]*>?/gm, "");

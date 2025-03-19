@@ -1,11 +1,4 @@
 import TopicCard from "@/components/topic-card";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
 import { Book, Briefcase, Lightbulb, Star, TrendingUp } from "lucide-react";
 
 export default function Home() {

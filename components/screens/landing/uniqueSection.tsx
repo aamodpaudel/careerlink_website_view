@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Users, Heart, TreesIcon as Plant, Smile, Sprout } from "lucide-react";
+import { Check, Users, Heart, Smile, Sprout } from "lucide-react";
 import { useState, useRef } from "react";
 import { cn } from "@/lib/utils";
 import Image from "next/image";
