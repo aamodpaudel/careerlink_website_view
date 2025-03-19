@@ -1,31 +1,31 @@
 import React from "react";
-import { Brain, Users, Focus } from "lucide-react";
+import { Users, Focus, UserCheck } from "lucide-react";
 const steps = [
   {
     icon: Users,
-    title: "Expert-Led Groups",
-    description:
-      "Learn from industry professionals and connect with peers in your field",
+    title: "Join a Circle",
+    description: "Pick a Circle based on your interest or industry",
   },
   {
     icon: Focus,
-    title: "Focused Learning",
+    title: "Learn Together",
     description:
-      "Structured programs designed to help you achieve your career goals",
+      "Meet weekly, work on practical use cases with people and build skills together",
   },
   {
-    icon: Brain,
-    title: "AI-Enhanced",
+    icon: UserCheck,
+    title: "Become a Leader",
     description:
-      "Digital career coach and AI tools to support your learning journey",
+      "Once you’ve mastered the basics, lead your own Circle and help others",
   },
 ];
 export default function CareerCircleGPSHelp() {
   return (
     <section className="container py-12 md:py-24 max-w-6xl mx-auto">
       <h2 className="md:text-center text-4xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none mb-4">
-        How <span className="text-pink-600 dark:text-pink-400">Circle</span>{" "}
-        Helps
+        How{" "}
+        <span className="text-pink-600 dark:text-pink-400">Career Circle</span>{" "}
+        Works
       </h2>
       <p className="md:text-center text-muted-foreground md:text-xl mb-16 max-w-3xl mx-auto">
         Join expert-led learning groups where digital innovation meets human
