@@ -12,7 +12,7 @@ export function TextSwap({
   useEffect(() => {
     const interval = setInterval(() => {
       setCurrentIndex((prevIndex) => (prevIndex + 1) % taglines.length);
-    }, 5000);
+    }, 8000);
     return () => clearInterval(interval);
   }, [taglines.length]);
 
