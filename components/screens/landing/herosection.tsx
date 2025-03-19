@@ -312,7 +312,9 @@ export default function Herosection() {
                 variants={floatingItemVariants}
               >
                 <Briefcase className="text-yellow-600" size={24} />
-                <span className="text-sm font-medium">10+ Jobs Matched</span>
+                <span className="text-sm font-medium">
+                  10+ Ideal Jobs Available
+                </span>
               </motion.div>
 
               <motion.div
