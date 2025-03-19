@@ -11,7 +11,7 @@ export default function CareerCircle() {
       <AICircleWork />
       <AiSection />
       <FeaturedCircles />
-      <BrowseCategories />
+      <BrowseCategories/>
     </>
   );
 }
