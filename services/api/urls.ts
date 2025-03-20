@@ -1,7 +1,8 @@
-import { COMMUNITY_URL } from "@/consts";
+import { AI_URL, COMMUNITY_URL } from "@/consts";
 
-export const REMOTE_URL =
-  process.env.NEXT_PUBLIC_REMOTE_URL || COMMUNITY_URL;
+export const REMOTE_URL = process.env.NEXT_PUBLIC_REMOTE_URL || COMMUNITY_URL;
+
+export const AI_REMOTE_URL = process.env.NEXT_PUBLIC_AI_REMOTE_URL || AI_URL;
 
 const apiEndpoints = {
   contact: "api/v1/contact-us/",

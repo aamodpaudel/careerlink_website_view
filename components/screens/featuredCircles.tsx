@@ -4,7 +4,7 @@ import type React from "react";
 
 import { useEffect, useState } from "react";
 import { Loader2 } from "lucide-react";
-import { getFeaturedGroups } from "@/services/api/getService";
+import { DomainType, getFeaturedGroups } from "@/services/api/getService";
 import CircleCard from "./careercircle/circle-card";
 
 type CircleLeader = {
@@ -34,7 +34,11 @@ export type CircleCardProps = {
   };
 };
 
-export default function FeaturedCircles() {
+export default function FeaturedCircles({
+  domain_type = "community",
+}: {
+  domain_type: DomainType;
+}) {
   const [featuredCircles, setFeaturedCircles] = useState<
     CircleCardProps["circle"][]
   >([]);
@@ -42,7 +46,7 @@ export default function FeaturedCircles() {
 
   useEffect(() => {
     setIsLoading(true);
-    getFeaturedGroups({ group_type: "circle" })
+    getFeaturedGroups({ group_type: "circle", domain_type })
       .then((response) => {
         if (response.data && Array.isArray(response.data.results)) {
           setFeaturedCircles(response.data.results);

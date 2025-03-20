@@ -10,8 +10,8 @@ export default function CareerCircle() {
     <>
       <HeroSection />
       <AICircleWork />
-      <FeaturedCircles />
-      <BrowseCategories/>
+      <FeaturedCircles domain_type="ai" />
+      <BrowseCategories />
       <CareerCirclePromo />
     </>
   );
