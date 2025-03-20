@@ -156,36 +156,15 @@ export default function Herosection() {
                 variants={textVariants}
                 transition={{ delay: 0.4 }}
               >
-                <DropdownMenu>
-                  <DropdownMenuTrigger asChild>
-                    <Button
-                      size="lg"
-                      className="bg-pink-600 hover:bg-pink-700 text-lg hover:cursor-pointer h-14 w-full md:w-auto"
-                    >
-                      Get Started <ArrowRight className="ml-2" />
-                    </Button>
-                  </DropdownMenuTrigger>
-                  <DropdownMenuContent align="start" className="w-56">
-                    <DropdownMenuItem asChild>
-                      <Link
-                        href="/portal#communities"
-                        className="w-full cursor-pointer"
-                      >
-                        <User className="mr-2 h-4 w-4" />
-                        Individual
-                      </Link>
-                    </DropdownMenuItem>
-                    <DropdownMenuItem asChild>
-                      <Link
-                        href="/portal#organizations"
-                        className="w-full cursor-pointer"
-                      >
-                        <Building2 className="mr-2 h-4 w-4" />
-                        Organization
-                      </Link>
-                    </DropdownMenuItem>
-                  </DropdownMenuContent>
-                </DropdownMenu>
+                <Link href="/portal#communities">
+                  <Button
+                    size="lg"
+                    className="bg-pink-600 hover:bg-pink-700 text-lg hover:cursor-pointer h-14 w-full md:w-auto"
+                  >
+                    Get Started <ArrowRight className="ml-2" />
+                  </Button>
+                </Link>
+
                 <Link href="/aicircle">
                   <Button
                     size="lg"

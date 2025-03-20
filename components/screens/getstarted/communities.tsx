@@ -326,8 +326,72 @@ export default function Communities() {
                 )}
               </div>
             </div>
+            {selectedOrg && appConfigGroup && (
+              <div className="mb-6 bg-white p-4 rounded-lg border-b border-slate-200">
+                <div className="flex items-center justify-between mb-3">
+                  <h4 className="font-medium text-slate-800">
+                    Selected Organization
+                  </h4>
+                  <Badge className="bg-green-100 text-green-700">Active</Badge>
+                </div>
 
-            <div className="p-4 md:p-6">
+                {(() => {
+                  const org = appConfigGroup.find(
+                    (o) => o.domain === selectedOrg
+                  );
+                  if (!org) return null;
+
+                  return (
+                    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                      <div className="flex items-center">
+                        {org.logo ? (
+                          <div className="h-16 w-16 mr-4 rounded overflow-hidden bg-white flex items-center justify-center">
+                            <Image
+                              src={org.logo}
+                              alt={org.name}
+                              width={64}
+                              height={64}
+                              className="max-h-14 w-auto object-contain"
+                            />
+                          </div>
+                        ) : (
+                          <div className="h-14 w-14 mr-4 rounded-full bg-slate-100 flex items-center justify-center">
+                            {org.group_type === "organization" ? (
+                              <Building className="h-8 w-8 text-pink-500" />
+                            ) : (
+                              <GraduationCap className="h-8 w-8 text-blue-500" />
+                            )}
+                          </div>
+                        )}
+                        <div>
+                          <p className="font-medium text-slate-900">
+                            {org.name}
+                          </p>
+                          <div className="flex items-center gap-2 flex-wrap">
+                            <p className="text-sm text-slate-500">
+                              {org.domain}
+                            </p>
+                            {getGroupTypeBadge(org.group_type)}
+                          </div>
+                        </div>
+                      </div>
+                      <Button
+                        size="sm"
+                        className="bg-pink-600 hover:bg-pink-700 text-white w-full sm:w-auto hover:cursor-pointer"
+                        onClick={() =>
+                          window.open("https://" + selectedOrg, "_blank")
+                        }
+                      >
+                        <ExternalLink className="mr-1 h-3 w-3" />
+                        Access
+                      </Button>
+                    </div>
+                  );
+                })()}
+              </div>
+            )}
+
+            <div className="px-4 pb-6">
               <div className="mb-6">
                 <h4 className="font-medium mb-3 text-slate-800 flex items-center">
                   <span>Featured Organizations</span>
@@ -380,73 +444,6 @@ export default function Communities() {
                   )}
                 </div>
               </div>
-
-              {selectedOrg && appConfigGroup && (
-                <div className="mb-6 bg-white p-4 rounded-lg border border-slate-200">
-                  <div className="flex items-center justify-between mb-3">
-                    <h4 className="font-medium text-slate-800">
-                      Selected Organization
-                    </h4>
-                    <Badge className="bg-green-100 text-green-700">
-                      Active
-                    </Badge>
-                  </div>
-
-                  {(() => {
-                    const org = appConfigGroup.find(
-                      (o) => o.domain === selectedOrg
-                    );
-                    if (!org) return null;
-
-                    return (
-                      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-                        <div className="flex items-center">
-                          {org.logo ? (
-                            <div className="h-16 w-16 mr-4 rounded overflow-hidden bg-white flex items-center justify-center">
-                              <Image
-                                src={org.logo}
-                                alt={org.name}
-                                width={64}
-                                height={64}
-                                className="max-h-14 w-auto object-contain"
-                              />
-                            </div>
-                          ) : (
-                            <div className="h-14 w-14 mr-4 rounded-full bg-slate-100 flex items-center justify-center">
-                              {org.group_type === "organization" ? (
-                                <Building className="h-8 w-8 text-pink-500" />
-                              ) : (
-                                <GraduationCap className="h-8 w-8 text-blue-500" />
-                              )}
-                            </div>
-                          )}
-                          <div>
-                            <p className="font-medium text-slate-900">
-                              {org.name}
-                            </p>
-                            <div className="flex items-center gap-2 flex-wrap">
-                              <p className="text-sm text-slate-500">
-                                {org.domain}
-                              </p>
-                              {getGroupTypeBadge(org.group_type)}
-                            </div>
-                          </div>
-                        </div>
-                        <Button
-                          size="sm"
-                          className="bg-pink-600 hover:bg-pink-700 text-white w-full sm:w-auto hover:cursor-pointer"
-                          onClick={() =>
-                            window.open("https://" + selectedOrg, "_blank")
-                          }
-                        >
-                          <ExternalLink className="mr-1 h-3 w-3" />
-                          Access
-                        </Button>
-                      </div>
-                    );
-                  })()}
-                </div>
-              )}
 
               <div>
                 <h4 className="font-medium mb-3 text-slate-800">
