@@ -7,24 +7,16 @@ import {
   Award,
   BrainCircuit,
   Briefcase,
-  Building2,
   CheckCircle,
   Lightbulb,
   Play,
   Sparkles,
-  User,
   Users,
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { useRef, useState } from "react";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
 import TextSwap from "@/components/text-swap";
 
 export default function Herosection() {
