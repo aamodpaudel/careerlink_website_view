@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Users, Heart, Smile, Sprout } from "lucide-react";
+import { Check, Users, Heart, Smile, Sprout, Quote, MessageCircle } from "lucide-react";
 import { useState, useRef } from "react";
 import { cn } from "@/lib/utils";
 import Image from "next/image";
@@ -157,7 +157,7 @@ export default function UniqueValues() {
             <div className="relative p-5 md:p-6 text-white">
               <div className="bg-black/30 backdrop-blur-md p-4 rounded-xl w-full mb-6 shadow-lg">
                 <div className="flex items-center mb-3">
-                  <div className="w-1.5 h-6 bg-white rounded-full mr-3" />
+                  <Quote className="w-6 h-6 mr-3 fill-white" />
                   <h4 className="text-base md:text-lg font-semibold">
                     Success Story
                   </h4>
@@ -186,7 +186,7 @@ export default function UniqueValues() {
 
               <div className="bg-black/30 backdrop-blur-md p-4 rounded-xl w-full mt-6 shadow-lg">
                 <div className="flex items-center mb-3">
-                  <div className="w-1.5 h-6 bg-white rounded-full mr-3" />
+                  <MessageCircle className="w-6 h-6 mr-3 fill-white" />
                   <h4 className="text-base md:text-lg font-semibold">
                     Here is how
                   </h4>

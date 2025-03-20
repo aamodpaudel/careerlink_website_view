@@ -13,9 +13,10 @@ export const getFooterData = {
     {
       title: "Solutions",
       items: [
-        { label: "For Organizations", href: "/organizations" },
-        { label: "Career Circle", href: "/careercircle" },
         { label: "CareerGPS", href: "/careergps" },
+        { label: "Career Circle", href: "/careercircle" },
+        { label: "AI Circle", href: "/aicircle" },
+        { label: "For Organizations", href: "/organizations" },
       ],
     },
     {
