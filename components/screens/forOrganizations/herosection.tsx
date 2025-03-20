@@ -38,7 +38,7 @@ export default function HeroSection() {
             careerlink
           </p>
         </div>
-        <Link href="/portal">
+        <Link href="/portal#organizations">
           <Button
             size="lg"
             className="mt-6 bg-pink-600 hover:bg-pink-700 text-lg hover:cursor-pointer h-14 w-full md:w-auto"

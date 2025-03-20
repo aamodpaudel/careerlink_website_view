@@ -327,7 +327,7 @@ export default function Communities() {
               </div>
             </div>
             {selectedOrg && appConfigGroup && (
-              <div className="mb-6 bg-white p-4 rounded-lg border-b border-slate-200">
+              <div className="mb-6 bg-white p-4  border-b border-slate-200">
                 <div className="flex items-center justify-between mb-3">
                   <h4 className="font-medium text-slate-800">
                     Selected Organization
