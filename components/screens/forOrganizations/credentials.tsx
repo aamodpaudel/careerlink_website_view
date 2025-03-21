@@ -38,7 +38,7 @@ export default function CredentailsSection() {
       className="py-12 max-w-7xl mx-auto md:text-center"
     >
       <motion.h2
-        className="text-4xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none md:p-2"
+        className="text-4xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none md:p-2 max-w-3xl mx-auto"
         initial={{ opacity: 0, y: -20 }}
         animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: -20 }}
         transition={{ duration: 0.5 }}
@@ -47,7 +47,7 @@ export default function CredentailsSection() {
         Can Trust
       </motion.h2>
       <motion.p
-        className="text-muted-foreground md:text-xl py-2 md:mb-16 max-w-2xl mx-auto text-lg"
+        className="text-muted-foreground md:text-xl md:mb-12 max-w-2xl mx-auto text-lg"
         initial={{ opacity: 0, y: -10 }}
         animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: -10 }}
         transition={{ duration: 0.5, delay: 0.2 }}
