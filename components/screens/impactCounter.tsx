@@ -1,5 +1,5 @@
 "use client";
-import { BUSINESS_GPS_CONSULTATIONS, CAREER_CIRCLES_COMPLETED, CAREER_GPS_CONSULTATIONS, NO_OF_PROFESSIONALS } from "@/consts";
+
 import { motion, useInView } from "framer-motion";
 import { useRef, useEffect } from "react";
 import { useState } from "react";
@@ -10,34 +10,7 @@ interface StatProps {
   subtext?: string;
 }
 
-const stats: StatProps[] = [
-  {
-    value: NO_OF_PROFESSIONALS,
-    suffix: "+",
-    description: "Registered Community Members",
-    subtext: "From 25+ countries",
-  },
-  {
-    value: CAREER_GPS_CONSULTATIONS,
-    suffix: "+",
-    description: "Career GPS Consultations",
-    subtext: "Personalized Career Advice",
-  },
-  {
-    value: BUSINESS_GPS_CONSULTATIONS,
-    suffix: "+",
-    description: "Business GPS Consultations",
-    subtext: "AI Investment and Talent Strategy",
-  },
-  {
-    value: CAREER_CIRCLES_COMPLETED,
-    suffix: "+",
-    description: "Career Circles Completed",
-    subtext: "Collaboration on Trending topics",
-  },
-];
-
-export default function ImpactSection() {
+export default function ImpactCounter({ stats }: { stats: StatProps[] }) {
   const sectionRef = useRef(null);
   const isInView = useInView(sectionRef, { once: true, amount: 0.2 });
 
@@ -46,23 +19,6 @@ export default function ImpactSection() {
       ref={sectionRef}
       className="py-12 max-w-7xl mx-auto md:text-center"
     >
-      <motion.h2
-        className="text-4xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none md:p-2"
-        initial={{ opacity: 0, y: -20 }}
-        animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: -20 }}
-        transition={{ duration: 0.5 }}
-      >
-        Our <span className="text-pink-600">Impact</span>
-      </motion.h2>
-      <motion.p
-        className="text-muted-foreground md:text-xl py-2 md:mb-16 max-w-2xl mx-auto text-lg"
-        initial={{ opacity: 0, y: -10 }}
-        animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: -10 }}
-        transition={{ duration: 0.5, delay: 0.2 }}
-      >
-        Join thousands of professionals who have already transformed their
-        careers with Careerlink
-      </motion.p>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 py-8">
         {stats.map((stat, index) => (
           <StatCard key={index} {...stat} index={index} isInView={isInView} />
@@ -81,7 +37,7 @@ function CountAnimation({ value, suffix }: { value: number; suffix: string }) {
     if (isInView) {
       let startValue = 0;
       const duration = 2000;
-      const interval = 20; 
+      const interval = 20;
       const increment = value / (duration / interval);
       const timer = setInterval(() => {
         startValue += increment;
