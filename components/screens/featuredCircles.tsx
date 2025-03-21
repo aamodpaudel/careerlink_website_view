@@ -64,7 +64,7 @@ export default function FeaturedCircles({
       .finally(() => {
         setIsLoading(false);
       });
-  }, []);
+  }, [domain_type]);
 
   return (
     <div className="min-h-screen pt-12">

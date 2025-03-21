@@ -148,22 +148,12 @@ export default function Herosection() {
                 variants={textVariants}
                 transition={{ delay: 0.4 }}
               >
-                <Link href="/portal#communities">
+                <Link href="/portal/individual">
                   <Button
                     size="lg"
                     className="bg-pink-600 hover:bg-pink-700 text-lg hover:cursor-pointer h-14 w-full md:w-auto"
                   >
                     Get Started <ArrowRight className="ml-2" />
-                  </Button>
-                </Link>
-
-                <Link href="/aicircle">
-                  <Button
-                    size="lg"
-                    variant="outline"
-                    className="text-lg hover:cursor-pointer h-14 w-full md:w-auto border-pink-600 text-pink-600 hover:bg-pink-50 hover:text-pink-600"
-                  >
-                    Learn AI skills <BrainCircuit className="ml-2" />
                   </Button>
                 </Link>
               </motion.div>

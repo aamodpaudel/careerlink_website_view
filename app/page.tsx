@@ -1,6 +1,6 @@
 import CareerChargePromo from "@/components/screens/careerChargePromo";
 import Herosection from "@/components/screens/landing/herosection";
-import ImpactSection from "@/components/screens/landing/impactsection";
+import ImpactSection from "@/components/screens/landing/ImpactSection";
 import { SolutionsSection } from "@/components/screens/landing/solutions-section";
 import UniqueValues from "@/components/screens/landing/uniqueSection";
 

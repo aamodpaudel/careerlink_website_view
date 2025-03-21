@@ -1,6 +1,7 @@
 "use client";
 
-import Communities from "@/components/screens/getstarted/communities";
+import BusinessGPSPromo from "@/components/screens/businessPromo";
+import Organizations from "@/components/screens/getstarted/Organizations";
 
 export default function Home() {
   return (
@@ -14,16 +15,15 @@ export default function Home() {
               </span>
             </div>
             <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none">
-              Your <span className="text-pink-600">Career Journey </span>
-              Starts Here
+              Organization <span className="text-pink-600">Portal</span>
             </h1>
             <p className="text-xl text-slate-600 max-w-2xl mx-auto">
-              One portal connecting you to all the resources you need to excel
-              professionally
+              Portal to access resources and tools specific to your organization
             </p>
           </div>
         </section>
-        <Communities />
+        <Organizations />
+        <BusinessGPSPromo />
       </main>
     </div>
   );

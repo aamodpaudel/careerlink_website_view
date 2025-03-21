@@ -1,15 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
+
 import Image from "next/image";
 import {
   Check,
   ExternalLink,
-  Users,
   Building,
-  Briefcase,
-  Brain,
   Loader,
   Search,
   X,
@@ -19,7 +16,6 @@ import {
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { getAppConfigGroup } from "@/services/api/getService";
-import { COMMUNITY_URL } from "@/consts";
 
 type Organization = {
   name: string;
@@ -28,7 +24,7 @@ type Organization = {
   group_type: "organization" | "institution";
 };
 
-export default function Communities() {
+export default function Organizations() {
   const [appConfigGroup, setAppConfigGroup] = useState<Organization[] | null>(
     null
   );
@@ -96,144 +92,8 @@ export default function Communities() {
   }, []);
 
   return (
-    <div className="py-8 md:py-16 bg-white">
-      <section className="container px-4 mx-auto mb-12 md:mb-20">
-        <div className="text-center mb-8 md:mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-2 md:mb-3">
-            Career <span className="text-pink-600">Communities</span>
-          </h2>
-          <p className="text-slate-600 max-w-2xl mx-auto text-sm md:text-base">
-            Join specialized communities to accelerate your career growth
-          </p>
-        </div>
-
-        <div className="grid gap-6 md:gap-8 md:grid-cols-2 max-w-4xl mx-auto">
-          <div className="bg-white rounded-xl border border-slate-100 shadow-sm overflow-hidden transition-all duration-300 hover:shadow-md hover:border-pink-100 flex flex-col h-full">
-            <div className="border-b border-slate-100 p-4 md:p-6">
-              <div className="flex items-center gap-3 mb-3 md:mb-4">
-                <div className="bg-pink-50 p-2 rounded-full">
-                  <Briefcase className="h-5 w-5 text-pink-500" />
-                </div>
-                <h3 className="text-lg md:text-xl font-medium text-slate-900">
-                  General Career
-                </h3>
-              </div>
-              <p className="text-slate-600 text-xs md:text-sm">
-                Connect with professionals, access tools, and get support to
-                build your career effectively.
-              </p>
-            </div>
-
-            <div className="p-4 md:p-6 flex-grow">
-              <h4 className="font-medium mb-3 md:mb-4 text-slate-800">
-                What You&apos;ll Get
-              </h4>
-              <ul className="space-y-2 md:space-y-3 mb-6">
-                {[
-                  "Resume Review & Feedback",
-                  "Interview Preparation Sessions",
-                  "Professional Networking Events",
-                ].map((feature, index) => (
-                  <li key={index} className="flex items-start gap-2.5">
-                    <div className="rounded-full bg-pink-100 h-5 w-5 mt-0.5 flex items-center justify-center flex-shrink-0">
-                      <Check className="h-3 w-3 text-pink-500" />
-                    </div>
-                    <span className="text-xs md:text-sm text-slate-600">
-                      {feature}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="px-4 md:px-6 pb-4 md:pb-6 mt-auto">
-              <Button
-                className="w-full bg-pink-600 hover:bg-pink-700 text-white"
-                asChild
-              >
-                <Link
-                  href={COMMUNITY_URL}
-                  target="_blank"
-                  className="flex items-center justify-center"
-                >
-                  <Users className="mr-2 h-4 w-4" />
-                  Join Career Community
-                </Link>
-              </Button>
-            </div>
-          </div>
-
-          <div className="bg-white rounded-xl border border-pink-200 shadow-sm overflow-hidden transition-all duration-300 hover:shadow-md flex flex-col h-full relative">
-            <Badge className="absolute top-3 right-3 bg-pink-100 text-pink-600 hover:bg-pink-100">
-              Popular
-            </Badge>
-
-            <div className="border-b border-slate-100 p-4 md:p-6">
-              <div className="flex items-center gap-3 mb-3 md:mb-4">
-                <div className="bg-pink-50 p-2 rounded-full">
-                  <Brain className="h-5 w-5 text-pink-500" />
-                </div>
-                <h3 className="text-lg md:text-xl font-medium text-slate-900">
-                  AI Careers
-                </h3>
-              </div>
-              <p className="text-slate-600 text-xs md:text-sm">
-                The ultimate hub for AI enthusiasts to unite, learn, and lead
-                the AI revolution.
-              </p>
-            </div>
-
-            <div className="p-4 md:p-6 flex-grow">
-              <h4 className="font-medium mb-3 md:mb-4 text-slate-800">
-                What You&apos;ll Get
-              </h4>
-              <ul className="space-y-2 md:space-y-3 mb-6">
-                {[
-                  "AI Learning Paths & Resources",
-                  "AI Project Showcase & Feedback",
-                  "AI Mentorship Program",
-                ].map((feature, index) => (
-                  <li key={index} className="flex items-start gap-2.5">
-                    <div className="rounded-full bg-pink-100 h-5 w-5 mt-0.5 flex items-center justify-center flex-shrink-0">
-                      <Check className="h-3 w-3 text-pink-500" />
-                    </div>
-                    <span className="text-xs md:text-sm text-slate-600">
-                      {feature}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="px-4 md:px-6 pb-4 md:pb-6 mt-auto">
-              <Button
-                className="w-full bg-pink-600 hover:bg-pink-700 text-white"
-                asChild
-              >
-                <Link
-                  href="https://ai.careerlink.ai/"
-                  target="_blank"
-                  className="flex items-center justify-center"
-                >
-                  <Users className="mr-2 h-4 w-4" />
-                  Join AI Community
-                </Link>
-              </Button>
-            </div>
-          </div>
-        </div>
-      </section>
-
+    <div className=" bg-white">
       <section className="container px-4 mx-auto" id="organizations">
-        <div className="text-center mb-6 md:mb-10">
-          <h2 className="text-3xl md:text-4xl font-bold text-pink-600 mb-2 md:mb-3">
-            Organization <span className="text-slate-900">Portal</span>
-          </h2>
-          <p className="text-slate-600 max-w-2xl mx-auto text-sm md:text-base">
-            Portal to access resources and tools specific to your organization
-          </p>
-        </div>
-
         <div className="max-w-4xl mx-auto">
           <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden transition-all duration-300 flex flex-col">
             <div className="border-b border-slate-100 p-4 md:p-6 bg-white">
@@ -249,7 +109,7 @@ export default function Communities() {
                 <div className="flex gap-2">
                   {appConfigGroup && (
                     <Badge className="bg-pink-50 text-pink-600 hover:bg-pink-50">
-                      Total: {appConfigGroup.length}
+                      Total: {appConfigGroup.length} +
                     </Badge>
                   )}
                 </div>
