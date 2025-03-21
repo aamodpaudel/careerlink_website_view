@@ -7,8 +7,8 @@ export default function CareerCircle() {
   return (
     <>
       <Herosection />
-      <CareerCircleGPSHelp />
       <FeaturedCircles />
+      <CareerCircleGPSHelp />
       <CareerCirclePromo />
     </>
   );
