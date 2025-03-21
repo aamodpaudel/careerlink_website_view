@@ -39,7 +39,7 @@ export default function HeroSection() {
             joined our circles.
           </p>
         </div>
-        <Link href="/portal">
+        <Link href="/portal/individual">
           <Button
             size="lg"
             className="mt-6 bg-pink-600 hover:bg-pink-700 text-lg hover:cursor-pointer h-14 w-full md:w-auto"
