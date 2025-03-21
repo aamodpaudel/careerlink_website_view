@@ -5,7 +5,6 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
-import { COMMUNITY_URL } from "@/consts";
 import NewsletterSection from "./newsletter";
 
 const TextSection = () => {
