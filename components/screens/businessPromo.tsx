@@ -46,7 +46,7 @@ const TextSection = () => {
         className="space-y-8"
       >
         <div className="flex flex-col sm:flex-row items-center gap-3 justify-center lg:justify-start">
-          <Link href={COMMUNITY_URL} className="w-full sm:w-auto">
+          <Link href="/portal/organization" className="w-full sm:w-auto">
             <Button
               size="lg"
               onMouseEnter={() => setIsHovered(true)}

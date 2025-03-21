@@ -109,7 +109,7 @@ export default function Organizations() {
                 <div className="flex gap-2">
                   {appConfigGroup && (
                     <Badge className="bg-pink-50 text-pink-600 hover:bg-pink-50">
-                      Total: {appConfigGroup.length}
+                      Total: {appConfigGroup.length} +
                     </Badge>
                   )}
                 </div>
