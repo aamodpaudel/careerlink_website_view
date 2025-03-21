@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import {COMMUNITY_URL } from "@/consts";
+import {CAREER_GPS_URL, COMMUNITY_URL } from "@/consts";
 import CareerChargePromo from "@/components/screens/careerChargePromo";
 
 type CommunityFeature = string;
@@ -63,7 +63,7 @@ const communitiesData: Community[] = [
       "1:1 Career Coaching Sessions",
     ],
     buttonText: "Get Started",
-    buttonLink: "/careergps"
+    buttonLink: CAREER_GPS_URL,
   },
   {
     id: "general",
