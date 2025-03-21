@@ -5,7 +5,6 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
-import { CAREER_GPS_URL } from "@/consts";
 import NewsletterSection from "./newsletter";
 
 const TextSection = () => {
@@ -44,7 +43,7 @@ const TextSection = () => {
         className="space-y-8"
       >
         <div className="flex flex-col sm:flex-row items-center gap-3 justify-center lg:justify-start">
-          <Link href={CAREER_GPS_URL} className="w-full sm:w-auto">
+          <Link href="/portal/individual" className="w-full sm:w-auto">
             <Button
               size="lg"
               onMouseEnter={() => setIsHovered(true)}
