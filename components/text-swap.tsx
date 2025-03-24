@@ -5,20 +5,27 @@ import { motion } from "framer-motion";
 export function TextSwap({
   taglines,
 }: {
-  taglines: { heading: string; subtext: string; highlightWords?: string[] }[];
+  taglines: {
+    heading: string;
+    subtext: string;
+    highlightWords?: string[];
+    duration?: number;
+  }[];
 }) {
   const [currentIndex, setCurrentIndex] = useState(0);
 
   useEffect(() => {
+    const currentDuration = taglines[currentIndex].duration || 8000;
+
     const interval = setInterval(() => {
       setCurrentIndex((prevIndex) => (prevIndex + 1) % taglines.length);
-    }, 8000);
+    }, currentDuration);
+
     return () => clearInterval(interval);
-  }, [taglines.length]);
+  }, [taglines.length, currentIndex, taglines]);
 
   const renderHighlightedHeading = () => {
     const { heading, highlightWords = [] } = taglines[currentIndex];
-
     if (!highlightWords.length) {
       return heading;
     }
@@ -28,7 +35,6 @@ export function TextSwap({
     );
 
     const pattern = new RegExp(`(${escapedWords.join("|")})`, "gi");
-
     const parts = [];
     let lastIndex = 0;
     let match;
@@ -40,12 +46,10 @@ export function TextSwap({
           highlight: false,
         });
       }
-
       parts.push({
         text: match[0],
         highlight: true,
       });
-
       lastIndex = pattern.lastIndex;
     }
 

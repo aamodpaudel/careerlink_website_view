@@ -8,13 +8,12 @@ import { ArrowRight, Calendar, MapPin, Users, Clock } from "lucide-react";
 import { COMMUNITY_URL } from "@/consts";
 import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
-import { CircleCardProps } from "../featuredCircles";
-
+import { groupCardProps } from "../featuredGroup";
 function stripHtmlTags(html: string) {
   return html.replace(/<[^>]*>?/gm, "");
 }
 
-export default function CircleCard({ circle }: CircleCardProps) {
+export default function CircleCard({ circle }: { circle: groupCardProps }) {
   const [isHovered, setIsHovered] = useState(false);
   const [animateCapacity, setAnimateCapacity] = useState(false);
 

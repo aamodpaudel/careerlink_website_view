@@ -10,9 +10,16 @@ interface FeatureCardProps {
   title: string;
   description: string;
   features: string[];
+  href?: string;
 }
 
-function FeatureCard({ icon, title, description, features }: FeatureCardProps) {
+function FeatureCard({
+  icon,
+  title,
+  description,
+  features,
+  href,
+}: FeatureCardProps) {
   return (
     <Card className="flex flex-col h-full mt-6 shadow-muted">
       <CardContent className="flex-grow flex flex-col px-6 space-y-4">
@@ -30,7 +37,7 @@ function FeatureCard({ icon, title, description, features }: FeatureCardProps) {
             </li>
           ))}
         </ul>
-        <Link href={CAREER_GPS_URL}>
+        <Link href={href || CAREER_GPS_URL}>
           <Button
             size="lg"
             className="bg-emerald-600 hover:bg-emerald-700 text-white text-md hover:cursor-pointer w-full md:w-auto"
@@ -57,6 +64,7 @@ export default function CareerStageSection() {
         "Learn essential AI skills",
         "Innovation & entrepreneurship ",
       ],
+      href: "/careergps/highschool",
     },
     {
       icon: <Users className="h-6 w-6" />,
@@ -68,6 +76,7 @@ export default function CareerStageSection() {
         "Learn essential AI skills",
         "Innovation & entrepreneurship",
       ],
+      href: "#",
     },
     {
       icon: <Network className="h-6 w-6" />,
@@ -78,6 +87,7 @@ export default function CareerStageSection() {
         "Learn essential AI skills",
         "Innovation & entrepreneurship ",
       ],
+      href: "#",
     },
     {
       icon: <Network className="h-6 w-6" />,
@@ -88,6 +98,7 @@ export default function CareerStageSection() {
         "Learn essential AI skills",
         "Innovation & entrepreneurship ",
       ],
+      href: "#",
     },
     {
       icon: <Network className="h-6 w-6" />,
@@ -99,6 +110,7 @@ export default function CareerStageSection() {
         "Learn essential AI skills",
         "Innovation & entrepreneurship",
       ],
+      href: "#",
     },
   ];
 
