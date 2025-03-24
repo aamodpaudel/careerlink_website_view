@@ -106,16 +106,18 @@ export default function Herosection() {
   };
   const taglines = [
     {
-      heading: "Build Career with Clarity and Confidence",
-      subtext:
-        "Connect with the community, tools, and support for a better way to build your career",
-      highlightWords: ["Clarity", "Confidence"],
-    },
-    {
       heading: "The Future Belongs to Those Who Embrace AI — Will You?",
       subtext:
         "AI is Transforming Every Job — Equip Yourself with the Skills to Thrive",
       highlightWords: ["Will", "You", "Future", "AI", "?"],
+      duration: 10000,
+    },
+    {
+      heading: "Build Career with Clarity and Confidence",
+      subtext:
+        "Connect with the community, tools, and support for a better way to build your career",
+      highlightWords: ["Clarity", "Confidence"],
+      duration: 5000,
     },
   ];
 
