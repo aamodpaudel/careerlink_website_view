@@ -93,7 +93,6 @@ export default function NewsletterSection() {
                     Connect with us on:
                   </h4>
 
-
                   <div className="flex space-x-3 mb-2">
                     <button
                       onClick={() => togglePlatform("email")}
@@ -131,7 +130,6 @@ export default function NewsletterSection() {
                       <span className="text-xs font-medium">LinkedIn</span>
                     </button>
                   </div>
-
 
                   <AnimatePresence mode="wait">
                     {expandedPlatform === "email" && (
@@ -234,8 +232,8 @@ export default function NewsletterSection() {
 
                           <p className="text-xs text-gray-600 flex items-center mt-3">
                             <Dot className="h-2 w-2 mr-1" />
-                            You'll be redirected to YouTube to complete your
-                            subscription.
+                            You&apos;ll be redirected to YouTube to complete
+                            your subscription.
                           </p>
                         </div>
                       </motion.div>
@@ -276,7 +274,7 @@ export default function NewsletterSection() {
 
                           <p className="text-xs text-gray-600 flex items-center mt-3">
                             <Dot className="h-2 w-2 mr-1" />
-                            You'll be redirected to LinkedIn to complete
+                            You&apos;ll be redirected to LinkedIn to complete
                             following.
                           </p>
                         </div>

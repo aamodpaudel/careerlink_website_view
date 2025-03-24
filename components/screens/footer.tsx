@@ -1,7 +1,7 @@
 // components/Footer.tsx
 import { FC } from "react";
 import Link from "next/link";
-import { Instagram, Linkedin, Youtube } from "lucide-react";
+import {  Linkedin, Youtube } from "lucide-react";
 import Image from "next/image";
 import { LINKEDIN_URL, YOUTUBE_URL } from "@/consts";
 
