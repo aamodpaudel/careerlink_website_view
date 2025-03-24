@@ -15,7 +15,7 @@ import {
   ChevronUp,
   ChevronDown,
 } from "lucide-react";
-import FeaturedCircles from "../featuredCircles";
+import FeaturedCircles from "../featuredGroup";
 import TopicCard from "@/components/topic-card";
 import { Button } from "@/components/ui/button";
 

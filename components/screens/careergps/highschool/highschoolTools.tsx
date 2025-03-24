@@ -57,7 +57,7 @@ export default function HighSchoolTools() {
       icon: <Compass className="h-6 w-6" />,
       title: "Interest Explorer",
       description:
-        "Discover your natural talents and interests through interactive assessments and guided reflection activities.",
+        "Helps students discover their interests and potential career paths",
       link: "https://gps.careerlink.ai/careergps/interest-explorer-3139cddc3a",
       color: "bg-pink-600",
     },
@@ -88,7 +88,7 @@ export default function HighSchoolTools() {
   ];
 
   return (
-    <section className="container py-12 md:py-24 max-w-5xl mx-auto">
+    <section className="container py-12 md:py-24 max-w-4xl mx-auto">
       <div className="text-center mb-16">
         <h2 className="text-4xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none mb-4">
           Essential{" "}

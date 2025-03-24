@@ -12,26 +12,24 @@ type CircleLeader = {
   title: string;
   avatar: string;
 };
-export type CircleCardProps = {
-  circle: {
-    id: string | number;
-    name: string;
-    description: string;
-    badge?: string;
-    title?: string;
-    leader?: CircleLeader;
-    href?: string;
-    cover_image?: string | null;
-    start_date?: string;
-    end_date?: string;
-    countries?: string[];
-    maximum_size?: number;
-    total_members?: string | number;
-    name_slug?: string;
-    is_featured?: boolean;
-    skills_detailed?: Array<{ id: number; name: string }>;
-    topics_detailed?: Array<{ id: number; name: string }>;
-  };
+export type groupCardProps = {
+  id: string | number;
+  name: string;
+  description: string;
+  badge?: string;
+  title?: string;
+  leader?: CircleLeader;
+  href?: string;
+  cover_image?: string | null;
+  start_date?: string;
+  end_date?: string;
+  countries?: string[];
+  maximum_size?: number;
+  total_members?: string | number;
+  name_slug?: string;
+  is_featured?: boolean;
+  skills_detailed?: Array<{ id: number; name: string }>;
+  topics_detailed?: Array<{ id: number; name: string }>;
 };
 
 export default function FeaturedCircles({
@@ -40,7 +38,7 @@ export default function FeaturedCircles({
   domain_type: DomainType;
 }) {
   const [featuredCircles, setFeaturedCircles] = useState<
-    CircleCardProps["circle"][]
+    groupCardProps[]
   >([]);
   const [isLoading, setIsLoading] = useState(true);
 
