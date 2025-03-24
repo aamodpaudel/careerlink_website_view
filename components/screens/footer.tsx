@@ -1,8 +1,9 @@
 // components/Footer.tsx
 import { FC } from "react";
 import Link from "next/link";
-import { Instagram, Youtube } from "lucide-react";
+import { Instagram, Linkedin, Youtube } from "lucide-react";
 import Image from "next/image";
+import { LINKEDIN_URL, YOUTUBE_URL } from "@/consts";
 
 export const getFooterData = {
   logo: {
@@ -35,10 +36,14 @@ export const getFooterData = {
     },
   ],
   socialLinks: [
-    { name: "Instagram", href: "https://instagram.com", icon: Instagram },
+    {
+      name: "LinkedIn",
+      href: LINKEDIN_URL,
+      icon: Linkedin,
+    },
     {
       name: "YouTube",
-      href: "https://www.youtube.com/@careerlinkdotai",
+      href: YOUTUBE_URL,
       icon: Youtube,
     },
   ],
