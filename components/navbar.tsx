@@ -196,7 +196,8 @@ export default function Navbar() {
                 )}
 
                 <Link
-                  href="/login"
+                  href={COMMUNITY_URL + "/login"}
+                  target="_blank"
                   className="mt-4 flex items-center justify-center gap-2 rounded-lg bg-pink-600 px-4 py-3 text-lg font-medium text-white transition-all duration-200 hover:bg-pink-700"
                 >
                   <LogIn className="h-5 w-5" />
