@@ -157,7 +157,7 @@ export default function CareerQuestionnaire({
               >
                 {Object.entries(careerStagesAndGoals).map(
                   ([key, { label }]) => (
-                    <div key={key} className="flex items-center space-x-2">
+                    <div key={key} className="flex items-center space-x-2 justify-start">
                       <RadioGroupItem value={key} id={key} />
                       <Label htmlFor={key}>{label}</Label>
                     </div>
@@ -179,7 +179,7 @@ export default function CareerQuestionnaire({
               {preferences.careerStage && (
                 <div className="space-y-3">
                   {availableGoals.map((goal) => (
-                    <div key={goal} className="flex items-start space-x-2">
+                    <div key={goal} className="flex items-center space-x-2">
                       <Checkbox
                         id={`goal-${goal}`}
                         checked={isGoalSelected(goal)}
