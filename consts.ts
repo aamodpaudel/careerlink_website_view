@@ -7,6 +7,7 @@ export const BUSINESS_GPS_CONSULTATIONS = 10;
 export const CAREER_CIRCLES_COMPLETED = 25;
 export const COMMUNITY_URL = "https://gps.careerlink.ai";
 export const AI_URL = "https://ai.careerlink.ai";
+export const AI_CAREER_GPS_URL = "https://ai.careerlink.ai/careergps";
 export const CAREER_GPS_URL = "https://gps.careerlink.ai/careergps";
 export const LINKEDIN_URL = "https://www.linkedin.com/company/careerlink-ai/";
 export const YOUTUBE_URL = "https://www.youtube.com/@careerlink-ai";

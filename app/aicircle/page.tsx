@@ -2,13 +2,13 @@ import AICircleWork from "@/components/screens/aicircle/aicircleWorks";
 import BrowseCategories from "@/components/screens/aicircle/BrowseCategories";
 import HeroSection from "@/components/screens/aicircle/herosection";
 import CareerCirclePromo from "@/components/screens/careerCirclePromo";
-import FeaturedCircles from "@/components/screens/featuredGroup";
+import FeaturedGroups from "@/components/screens/featuredGroup";
 
 export default function CareerCircle() {
   return (
     <>
       <HeroSection />
-      <FeaturedCircles domain_type="ai" />
+      <FeaturedGroups domain_type="ai" group_type="circle" />
       <BrowseCategories />
       <AICircleWork />
       <CareerCirclePromo />

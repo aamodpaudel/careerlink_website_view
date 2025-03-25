@@ -8,12 +8,18 @@ import { ArrowRight, Calendar, MapPin, Users, Clock } from "lucide-react";
 import { COMMUNITY_URL } from "@/consts";
 import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
-import { groupCardProps } from "../featuredGroup";
+import { groupCardProps } from "./screens/featuredGroup";
 function stripHtmlTags(html: string) {
   return html.replace(/<[^>]*>?/gm, "");
 }
 
-export default function CircleCard({ circle }: { circle: groupCardProps }) {
+export default function GroupCard({
+  circle,
+  group_type,
+}: {
+  circle: groupCardProps;
+  group_type: string;
+}) {
   const [isHovered, setIsHovered] = useState(false);
   const [animateCapacity, setAnimateCapacity] = useState(false);
 
@@ -233,7 +239,7 @@ export default function CircleCard({ circle }: { circle: groupCardProps }) {
               <div className="absolute inset-0 overflow-hidden animate-shimmer bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full"></div>
             )}
 
-            <span>{isFull ? "Circle Full" : "Join Circle"}</span>
+            <span>{isFull ? group_type + " Full" : "Join " + group_type}</span>
             {!isFull && (
               <ArrowRight className="h-4 w-4 transition-transform duration-300" />
             )}
