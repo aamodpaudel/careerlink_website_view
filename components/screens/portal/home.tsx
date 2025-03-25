@@ -58,7 +58,7 @@ const communitiesData: Community[] = [
   {
     id: "careerGPS",
     icon: "Compass",
-    title: "Career GPS",
+    title: "CareerGPS",
     description:
       "Navigate your career journey with personalized guidance and support.",
     features: [
@@ -66,7 +66,7 @@ const communitiesData: Community[] = [
       "Career Planning Workshops",
       "1:1 Career Coaching Sessions",
     ],
-    buttonText: "Explore Career GPS",
+    buttonText: "Explore CareerGPS",
     buttonLink: CAREER_GPS_URL,
     priority: 1,
   },
@@ -104,7 +104,7 @@ const communitiesData: Community[] = [
   {
     id: "aiGPS",
     icon: "Brain",
-    title: "AI Career GPS",
+    title: "AI CareerGPS",
     description:
       "Specialized career guidance for AI professionals and enthusiasts.",
     features: [
@@ -112,7 +112,7 @@ const communitiesData: Community[] = [
       "AI Skills Assessment",
       "AI Industry Mentorship",
     ],
-    buttonText: "Explore AI Career GPS",
+    buttonText: "Explore AI CareerGPS",
     buttonLink: AI_CAREER_GPS_URL,
     priority: 0,
   },
