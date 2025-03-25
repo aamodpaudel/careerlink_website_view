@@ -139,7 +139,7 @@ export default function CareerQuestionnaire({
             Welcome to CareerLink
           </CardTitle>
           <CardDescription>
-            Let's personalize your experience based on your career journey
+            Let&apos;s personalize your experience based on your career journey
           </CardDescription>
           <Progress value={progress} className="h-2 mt-2" />
         </CardHeader>
@@ -157,7 +157,10 @@ export default function CareerQuestionnaire({
               >
                 {Object.entries(careerStagesAndGoals).map(
                   ([key, { label }]) => (
-                    <div key={key} className="flex items-center space-x-2 justify-start">
+                    <div
+                      key={key}
+                      className="flex items-center space-x-2 justify-start"
+                    >
                       <RadioGroupItem value={key} id={key} />
                       <Label htmlFor={key}>{label}</Label>
                     </div>

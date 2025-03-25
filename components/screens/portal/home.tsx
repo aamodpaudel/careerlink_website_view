@@ -238,7 +238,7 @@ export default function Home({
                 {highlightAI && (
                   <span> with an interest in AI technologies</span>
                 )}
-                , we've customized your experience.
+                , we&apos;ve customized your experience.
               </p>
               <div className="text-sm text-slate-600">
                 <p>
