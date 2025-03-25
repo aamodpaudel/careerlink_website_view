@@ -101,7 +101,7 @@ const quickActionsData: QuickAction[] = [
     icon: "Calendar",
     title: "I am attending an event",
     description: "Sign up for an upcoming event",
-    href: "#",
+    href: "/events",
   },
   {
     icon: "Building2",

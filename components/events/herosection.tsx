@@ -17,7 +17,7 @@ export default function Herosection() {
 
   return (
     <>
-      <section className="py-12 md:py-16" id="communities">
+      <section className="py-12 md:py-20" id="communities">
         <div className="max-w-4xl mx-auto text-center space-y-4 ">
           <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none">
             Discover <span className="text-pink-600">Amazing </span>

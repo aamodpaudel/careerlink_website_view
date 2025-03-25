@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { Loader2 } from "lucide-react";
 import { DomainType, getFeaturedGroups } from "@/services/api/getService";
 import GroupCard from "../group-card";
+import { titleCase } from "@/lib/utils";
 
 
 type CircleLeader = {
@@ -76,7 +77,7 @@ export default function FeaturedGroups({
           {show_title && (
             <div className="mb-12 text-center">
               <h2 className="mb-4 text-4xl font-bold tracking-tight text-gray-900 md:text-5xl">
-                Featured <span className="text-pink-600">{group_type}s</span>
+                Featured <span className="text-pink-600">{titleCase(group_type)}s</span>
               </h2>
               <p className="mx-auto max-w-2xl text-lg text-gray-600">
                 Join our curated selection of {group_type}s led by industry experts
