@@ -217,7 +217,7 @@ export default function Home({
 
         {userPreferences && (
           <section className="container px-4 mx-auto mb-8">
-            <div className="max-w-4xl mx-auto bg-slate-50 rounded-lg p-6 border border-slate-100">
+            <div className="max-w-3xl mx-auto bg-slate-50 rounded-lg p-6 border border-slate-100 md:text-center">
               <h2 className="text-xl font-medium mb-2">
                 Personalized Recommendations
               </h2>
@@ -247,7 +247,9 @@ export default function Home({
                     {highlightAI ? "AI Circle" : "Career Circle"}
                   </span>{" "}
                   and{" "}
-                  <span className="font-medium text-pink-600">Career GPS</span>{" "}
+                  <span className="font-medium text-pink-600">
+                    {highlightAI ? "AI Career GPS" : "Career GPS"}
+                  </span>{" "}
                   to help you achieve your goals.
                 </p>
               </div>
