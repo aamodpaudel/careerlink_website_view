@@ -66,7 +66,7 @@ const communitiesData: Community[] = [
       "Career Planning Workshops",
       "1:1 Career Coaching Sessions",
     ],
-    buttonText: "Get Started",
+    buttonText: "Explore Career GPS",
     buttonLink: CAREER_GPS_URL,
     priority: 1,
   },
@@ -98,7 +98,7 @@ const communitiesData: Community[] = [
     ],
     buttonText: "Join AI Community",
     buttonLink: "https://ai.careerlink.ai/",
-    isPopular: true,
+    isPopular: false,
     priority: 0,
   },
   {
@@ -160,10 +160,7 @@ export default function Home({
     if (!userPreferences) return 0;
 
     // If user is interested in AI, prioritize AI Circle and AI Career GPS
-    if (
-      userPreferences.aiInterest === "high" ||
-      userPreferences.aiInterest === "medium"
-    ) {
+    if (userPreferences.aiInterest === "high") {
       if (a.id === "ai") return -1;
       if (b.id === "ai") return 1;
       if (a.id === "aiGPS") return -1;
@@ -171,7 +168,6 @@ export default function Home({
       if (a.id === "careerGPS") return -1;
       if (b.id === "careerGPS") return 1;
     } else {
-      // Otherwise prioritize Career Circle and Career GPS
       if (a.id === "general") return -1;
       if (b.id === "general") return 1;
       if (a.id === "careerGPS") return -1;
@@ -182,9 +178,7 @@ export default function Home({
   });
 
   // Determine if we should highlight AI content
-  const highlightAI =
-    userPreferences?.aiInterest === "high" ||
-    userPreferences?.aiInterest === "medium";
+  const highlightAI = userPreferences?.aiInterest === "high";
 
   return (
     <div className="min-h-screen bg-white">
@@ -271,14 +265,14 @@ export default function Home({
             </p>
           </div>
 
-          <div className="grid gap-6 md:gap-8 md:grid-cols-3 max-w-6xl mx-auto">
+          <div className="grid gap-6 md:gap-8 md:grid-cols-2 max-w-3xl mx-auto">
             {sortedCommunities.map((community) => {
               const IconComponent = iconMap[community.icon];
               const isHighlighted =
                 (highlightAI &&
                   (community.id === "ai" || community.id === "aiGPS")) ||
-                (!highlightAI && community.id === "general") ||
-                community.id === "careerGPS";
+                (!highlightAI &&
+                  (community.id === "general" || community.id === "careerGPS"));
 
               return (
                 <div

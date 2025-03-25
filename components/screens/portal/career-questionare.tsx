@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
@@ -13,16 +13,56 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
+import { Checkbox } from "@/components/ui/checkbox";
+
+export type CareerStage =
+  | "high_school"
+  | "college"
+  | "early_career"
+  | "mid_career"
+  | "advanced_professional"
+  | null;
 
 export type UserPreferences = {
-  careerStage: "student" | "entry" | "mid" | "senior" | "executive" | null;
+  careerStage: CareerStage;
   goals: string[];
-  aiInterest: "high" | "medium" | "low" | null;
+  aiInterest: "high" | "low" | null;
 };
 
 interface CareerQuestionnaireProps {
   onComplete: (preferences: UserPreferences) => void;
 }
+
+const careerStagesAndGoals = {
+  high_school: {
+    label: "High School Student",
+    goals: [
+      "Interest exploration / career navigation",
+      "College application process",
+    ],
+  },
+  college: {
+    label: "College Student",
+    goals: ["Research collaboration", "Job readiness"],
+  },
+  early_career: {
+    label: "Early Career Professional",
+    goals: ["Career growth or change"],
+  },
+  mid_career: {
+    label: "Mid Career Professional",
+    goals: ["Leadership development"],
+  },
+  advanced_professional: {
+    label: "Advanced Professional",
+    goals: ["Executive leadership", "Giving back to society"],
+  },
+};
+
+const universalGoals = [
+  "Learn essential AI skills",
+  "Innovation & entrepreneurship",
+];
 
 export default function CareerQuestionnaire({
   onComplete,
@@ -33,6 +73,20 @@ export default function CareerQuestionnaire({
     goals: [],
     aiInterest: null,
   });
+
+  // Available goals based on selected career stage
+  const [availableGoals, setAvailableGoals] = useState<string[]>([]);
+
+  // Update available goals when career stage changes
+  useEffect(() => {
+    if (preferences.careerStage) {
+      const stageGoals =
+        careerStagesAndGoals[preferences.careerStage]?.goals || [];
+      setAvailableGoals([...stageGoals, ...universalGoals]);
+    } else {
+      setAvailableGoals([]);
+    }
+  }, [preferences.careerStage]);
 
   const totalSteps = 3;
   const progress = (step / totalSteps) * 100;
@@ -98,36 +152,17 @@ export default function CareerQuestionnaire({
               <RadioGroup
                 value={preferences.careerStage || ""}
                 onValueChange={(value) =>
-                  updatePreferences(
-                    "careerStage",
-                    value as UserPreferences["careerStage"]
-                  )
+                  updatePreferences("careerStage", value as CareerStage)
                 }
               >
-                <div className="flex items-center space-x-2">
-                  <RadioGroupItem value="student" id="student" />
-                  <Label htmlFor="student">Student/Recent Graduate</Label>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <RadioGroupItem value="entry" id="entry" />
-                  <Label htmlFor="entry">
-                    Entry-Level Professional (0-2 years)
-                  </Label>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <RadioGroupItem value="mid" id="mid" />
-                  <Label htmlFor="mid">
-                    Mid-Career Professional (3-7 years)
-                  </Label>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <RadioGroupItem value="senior" id="senior" />
-                  <Label htmlFor="senior">Senior Professional (8+ years)</Label>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <RadioGroupItem value="executive" id="executive" />
-                  <Label htmlFor="executive">Executive/Leadership</Label>
-                </div>
+                {Object.entries(careerStagesAndGoals).map(
+                  ([key, { label }]) => (
+                    <div key={key} className="flex items-center space-x-2">
+                      <RadioGroupItem value={key} id={key} />
+                      <Label htmlFor={key}>{label}</Label>
+                    </div>
+                  )
+                )}
               </RadioGroup>
             </div>
           )}
@@ -141,30 +176,28 @@ export default function CareerQuestionnaire({
                 Select all that apply
               </p>
 
-              <div className="grid grid-cols-1 gap-2">
-                {[
-                  "Finding a new job",
-                  "Advancing in current role",
-                  "Developing new skills",
-                  "Career transition",
-                  "Networking",
-                  "Starting a business",
-                ].map((goal) => (
-                  <Button
-                    key={goal}
-                    type="button"
-                    variant={isGoalSelected(goal) ? "default" : "outline"}
-                    className={`justify-start h-auto py-3 px-4 ${
-                      isGoalSelected(goal)
-                        ? "bg-pink-600 hover:bg-pink-700"
-                        : ""
-                    }`}
-                    onClick={() => toggleGoal(goal)}
-                  >
-                    {goal}
-                  </Button>
-                ))}
-              </div>
+              {preferences.careerStage && (
+                <div className="space-y-3">
+                  {availableGoals.map((goal) => (
+                    <div key={goal} className="flex items-start space-x-2">
+                      <Checkbox
+                        id={`goal-${goal}`}
+                        checked={isGoalSelected(goal)}
+                        onCheckedChange={() => toggleGoal(goal)}
+                        className="mt-1"
+                      />
+                      <div className="grid gap-1.5 leading-none">
+                        <Label
+                          htmlFor={`goal-${goal}`}
+                          className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+                        >
+                          {goal}
+                        </Label>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           )}
 
@@ -186,14 +219,7 @@ export default function CareerQuestionnaire({
                 <div className="flex items-center space-x-2">
                   <RadioGroupItem value="high" id="high" />
                   <Label htmlFor="high">
-                    Very interested - I want to pursue an AI-focused career path
-                  </Label>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <RadioGroupItem value="medium" id="medium" />
-                  <Label htmlFor="medium">
-                    Somewhat interested - I'd like to incorporate AI skills into
-                    my career
+                    I want to pursue an AI-focused career path
                   </Label>
                 </div>
                 <div className="flex items-center space-x-2">
