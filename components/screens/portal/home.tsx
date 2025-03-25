@@ -112,7 +112,7 @@ const communitiesData: Community[] = [
       "AI Skills Assessment",
       "AI Industry Mentorship",
     ],
-    buttonText: "Explore AI GPS",
+    buttonText: "Explore AI Career GPS",
     buttonLink: AI_CAREER_GPS_URL,
     priority: 0,
   },
