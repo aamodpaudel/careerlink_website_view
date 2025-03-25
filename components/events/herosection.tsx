@@ -20,11 +20,12 @@ export default function Herosection() {
       <section className="py-12 md:py-20" id="communities">
         <div className="max-w-4xl mx-auto text-center space-y-4 ">
           <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none">
-            Discover <span className="text-pink-600">Amazing </span>
-            Events
+            Discover <span className="text-pink-600">Career-Boosting </span>
+            Events You Can&apos;t Miss
           </h1>
           <p className="text-xl text-slate-600 max-w-2xl mx-auto">
-            Find and join exciting events happening around you.
+            Attend events to learn, network, and grow
+            your career.
           </p>
           <form
             onSubmit={handleSearch}
