@@ -98,7 +98,7 @@ export default function FeaturedCareerCircles() {
 
   return (
     <>
-      <FeaturedGroups domain_type="community"/>
+      <FeaturedGroups domain_type="community" group_type="circle"/>
       <section className="bg-white py-16">
         <div className="container mx-auto px-4">
           <div className="mb-12 text-center">

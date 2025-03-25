@@ -105,7 +105,7 @@ export default function CareerQuestionnaire({
     }
   };
 
-  const updatePreferences = (key: keyof UserPreferences, value: any) => {
+  const updatePreferences = (key: keyof UserPreferences, value: UserPreferences[keyof UserPreferences]) => { 
     setPreferences((prev) => ({
       ...prev,
       [key]: value,
