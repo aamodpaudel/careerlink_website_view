@@ -10,16 +10,18 @@ export const getAppConfigGroup = () => {
 export const getFeaturedGroups = ({
   group_type,
   domain_type,
+  search = "",
 }: {
   group_type: string;
   domain_type?: DomainType;
+  search?: string;
 }) => {
   if (domain_type === "ai") {
     return axios.get(`${AI_REMOTE_URL}/${getApiEndpoint("featuredGroups")}`, {
-      params: { group_type },
+      params: { group_type, search },
     });
   }
   return api.get(getApiEndpoint("featuredGroups"), {
-    params: { group_type },
+    params: { group_type, search },
   });
 };

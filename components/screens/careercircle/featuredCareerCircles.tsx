@@ -15,7 +15,7 @@ import {
   ChevronUp,
   ChevronDown,
 } from "lucide-react";
-import FeaturedCircles from "../featuredGroup";
+import FeaturedGroups from "../featuredGroup";
 import TopicCard from "@/components/topic-card";
 import { Button } from "@/components/ui/button";
 
@@ -98,7 +98,7 @@ export default function FeaturedCareerCircles() {
 
   return (
     <>
-      <FeaturedCircles domain_type="community"/>
+      <FeaturedGroups domain_type="community"/>
       <section className="bg-white py-16">
         <div className="container mx-auto px-4">
           <div className="mb-12 text-center">
