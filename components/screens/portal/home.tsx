@@ -224,16 +224,16 @@ export default function Home({
               <p className="text-slate-600 text-sm mb-4">
                 Based on your profile as a{" "}
                 <span className="font-medium">
-                  {userPreferences.careerStage === "student" &&
-                    "Student/Recent Graduate"}
-                  {userPreferences.careerStage === "entry" &&
-                    "Entry-Level Professional"}
-                  {userPreferences.careerStage === "mid" &&
-                    "Mid-Career Professional"}
-                  {userPreferences.careerStage === "senior" &&
-                    "Senior Professional"}
-                  {userPreferences.careerStage === "executive" &&
-                    "Executive/Leader"}
+                  {userPreferences.careerStage === "high_school" &&
+                    "High School Student"}
+                  {userPreferences.careerStage === "college" &&
+                    "College Student"}
+                  {userPreferences.careerStage === "early_career" &&
+                    "Early Career Professional"}
+                  {userPreferences.careerStage === "mid_career" &&
+                    "Mid Career Professional"}
+                  {userPreferences.careerStage === "advanced_professional" &&
+                    "Advanced Professional"}
                 </span>
                 {highlightAI && (
                   <span> with an interest in AI technologies</span>

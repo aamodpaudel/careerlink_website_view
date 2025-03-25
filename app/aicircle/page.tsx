@@ -8,7 +8,7 @@ export default function CareerCircle() {
   return (
     <>
       <HeroSection />
-      <FeaturedGroups domain_type="ai" />
+      <FeaturedGroups domain_type="ai" group_type="circle" />
       <BrowseCategories />
       <AICircleWork />
       <CareerCirclePromo />
