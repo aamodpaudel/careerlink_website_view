@@ -29,9 +29,9 @@ export default function Herosection() {
           </p>
           <form
             onSubmit={handleSearch}
-            className="mt-8 flex items-center justify-center max-w-5xl mx-auto w-full"
+            className="mt-8 flex items-center justify-center max-w-5xl mx-auto w-full "
           >
-            <div className="flex w-full max-w-3xl">
+            <div className="flex w-full max-w-3xl gap-2">
               <div className="relative flex-grow">
                 <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 h-5 w-5" />
                 <Input

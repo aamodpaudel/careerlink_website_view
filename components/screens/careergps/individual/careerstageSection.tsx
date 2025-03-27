@@ -76,7 +76,7 @@ export default function CareerStageSection() {
         "Learn essential AI skills",
         "Innovation & entrepreneurship",
       ],
-      href: "#",
+      href: "/careergps/college",
     },
     {
       icon: <Network className="h-6 w-6" />,
