@@ -306,7 +306,7 @@ export default function Herosection() {
         </div>
       </section>
 
-      <section className="lg:min-h-screen mt-12 lg:-mt-23">
+      <section className="lg:min-h-screen mt-12 lg:-mt-23 ">
         <motion.div
           className="aspect-video w-full relative"
           initial="hidden"
@@ -315,7 +315,7 @@ export default function Herosection() {
         >
           <video
             ref={videoRef}
-            className="object-cover w-full h-full rounded-3xl drop-shadow-3xl"
+            className="object-cover w-full h-full rounded-3xl drop-shadow-3xl border border-amber-600"
             poster="/images/landing-thumbnail.png"
             controls
             onPlay={() => setIsPlaying(true)}

@@ -45,7 +45,7 @@ export default function HighSchoolTools() {
   return (
     <CareerTools
       tools={HighSchoolools}
-      explore_tool_link={COMMUNITY_URL + "careergps?career_stage=1"}
+      explore_tool_link={COMMUNITY_URL + "/careergps?career_stage=1"}
       career_stage="High School"
       description="Tools designed specifically to help high school students navigate academics, college planning, and skill development."
     />
