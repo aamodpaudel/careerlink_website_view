@@ -15,14 +15,15 @@ export default function HeroSection() {
     <section className="relative px-6 py-16 md:py-28 flex flex-col-reverse md:flex-row items-center justify-center gap-16">
       <div className="flex-1 space-y-6 text-left">
         <h1 className="text-4xl md:text-6xl font-bold tracking-tighter max-w-lg">
-          Discover Your Path as a{" "}
+          Empower Your Journey as a{" "}
           <span className="text-pink-600">College </span> Student
         </h1>
         <p className="text-muted-foreground md:text-lg max-w-2xl">
-          Explore your passions, navigate college planning, and build essential
-          skills that will set you up for future success in a rapidly changing
-          world.
+          Develop essential AI skills, foster research collaboration, and
+          enhance job readiness. Gain the knowledge and experience needed to
+          innovate, explore entrepreneurship, and thrive in an evolving world.
         </p>
+
         <div className="flex items-center gap-4">
           <div className="flex -space-x-3">
             {Avatar_URLS.map((src, index) => (
@@ -37,7 +38,7 @@ export default function HeroSection() {
             ))}
           </div>
           <p className="text-sm text-gray-600">
-            <span className="font-semibold">10,000+</span> high school students
+            <span className="font-semibold">10,000+</span> college students
             are using CareerGPS
           </p>
         </div>
@@ -54,7 +55,7 @@ export default function HeroSection() {
         <div className="absolute inset-0 bg-gradient-to-r from-pink-500 to-purple-600 rounded-xl blur-[100px] opacity-30"></div>
         <div className="relative overflow-hidden rounded-2xl shadow-xl bg-white p-2 backdrop-blur-lg">
           <Image
-            src="/images/hero-highschool.png"
+            src="/images/college.jpg"
             alt="CareerGPS Interface Preview"
             width={610}
             height={400}
