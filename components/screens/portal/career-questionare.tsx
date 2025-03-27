@@ -14,6 +14,7 @@ import {
 } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Checkbox } from "@/components/ui/checkbox";
+import { CheckCircle2, Circle } from "lucide-react";
 
 export type CareerStage =
   | "high_school"
@@ -73,11 +74,7 @@ export default function CareerQuestionnaire({
     goals: [],
     aiInterest: null,
   });
-
-  // Available goals based on selected career stage
   const [availableGoals, setAvailableGoals] = useState<string[]>([]);
-
-  // Update available goals when career stage changes
   useEffect(() => {
     if (preferences.careerStage) {
       const stageGoals =
@@ -136,10 +133,10 @@ export default function CareerQuestionnaire({
       <Card className="w-full max-w-md mx-auto">
         <CardHeader>
           <CardTitle className="text-2xl font-bold">
-            Welcome to CareerLink
+            Let us know about your career journey
           </CardTitle>
           <CardDescription>
-            Let&apos;s personalize your experience based on your career journey
+            We will use this information to tailor your experience.
           </CardDescription>
           <Progress value={progress} className="h-2 mt-2" />
         </CardHeader>
@@ -150,6 +147,7 @@ export default function CareerQuestionnaire({
                 What stage are you in your career?
               </h3>
               <RadioGroup
+                className=""
                 value={preferences.careerStage || ""}
                 onValueChange={(value) =>
                   updatePreferences("careerStage", value as CareerStage)
@@ -159,10 +157,31 @@ export default function CareerQuestionnaire({
                   ([key, { label }]) => (
                     <div
                       key={key}
-                      className="flex items-center space-x-2 justify-start"
+                      className={`flex items-center space-x-3 p-2 rounded-lg border-2 transition-all cursor-pointer ${
+                        preferences.careerStage === key
+                          ? "border-pink-500 bg-pink-50"
+                          : "border-slate-200 hover:border-slate-300 hover:bg-slate-50"
+                      }`}
+                      onClick={() =>
+                        updatePreferences("careerStage", key as CareerStage)
+                      }
                     >
-                      <RadioGroupItem value={key} id={key} />
-                      <Label htmlFor={key}>{label}</Label>
+                      <RadioGroupItem
+                        value={key}
+                        id={key}
+                        className="sr-only"
+                      />
+                      {preferences.careerStage === key ? (
+                        <CheckCircle2 className="h-5 w-5 text-pink-500 flex-shrink-0" />
+                      ) : (
+                        <Circle className="h-5 w-5 text-slate-300 flex-shrink-0" />
+                      )}
+                      <Label
+                        htmlFor={key}
+                        className="text-sm font-normal cursor-pointer flex-1"
+                      >
+                        {label}
+                      </Label>
                     </div>
                   )
                 )}
@@ -182,21 +201,31 @@ export default function CareerQuestionnaire({
               {preferences.careerStage && (
                 <div className="space-y-3">
                   {availableGoals.map((goal) => (
-                    <div key={goal} className="flex items-center space-x-2">
+                    <div
+                      key={goal}
+                      className={`flex items-center space-x-3 p-2 rounded-lg border-2 transition-all cursor-pointer ${
+                        isGoalSelected(goal)
+                          ? "border-pink-500 bg-pink-50"
+                          : "border-slate-200 hover:border-slate-300 hover:bg-slate-50"
+                      }`}
+                      onClick={() => toggleGoal(goal)}
+                    >
                       <Checkbox
                         id={`goal-${goal}`}
                         checked={isGoalSelected(goal)}
                         onCheckedChange={() => toggleGoal(goal)}
-                        className="mt-1"
+                        className={`h-5 w-5 border-slate-300 ${
+                          isGoalSelected(goal)
+                            ? "text-white border-pink-500 bg-pink-500 data-[state=checked]:bg-pink-500 data-[state=checked]:border-pink-500"
+                            : ""
+                        }`}
                       />
-                      <div className="grid gap-1.5 leading-none">
-                        <Label
-                          htmlFor={`goal-${goal}`}
-                          className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
-                        >
-                          {goal}
-                        </Label>
-                      </div>
+                      <Label
+                        htmlFor={`goal-${goal}`}
+                        className="text-sm font-normal cursor-pointer flex-1"
+                      >
+                        {goal}
+                      </Label>
                     </div>
                   ))}
                 </div>
@@ -205,8 +234,8 @@ export default function CareerQuestionnaire({
           )}
 
           {step === 3 && (
-            <div className="space-y-4">
-              <h3 className="text-lg font-medium">
+            <div className="space-y-3">
+              <h3 className="text-lg font-medium text-slate-800">
                 How interested are you in AI and related technologies for your
                 career?
               </h3>
@@ -218,16 +247,47 @@ export default function CareerQuestionnaire({
                     value as UserPreferences["aiInterest"]
                   )
                 }
+                className=""
               >
-                <div className="flex items-center space-x-2">
-                  <RadioGroupItem value="high" id="high" />
-                  <Label htmlFor="high">
+                <div
+                  className={`flex items-center space-x-3 p-2 rounded-lg border-2 transition-all cursor-pointer ${
+                    preferences.aiInterest === "high"
+                      ? "border-pink-500 bg-pink-50"
+                      : "border-slate-200 hover:border-slate-300 hover:bg-slate-50"
+                  }`}
+                  onClick={() => updatePreferences("aiInterest", "high")}
+                >
+                  <RadioGroupItem value="high" id="high" className="sr-only" />
+                  {preferences.aiInterest === "high" ? (
+                    <CheckCircle2 className="h-5 w-5 text-pink-500 flex-shrink-0" />
+                  ) : (
+                    <Circle className="h-5 w-5 text-slate-300 flex-shrink-0" />
+                  )}
+                  <Label
+                    htmlFor="high"
+                    className="text-sm font-normal cursor-pointer flex-1"
+                  >
                     I want to pursue an AI-focused career path
                   </Label>
                 </div>
-                <div className="flex items-center space-x-2">
-                  <RadioGroupItem value="low" id="low" />
-                  <Label htmlFor="low">
+                <div
+                  className={`flex items-center space-x-3 p-2 rounded-lg border-2 transition-all cursor-pointer ${
+                    preferences.aiInterest === "low"
+                      ? "border-pink-500 bg-pink-50"
+                      : "border-slate-200 hover:border-slate-300 hover:bg-slate-50"
+                  }`}
+                  onClick={() => updatePreferences("aiInterest", "low")}
+                >
+                  <RadioGroupItem value="low" id="low" className="sr-only" />
+                  {preferences.aiInterest === "low" ? (
+                    <CheckCircle2 className="h-5 w-5 text-pink-500 flex-shrink-0" />
+                  ) : (
+                    <Circle className="h-5 w-5 text-slate-300 flex-shrink-0" />
+                  )}
+                  <Label
+                    htmlFor="low"
+                    className="text-sm font-normal cursor-pointer flex-1"
+                  >
                     Not particularly interested in AI for my career path
                   </Label>
                 </div>

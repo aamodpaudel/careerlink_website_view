@@ -281,8 +281,8 @@ export default function Organizations() {
           <Card className="shadow-md border-slate-200">
             <CardHeader className="border-b pb-4">
               <div className="flex items-center gap-3">
-                <div className="bg-blue-100 p-2 rounded-full">
-                  <Star className="h-5 w-5 text-blue-600" />
+                <div className="bg-pink-100 p-2 rounded-full">
+                  <Star className="h-5 w-5 text-pink-600" />
                 </div>
                 <CardTitle>Featured Organizations</CardTitle>
               </div>
