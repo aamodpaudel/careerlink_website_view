@@ -159,7 +159,7 @@ export default function Organizations() {
                 Find your organization by name or domain
               </CardDescription>
             </CardHeader>
-            <CardContent className="pt-6">
+            <CardContent className="">
               <div className="relative" ref={searchRef}>
                 <div className="relative group">
                   <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
@@ -290,7 +290,7 @@ export default function Organizations() {
                 Explore our featured organizations
               </CardDescription>
             </CardHeader>
-            <CardContent className="pt-6">
+            <CardContent className="">
               <div className="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-3 gap-3">
                 {isLoading ? (
                   Array(6)
@@ -369,7 +369,7 @@ export default function Organizations() {
                 Advantages of connecting with your organization
               </CardDescription>
             </CardHeader>
-            <CardContent className="pt-6">
+            <CardContent className="">
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 {ORGANIZATION_BENEFITS.map((benefit, index) => (
                   <div
