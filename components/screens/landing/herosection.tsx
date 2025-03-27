@@ -329,7 +329,7 @@ export default function Herosection() {
             <div className="absolute inset-0 flex items-center justify-center rounded-3xl">
               <Button
                 onClick={handlePlayClick}
-                className="lg:w-26 lg:h-26 rounded-full bg-pink-600/90 hover:bg-pink-700/90 hover:scale-105 transition-all duration-300 flex items-center justify-center group hover:cursor-pointer"
+                className="lg:w-26 lg:h-26 rounded-full bg-black/50 hover:bg-black/70 hover:scale-105 transition-all duration-300 flex items-center justify-center group hover:cursor-pointer"
               >
                 <Play
                   size={48}
