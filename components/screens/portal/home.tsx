@@ -135,7 +135,7 @@ const quickActionsData: QuickAction[] = [
     icon: "BookOpen",
     title: "Resources",
     description: "Browse career development resources",
-    href: "#",
+    href: "/resources",
   },
   {
     icon: "Search",
