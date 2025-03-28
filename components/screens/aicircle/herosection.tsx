@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { AI_URL } from "@/consts";
 
 const Avatar_URLS = [
   "/images/hero-avatar-2.png",
@@ -41,7 +42,7 @@ export default function HeroSection() {
             joined our circles.
           </p>
         </div>
-        <Link href="/portal/individual">
+        <Link href={AI_URL + "/circles"}>
           <Button
             size="lg"
             className="mt-6 bg-pink-600 hover:bg-pink-700 text-lg hover:cursor-pointer h-14 w-full md:w-auto"

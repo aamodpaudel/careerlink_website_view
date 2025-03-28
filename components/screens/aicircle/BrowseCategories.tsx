@@ -1,4 +1,5 @@
 import TopicCard from "@/components/topic-card";
+import { AI_URL } from "@/consts";
 import { Book, Briefcase, Lightbulb, Star, TrendingUp } from "lucide-react";
 
 export default function Home() {
@@ -9,6 +10,7 @@ export default function Home() {
       description:
         "Learn the basics of AI, explore popular tools, and understand how AI is shaping the future — no technical background required.",
       expertise: "Absolute Beginner",
+      topic_link: AI_URL + "/circles",
     },
     {
       icon: <Briefcase className="h-5 w-5 text-amber-600" />,
@@ -16,6 +18,7 @@ export default function Home() {
       description:
         "Discover how to apply AI to streamline operations, improve workflows, and boost productivity in any industry.",
       expertise: "Beginner / Intermediate",
+      topic_link: AI_URL + "/circles",
     },
     {
       icon: <Lightbulb className="h-5 w-5 text-amber-600" />,
@@ -23,6 +26,7 @@ export default function Home() {
       description:
         "Learn how to turn AI ideas into products, explore emerging opportunities, and understand what it takes to build an AI-powered business.",
       expertise: "Intermediate / Advanced",
+      topic_link: AI_URL + "/circles",
     },
     {
       icon: <Star className="h-5 w-5 text-amber-600" />,
@@ -30,6 +34,7 @@ export default function Home() {
       description:
         "Build in-demand AI skills, create a project portfolio, and prepare for AI-driven roles — whether you're an aspiring professional or seasoned expert.",
       expertise: "All Levels",
+      topic_link: AI_URL + "/circles",
     },
     {
       icon: <TrendingUp className="h-5 w-5 text-amber-600" />,
@@ -37,6 +42,7 @@ export default function Home() {
       description:
         "Understand how to lead AI adoption, drive innovation, and make strategic decisions — whether you're shaping an organization or investing in AI solutions.",
       expertise: "Advanced / Expert",
+      topic_link: AI_URL + "/circles",
     },
   ];
 

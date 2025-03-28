@@ -7,6 +7,7 @@ type TopicCardProps = {
   description: string;
   expertise: string;
   icon?: React.ReactNode;
+  topic_link?: string;
 };
 
 export default function TopicCard({
@@ -14,9 +15,10 @@ export default function TopicCard({
   description,
   expertise,
   icon,
+  topic_link,
 }: TopicCardProps) {
   return (
-    <Link href="/portal/individual" passHref>
+    <Link href={topic_link || "#"} passHref>
       <Card className="group overflow-hidden transition-all duration-200 hover:shadow-lg hover:-translate-y-1">
         <div className="px-5 py-2">
           <div className="flex items-center gap-3 mb-3">

@@ -147,8 +147,6 @@ const ResourceCard = ({
 
           <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-transparent opacity-80 group-hover:opacity-85 transition-opacity duration-300" />
 
-          {/* Removing date from thumbnail */}
-
           <div className="absolute top-12 left-3 z-10">
             {resource.careerStage && (
               <Badge

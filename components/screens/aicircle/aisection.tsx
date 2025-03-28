@@ -17,6 +17,7 @@ const features = [
     title: "AI-Powered Productivity",
     description:
       "Automate repetitive tasks, summarize reports, and streamline communication.",
+    
   },
   {
     icon: BarChart2,
