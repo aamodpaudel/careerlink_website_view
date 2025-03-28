@@ -25,3 +25,9 @@ export const getFeaturedGroups = ({
     params: { group_type, search },
   });
 };
+
+export const getFeaturedResources = ({ search }: { search?: string }) => {
+  return api.get(getApiEndpoint("featuredResources"), {
+    params: { search },
+  });
+};
