@@ -17,26 +17,26 @@ const EarlyCareerToolsData = [
   },
   {
     icon: <BookOpen className="h-6 w-6" />,
-    title: "Skill Development Program",
+    title: "Interest Explorer",
     description:
-      "Helps professionals improve their technical, soft, and leadership skills for career progression.",
-    link: "https://gps.careerlink.ai/careergps/skill-development-program-658089e2fe",
+      "Identifies career paths that align with professionals' interests and values.",
+    link: "https://gps.careerlink.ai/careergps/interest-explorer-3139cddc3a",
     color: "bg-emerald-600",
   },
   {
     icon: <Lightbulb className="h-6 w-6" />,
-    title: "Job Search Assistance",
+    title: "AI Tutor",
     description:
-      "Guides professionals through the job application process, from resume building to interview preparation.",
-    link: "https://gps.careerlink.ai/careergps/job-search-assistance-d09ea5df76",
+      "Provides personalized learning experiences to help professionals develop AI skills.",
+    link: "https://gps.careerlink.ai/careergps/ai-tutor-4186652489",
     color: "bg-amber-600",
   },
   {
     icon: <Rocket className="h-6 w-6" />,
-    title: "Entrepreneurship Support",
+    title: "Above and Beyond Career",
     description:
-      "Provides tools and resources to help aspiring entrepreneurs launch and grow their businesses.",
-    link: "https://gps.careerlink.ai/careergps/entrepreneurship-support-bee33b1af1",
+      "A strategic career planning tool designed for early career professionals seeking leadership roles and career transitions.",
+    link: "https://gps.careerlink.ai/careergps/above-and-beyond-career-262452e3a8",
     color: "bg-indigo-600",
   },
 ];
@@ -45,7 +45,7 @@ export default function EarlyCareerTools() {
   return (
     <CareerTools
       tools={EarlyCareerToolsData}
-      explore_tool_link={COMMUNITY_URL + "/careergps?career_stage=2"}
+      explore_tool_link={COMMUNITY_URL + "/careergps?career_stage=3"}
       career_stage="Early Career"
       description="Tools designed specifically to help early career professionals navigate job searches, skill development, and entrepreneurship."
     />

@@ -87,7 +87,7 @@ export default function CareerStageSection() {
         "Learn essential AI skills",
         "Innovation & entrepreneurship ",
       ],
-      href: "#",
+      href: "/careergps/earlycareer",
     },
     {
       icon: <Network className="h-6 w-6" />,
@@ -98,7 +98,7 @@ export default function CareerStageSection() {
         "Learn essential AI skills",
         "Innovation & entrepreneurship ",
       ],
-      href: "#",
+      href: "/careergps/midcareer",
     },
     {
       icon: <Network className="h-6 w-6" />,
@@ -110,7 +110,7 @@ export default function CareerStageSection() {
         "Learn essential AI skills",
         "Innovation & entrepreneurship",
       ],
-      href: "#",
+      href: "/careergps/advancedcareer",
     },
   ];
 
