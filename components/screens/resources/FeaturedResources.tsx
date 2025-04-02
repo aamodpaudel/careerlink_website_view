@@ -285,7 +285,7 @@ export default function FeaturedResources({
   }, [searchQuery]);
 
   return (
-    <section className="bg-gradient-to-b from-white to-gray-50">
+    <section className="">
       <div className="container px-4 md:px-6">
         {isLoading ? (
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
