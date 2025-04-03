@@ -62,11 +62,11 @@ const communitiesData: Community[] = [
     description:
       "Navigate your career journey with personalized guidance and support.",
     features: [
-      "Career Assessment & Goal Setting",
-      "Career Planning Workshops",
-      "1:1 Career Coaching Sessions",
+      "Direction on career & skill development",
+      "Step-by-step education & career navigation",
+      "Insights to build leadership & communication skills",
     ],
-    buttonText: "Explore CareerGPS",
+    buttonText: "Join CareerGPS",
     buttonLink: CAREER_GPS_URL,
     priority: 1,
   },
@@ -77,11 +77,11 @@ const communitiesData: Community[] = [
     description:
       "Connect with professionals, access tools, and get support to build your career effectively.",
     features: [
-      "Resume Review & Feedback",
-      "Interview Preparation Sessions",
-      "Professional Networking Events",
+      "Connect with peers for skill-building",
+      "Learn collaboration & leadership skills",
+      "Exchange knowledge & experiences",
     ],
-    buttonText: "Join Career Community",
+    buttonText: "Join Career Circle",
     buttonLink: COMMUNITY_URL,
     priority: 2,
   },
@@ -92,11 +92,11 @@ const communitiesData: Community[] = [
     description:
       "The ultimate hub for AI enthusiasts to unite, learn, and lead the AI revolution.",
     features: [
-      "AI Learning Paths & Resources",
-      "AI Project Showcase & Feedback",
-      "AI Mentorship Program",
+      "Find like-minded AI learners",
+      "Learn from peers with complementary skills",
+      "Collaborate on real-world AI projects",
     ],
-    buttonText: "Join AI Community",
+    buttonText: "Join AI Circle",
     buttonLink: "https://ai.careerlink.ai/",
     isPopular: false,
     priority: 0,
@@ -108,11 +108,11 @@ const communitiesData: Community[] = [
     description:
       "Specialized career guidance for AI professionals and enthusiasts.",
     features: [
-      "AI Career Path Planning",
-      "AI Skills Assessment",
-      "AI Industry Mentorship",
+      "Personalized AI-driven career guidance",
+      "Roadmap to essential AI skills",
+      "Actionable steps to future-proof your career",
     ],
-    buttonText: "Explore AI CareerGPS",
+    buttonText: "Join AI CareerGPS",
     buttonLink: AI_CAREER_GPS_URL,
     priority: 0,
   },
@@ -126,22 +126,22 @@ const quickActionsData: QuickAction[] = [
     href: "/events",
   },
   {
-    icon: "Building2",
-    title: "I have an organization account",
-    description: "Access your organization dashboard",
-    href: "/portal/organization",
-  },
-  {
     icon: "BookOpen",
-    title: "Resources",
+    title: "I am looking for resources",
     description: "Browse career development resources",
     href: "/resources",
   },
   {
     icon: "Search",
-    title: "Jobs",
+    title: "I need to explore jobs",
     description: "Explore job opportunities",
     href: "#",
+  },
+  {
+    icon: "Building2",
+    title: "Sign in as Organization",
+    description: "Access your organization dashboard",
+    href: "/portal/organization",
   },
 ];
 
@@ -154,12 +154,9 @@ export default function Home({
   userPreferences,
   onResetPreferences,
 }: HomeProps) {
-  // Sort communities based on user preferences
   const sortedCommunities = [...communitiesData].sort((a, b) => {
-    // Default sorting if no preferences
     if (!userPreferences) return 0;
 
-    // If user is interested in AI, prioritize AI Circle and AI Career GPS
     if (userPreferences.aiInterest === "high") {
       if (a.id === "ai") return -1;
       if (b.id === "ai") return 1;
@@ -177,26 +174,20 @@ export default function Home({
     return (a.priority || 99) - (b.priority || 99);
   });
 
-  // Determine if we should highlight AI content
   const highlightAI = userPreferences?.aiInterest === "high";
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen">
       <main className="container mx-auto px-4 md:px-6">
-        <section className="py-12 md:py-16" id="communities">
+        <section className="pt-12 md:pt-16 pb-8" id="communities">
           <div className="max-w-4xl mx-auto text-center space-y-4">
-            <div className="inline-block px-4 py-1.5 mb-4 rounded-full bg-amber-50">
-              <span className="text-sm font-medium text-amber-600">
-                Your Professional Growth Platform
-              </span>
-            </div>
             <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none">
-              Your <span className="text-pink-600">Career Journey </span>
-              Starts Here
+              Take a big <span className="text-pink-600">Step</span> in your{" "}
+              <span className="text-pink-600">Career </span>
+              with Careerlink
             </h1>
             <p className="text-xl text-slate-600 max-w-2xl mx-auto">
-              One portal connecting you to all the resources you need to excel
-              professionally
+              Which of the following are you interested in?
             </p>
 
             {userPreferences && (
@@ -212,62 +203,49 @@ export default function Home({
                 </Button>
               </div>
             )}
+            {userPreferences && (
+              <section className="container px-4 mx-auto">
+                <div className="max-w-2xl mx-auto bg-slate-50 rounded-lg p-3 border border-slate-100 md:text-center">
+                  <p className="text-slate-600 text-sm mb-1 ">
+                    Based on your profile as a{" "}
+                    <span className="font-medium">
+                      {userPreferences.careerStage === "high_school" &&
+                        "High School Student"}
+                      {userPreferences.careerStage === "college" &&
+                        "College Student"}
+                      {userPreferences.careerStage === "early_career" &&
+                        "Early Career Professional"}
+                      {userPreferences.careerStage === "mid_career" &&
+                        "Mid Career Professional"}
+                      {userPreferences.careerStage ===
+                        "advanced_professional" && "Advanced Professional"}
+                    </span>
+                    {highlightAI && (
+                      <span> with an interest in AI technologies</span>
+                    )}
+                    , we&apos;ve customized your experience.
+                  </p>
+                  <div className="text-sm text-slate-600 ">
+                    <p>
+                      We recommend you explore{" "}
+                      <span className="font-medium text-pink-600">
+                        {highlightAI ? "AI Circle" : "Career Circle"}
+                      </span>{" "}
+                      and{" "}
+                      <span className="font-medium text-pink-600">
+                        {highlightAI ? "AI Career GPS" : "Career GPS"}
+                      </span>{" "}
+                      to help you achieve your goals.
+                    </p>
+                  </div>
+                </div>
+              </section>
+            )}
           </div>
         </section>
 
-        {userPreferences && (
-          <section className="container px-4 mx-auto mb-8">
-            <div className="max-w-3xl mx-auto bg-slate-50 rounded-lg p-6 border border-slate-100 md:text-center">
-              <h2 className="text-xl font-medium mb-2">
-                Personalized Recommendations
-              </h2>
-              <p className="text-slate-600 text-sm mb-4">
-                Based on your profile as a{" "}
-                <span className="font-medium">
-                  {userPreferences.careerStage === "high_school" &&
-                    "High School Student"}
-                  {userPreferences.careerStage === "college" &&
-                    "College Student"}
-                  {userPreferences.careerStage === "early_career" &&
-                    "Early Career Professional"}
-                  {userPreferences.careerStage === "mid_career" &&
-                    "Mid Career Professional"}
-                  {userPreferences.careerStage === "advanced_professional" &&
-                    "Advanced Professional"}
-                </span>
-                {highlightAI && (
-                  <span> with an interest in AI technologies</span>
-                )}
-                , we&apos;ve customized your experience.
-              </p>
-              <div className="text-sm text-slate-600">
-                <p>
-                  We recommend you explore{" "}
-                  <span className="font-medium text-pink-600">
-                    {highlightAI ? "AI Circle" : "Career Circle"}
-                  </span>{" "}
-                  and{" "}
-                  <span className="font-medium text-pink-600">
-                    {highlightAI ? "AI Career GPS" : "Career GPS"}
-                  </span>{" "}
-                  to help you achieve your goals.
-                </p>
-              </div>
-            </div>
-          </section>
-        )}
-
-        <section className="container px-4 mx-auto mb-12 md:mb-20">
-          <div className="text-center mb-8 md:mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-2 md:mb-3">
-              Career <span className="text-pink-600">Communities</span>
-            </h2>
-            <p className="text-slate-600 max-w-2xl mx-auto text-sm md:text-base">
-              Join specialized communities to accelerate your career growth
-            </p>
-          </div>
-
-          <div className="grid gap-6 md:gap-8 md:grid-cols-2 max-w-3xl mx-auto">
+        <section className="px-4 mx-auto mb-12 md:mb-20">
+          <div className="grid gap-6 md:gap-8 md:grid-cols-2 xl:grid-cols-4 max-w-8xl mx-auto">
             {sortedCommunities.map((community) => {
               const IconComponent = iconMap[community.icon];
               const isHighlighted =
