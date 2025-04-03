@@ -245,7 +245,7 @@ export default function Home({
         </section>
 
         <section className="px-4 mx-auto mb-12 md:mb-20">
-          <div className="grid gap-6 md:gap-8 md:grid-cols-4 max-w-8xl mx-auto">
+          <div className="grid gap-6 md:gap-8 md:grid-cols-2 xl:grid-cols-4 max-w-8xl mx-auto">
             {sortedCommunities.map((community) => {
               const IconComponent = iconMap[community.icon];
               const isHighlighted =
