@@ -55,7 +55,7 @@ export default function HeroSection() {
         <div className="absolute inset-0 bg-gradient-to-r from-pink-500 to-purple-600 rounded-xl blur-[100px] opacity-30"></div>
         <div className="relative overflow-hidden rounded-2xl shadow-xl bg-white p-2 backdrop-blur-lg">
           <Image
-            src="/images/college.jpg"
+            src="/images/college.png"
             alt="CareerGPS Interface Preview"
             width={610}
             height={400}
