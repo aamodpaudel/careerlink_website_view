@@ -16,27 +16,27 @@ const EarlyCareerToolsData = [
     color: "bg-pink-600",
   },
   {
-    icon: <BookOpen className="h-6 w-6" />,
-    title: "Interest Explorer",
-    description:
-      "Identifies career paths that align with professionals' interests and values.",
-    link: "https://gps.careerlink.ai/careergps/interest-explorer-3139cddc3a",
-    color: "bg-emerald-600",
-  },
-  {
-    icon: <Lightbulb className="h-6 w-6" />,
-    title: "AI Tutor",
-    description:
-      "Provides personalized learning experiences to help professionals develop AI skills.",
-    link: "https://gps.careerlink.ai/careergps/ai-tutor-4186652489",
-    color: "bg-amber-600",
-  },
-  {
     icon: <Rocket className="h-6 w-6" />,
     title: "Above and Beyond Career",
     description:
       "A strategic career planning tool designed for early career professionals seeking leadership roles and career transitions.",
     link: "https://gps.careerlink.ai/careergps/above-and-beyond-career-262452e3a8",
+    color: "bg-emerald-600",
+  },
+  {
+    icon: <Lightbulb className="h-6 w-6" />,
+    title: "Startup Team Builder",
+    description:
+      "Find the right co-founders, advisors, and board members to launch and grow startup",
+    link: "https://gps.careerlink.ai/careergps/startup-team-builder-7ac6927200",
+    color: "bg-amber-600",
+  },
+  {
+    icon: <BookOpen className="h-6 w-6" />,
+    title: "Job Assistant",
+    description:
+      "Help users find organizations, resources and support to learn new skills and find job opportunities",
+    link: "https://gps.careerlink.ai/careergps/job-skills-and-training-354e7fbd24",
     color: "bg-indigo-600",
   },
 ];

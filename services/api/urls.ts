@@ -9,6 +9,7 @@ const apiEndpoints = {
   appConfigGroup: "api/v1/app-config-group/",
   featuredGroups: "api/v1/groups/featured/",
   featuredResources: "api/v1/all-career-tips/featured/",
+  featuredJobs: "api/v1/jobs/featured/",
   newsletter: "api/v1/newsletter/",
 };
 

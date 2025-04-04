@@ -31,3 +31,9 @@ export const getFeaturedResources = ({ search }: { search?: string }) => {
     params: { search },
   });
 };
+
+export const getFeaturedJobs = ({ search }: { search?: string }) => {
+  return api.get(getApiEndpoint("featuredJobs"), {
+    params: { search },
+  });
+};
