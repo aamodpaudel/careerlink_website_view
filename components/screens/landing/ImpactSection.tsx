@@ -30,7 +30,7 @@ const stats = [
   {
     value: CAREER_CIRCLES_COMPLETED,
     suffix: "+",
-    description: "Career Circles Completed",
+    description: "AI Career Circles Completed",
     subtext: "Collaboration on Trending topics",
   },
 ];
