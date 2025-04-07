@@ -112,7 +112,7 @@ export default function CareerQuestionnaire({
     }));
   };
 
-  const toggleGoal = (goal: string) => {
+  const handleToggle = (goal: string) => {
     setPreferences((prev) => {
       const currentGoals = [...prev.goals];
       if (currentGoals.includes(goal)) {
@@ -211,11 +211,11 @@ export default function CareerQuestionnaire({
                           ? "border-pink-500 bg-pink-50"
                           : "border-slate-200 hover:border-slate-300 hover:bg-slate-50"
                       }`}
-                      onClick={() => toggleGoal(goal)}
                     >
                       <Checkbox
                         id={`goal-${goal}`}
                         checked={isGoalSelected(goal)}
+                        onCheckedChange={() => handleToggle(goal)}
                         className={`h-5 w-5 border-slate-300 ${
                           isGoalSelected(goal)
                             ? "text-white border-pink-500 bg-pink-500 data-[state=checked]:bg-pink-500 data-[state=checked]:border-pink-500"
@@ -290,7 +290,7 @@ export default function CareerQuestionnaire({
                     htmlFor="low"
                     className="text-sm font-normal cursor-pointer flex-1"
                   >
-                    Not particularly interested in AI for my career path
+                    I would like to persue a career in a different field
                   </Label>
                 </div>
               </RadioGroup>
