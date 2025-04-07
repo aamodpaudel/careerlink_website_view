@@ -8,7 +8,6 @@ import { DomainType, getFeaturedGroups } from "@/services/api/getService";
 import GroupCard from "../group-card";
 import { titleCase } from "@/lib/utils";
 
-
 type CircleLeader = {
   name: string;
   title: string;
@@ -77,11 +76,12 @@ export default function FeaturedGroups({
           {show_title && (
             <div className="mb-12 text-center">
               <h2 className="mb-4 text-4xl font-bold tracking-tight text-gray-900 md:text-5xl">
-                Featured <span className="text-pink-600">{titleCase(group_type)}s</span>
+                Featured{" "}
+                <span className="text-pink-600">{titleCase(group_type)}s</span>
               </h2>
               <p className="mx-auto max-w-2xl text-lg text-gray-600">
-                Join our curated selection of {group_type}s led by industry experts
-                and connect with like-minded professionals
+                Join our curated selection of {group_type}s led by industry
+                experts and connect with like-minded professionals
               </p>
             </div>
           )}
@@ -97,7 +97,12 @@ export default function FeaturedGroups({
             <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3 max-w-7xl mx-auto">
               {FeaturedGroups.length > 0 ? (
                 FeaturedGroups.map((circle) => (
-                  <GroupCard key={circle.id} circle={circle} group_type={group_type}  />
+                  <GroupCard
+                    key={circle.id}
+                    circle={circle}
+                    group_type={group_type}
+                    domain={domain_type}
+                  />
                 ))
               ) : (
                 <div className="col-span-3 py-12 text-center text-gray-500">
