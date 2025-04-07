@@ -102,7 +102,10 @@ export default function CareerQuestionnaire({
     }
   };
 
-  const updatePreferences = (key: keyof UserPreferences, value: UserPreferences[keyof UserPreferences]) => { 
+  const updatePreferences = (
+    key: keyof UserPreferences,
+    value: UserPreferences[keyof UserPreferences]
+  ) => {
     setPreferences((prev) => ({
       ...prev,
       [key]: value,
@@ -213,7 +216,6 @@ export default function CareerQuestionnaire({
                       <Checkbox
                         id={`goal-${goal}`}
                         checked={isGoalSelected(goal)}
-                        onCheckedChange={() => toggleGoal(goal)}
                         className={`h-5 w-5 border-slate-300 ${
                           isGoalSelected(goal)
                             ? "text-white border-pink-500 bg-pink-500 data-[state=checked]:bg-pink-500 data-[state=checked]:border-pink-500"
