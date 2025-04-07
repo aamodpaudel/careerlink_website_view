@@ -6,9 +6,10 @@ import Link from "next/link";
 import { ArrowRight, Calendar, MapPin, Users, Clock } from "lucide-react";
 
 import { COMMUNITY_URL } from "@/consts";
-import { cn } from "@/lib/utils";
+import { cn, titleCase } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import { groupCardProps } from "./screens/featuredGroup";
+import { AI_REMOTE_URL } from "@/services/api";
 function stripHtmlTags(html: string) {
   return html.replace(/<[^>]*>?/gm, "");
 }
@@ -16,9 +17,11 @@ function stripHtmlTags(html: string) {
 export default function GroupCard({
   circle,
   group_type,
+  domain = "community",
 }: {
   circle: groupCardProps;
   group_type: string;
+  domain?: string;
 }) {
   const [isHovered, setIsHovered] = useState(false);
   const [animateCapacity, setAnimateCapacity] = useState(false);
@@ -189,7 +192,7 @@ export default function GroupCard({
               <div>
                 <p className="text-xs text-gray-500">Availability</p>
                 <p className="text-sm font-medium text-amber-600">
-                  {spotsLeft} spots left
+                  {spotsLeft} {spotsLeft > 1 ? "spots" : "spot"} left
                 </p>
               </div>
             </div>
@@ -224,7 +227,10 @@ export default function GroupCard({
           )}
 
           <Link
-            href={COMMUNITY_URL + `/org/${circle.name_slug}`}
+            href={
+              (domain === "ai" ? AI_REMOTE_URL : COMMUNITY_URL) +
+              `/org/${circle.name_slug}`
+            }
             className={cn(
               "relative flex items-center justify-center gap-1.5 rounded-sm px-5 py-2.5 text-sm font-medium transition-all duration-300 overflow-hidden w-full md:w-auto",
               isFull
@@ -239,7 +245,11 @@ export default function GroupCard({
               <div className="absolute inset-0 overflow-hidden animate-shimmer bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full"></div>
             )}
 
-            <span>{isFull ? group_type + " Full" : "Join " + group_type}</span>
+            <span>
+              {isFull
+                ? titleCase(group_type) + " Is Full"
+                : "Join " + group_type}
+            </span>
             {!isFull && (
               <ArrowRight className="h-4 w-4 transition-transform duration-300" />
             )}
