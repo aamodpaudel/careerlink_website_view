@@ -17,11 +17,11 @@ export default function HeroSection() {
     <section className="relative px-6 py-16 md:py-28 flex flex-col-reverse md:flex-row items-center justify-center gap-16">
       <div className="flex-1 space-y-6 text-left">
         <h1 className="text-4xl md:text-6xl font-bold tracking-tighter max-w-lg">
-          Your AI-Powered <span className="text-pink-600">Career Agent</span>
+          Your Digital <span className="text-pink-600">Career</span> Coach
         </h1>
         <p className="text-muted-foreground md:text-lg max-w-2xl">
-          Build your future with intelligent agents tailored to help you explore
-          paths, sharpen your skills, and land your dream job.
+          Your all-in-one tool and support you need for a better way to build
+          your career.
         </p>
         <div className="flex items-center gap-4">
           <div className="flex -space-x-3">

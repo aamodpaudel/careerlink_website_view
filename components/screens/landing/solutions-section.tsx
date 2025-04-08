@@ -35,33 +35,12 @@ const solutions = [
     popular: true,
   },
   {
-    id: "careercircles",
-    title: "Career Circle",
-    subtitle: "Learn and Grow Together",
-    description:
-      "Join tight-knit learning communities with shared objectives and complimentary skills.",
-    icon: Users2,
-    stats: "Over 25 Career Circles Completed!",
-    features: [
-      "Join career-focused communities",
-      "Connect with professionals in your field",
-      "Collaborate on industry-specific projects",
-      "Share insights and best practices",
-      "Get mentorship and career guidance",
-    ],
-    videoDescription:
-      "See how Career Circles foster professional growth through community",
-    ctaText: "Learn More",
-    href: "/careercircle",
-    popular: false,
-  },
-  {
     id: "aicircles",
     title: "AI Circle",
     subtitle: "AI Enthusiasts and Professionals",
     description:
       "Join a community of AI enthusiasts and professionals to learn, share, and grow together.",
-    icon: BrainCircuit,
+    icon: Users2,
     stats: "Over 15 AI Circles Completed!",
     features: [
       "Learn essential AI tools ",
@@ -74,6 +53,27 @@ const solutions = [
       "See how Career Circles foster professional growth through community",
     ctaText: "Learn More",
     href: "/aicircle",
+    popular: false,
+  },
+  {
+    id: "careeragents",
+    title: "Career Agents",
+    subtitle: "Your Personal Career Assistant",
+    description:
+      "AI-powered career assistant that provides personalized recommendations and insights.",
+    icon: BrainCircuit,
+    stats: "Over 50,000 career agents consultations completed!",
+    features: [
+      "AI-powered personalized recommendations",
+      "Real-time insights and updates",
+      "Career path analysis and suggestions",
+      "Skill gap analysis and development paths for growth",
+      "Industry specific insights and recommendations",
+    ],
+    videoDescription:
+      "Discover how Career Agents provide personalized insights and recommendations",
+    ctaText: "Learn More",
+    href: "/careercircle",
     popular: false,
   },
 ];
