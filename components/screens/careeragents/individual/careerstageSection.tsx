@@ -64,7 +64,7 @@ export default function CareerStageSection() {
         "Learn essential AI skills",
         "Innovation & entrepreneurship ",
       ],
-      href: "/careergps/highschool",
+      href: "/careeragents/highschool",
     },
     {
       icon: <Users className="h-6 w-6" />,
@@ -76,7 +76,7 @@ export default function CareerStageSection() {
         "Learn essential AI skills",
         "Innovation & entrepreneurship",
       ],
-      href: "/careergps/college",
+      href: "/careeragents/college",
     },
     {
       icon: <Network className="h-6 w-6" />,
@@ -87,7 +87,7 @@ export default function CareerStageSection() {
         "Learn essential AI skills",
         "Innovation & entrepreneurship ",
       ],
-      href: "/careergps/earlycareer",
+      href: "/careeragents/earlycareer",
     },
     {
       icon: <Network className="h-6 w-6" />,
@@ -98,7 +98,7 @@ export default function CareerStageSection() {
         "Learn essential AI skills",
         "Innovation & entrepreneurship ",
       ],
-      href: "/careergps/midcareer",
+      href: "/careeragents/midcareer",
     },
     {
       icon: <Network className="h-6 w-6" />,
@@ -110,7 +110,7 @@ export default function CareerStageSection() {
         "Learn essential AI skills",
         "Innovation & entrepreneurship",
       ],
-      href: "/careergps/advancedcareer",
+      href: "/careeragents/advancedcareer",
     },
   ];
 
