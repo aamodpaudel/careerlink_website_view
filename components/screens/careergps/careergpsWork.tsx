@@ -34,8 +34,8 @@ const steps = [
 
 export default function CareergpsWork() {
   return (
-    <section className="container py-12 md:py-24 max-w-6xl mx-auto">
-      <div className="text-center mb-16">
+    <section className="container py-12 md:py-20 max-w-6xl mx-auto">
+      <div className="md:text-center mb-16">
         <h2 className="text-4xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none mb-4">
           How{" "}
           <span className="text-pink-600 dark:text-pink-400">CareerGPS</span>{" "}

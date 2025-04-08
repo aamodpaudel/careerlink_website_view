@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { CAREER_AGENT_URL, CAREER_AGENTS_URL, CAREER_GPS_URL } from "@/consts";
+import { CAREER_AGENTS_URL } from "@/consts";
 
 const Avatar_URLS = [
   "/images/hero-avatar-2.png",
