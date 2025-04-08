@@ -61,7 +61,7 @@ const iconMap = {
 const communitiesData: Community[] = [
   {
     id: "aiGPS",
-    icon: "Brain",
+    icon: "Compass",
     title: "CareerGPS",
     description:
       "Specialized career guidance for AI professionals and enthusiasts.",
