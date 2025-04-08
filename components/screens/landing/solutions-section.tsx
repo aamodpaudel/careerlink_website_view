@@ -73,7 +73,7 @@ const solutions = [
     videoDescription:
       "Discover how Career Agents provide personalized insights and recommendations",
     ctaText: "Learn More",
-    href: "/careercircle",
+    href: "/careeragents",
     popular: false,
   },
 ];
