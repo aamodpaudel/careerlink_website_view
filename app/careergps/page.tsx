@@ -1,14 +1,14 @@
 import CareerChargePromo from "@/components/screens/careerChargePromo";
-import CareergpsWork from "@/components/screens/careergps/individual/careergpsWork";
-import CareerStageSection from "@/components/screens/careergps/individual/careerstageSection";
-import Herosection from "@/components/screens/careergps/individual/herosection";
+import CareergpsWork from "@/components/screens/careergps/careergpsWork";
+import HeroSection from "@/components/screens/careergps/herosection";
+import ProfessionalFields from "@/components/screens/careergps/professional-fields";
 import React from "react";
 
-export default function CareerGPS() {
+export default function CareerGPSPage() {
   return (
     <>
-      <Herosection />
-      <CareerStageSection />
+      <HeroSection />
+      <ProfessionalFields />
       <CareergpsWork />
       <CareerChargePromo />
     </>

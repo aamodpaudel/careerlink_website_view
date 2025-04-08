@@ -3,13 +3,15 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { CAREER_GPS_URL } from "@/consts";
+import { CAREER_AGENTS_URL } from "@/consts";
+
 const Avatar_URLS = [
   "/images/hero-avatar-2.png",
   "/images/hero-avatar-1.png",
   "/images/hero-avatar-3.png",
   "/images/hero-avatar-4.png",
 ];
+
 export default function HeroSection() {
   return (
     <section className="relative px-6 py-16 md:py-28 flex flex-col-reverse md:flex-row items-center justify-center gap-16">
@@ -35,16 +37,16 @@ export default function HeroSection() {
             ))}
           </div>
           <p className="text-sm text-gray-600">
-            <span className="font-semibold">50,000+</span> professionals are
-            using CareerGPS
+            <span className="font-semibold">50,000+</span> professionals trust
+            our Career Agents
           </p>
         </div>
-        <Link href={CAREER_GPS_URL}>
+        <Link href={CAREER_AGENTS_URL} target="_blank">
           <Button
             size="lg"
             className="mt-6 bg-pink-600 hover:bg-pink-700 text-lg hover:cursor-pointer h-14 w-full md:w-auto"
           >
-            Try CareerGPS for Free <ArrowRight className="ml-2" />
+            Try Career Agents for Free <ArrowRight className="ml-2" />
           </Button>
         </Link>
       </div>
@@ -53,7 +55,7 @@ export default function HeroSection() {
         <div className="relative overflow-hidden rounded-2xl shadow-xl bg-white p-2 backdrop-blur-lg">
           <Image
             src="/images/career-coach.jpg"
-            alt="CareerGPS Interface Preview"
+            alt="Career Agent Interface Preview"
             width={610}
             height={400}
             className="w-full rounded-xl object-cover"

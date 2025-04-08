@@ -15,6 +15,13 @@ import {
 import { Progress } from "@/components/ui/progress";
 import { Checkbox } from "@/components/ui/checkbox";
 import { CheckCircle2, Circle } from "lucide-react";
+import {
+  DragDropContext,
+  Droppable,
+  Draggable,
+  type DropResult,
+} from "@hello-pangea/dnd";
+import { GripVertical } from "lucide-react";
 
 export type CareerStage =
   | "high_school"
@@ -27,7 +34,7 @@ export type CareerStage =
 export type UserPreferences = {
   careerStage: CareerStage;
   goals: string[];
-  aiInterest: "high" | "low" | null;
+  priorities: string[];
 };
 
 interface CareerQuestionnaireProps {
@@ -47,15 +54,15 @@ const careerStagesAndGoals = {
     goals: ["Research collaboration", "Job readiness"],
   },
   early_career: {
-    label: "Early Career Professional",
+    label: "Early Career (<5 yrs of experience)",
     goals: ["Career growth or change"],
   },
   mid_career: {
-    label: "Mid Career Professional",
+    label: "Mid Career (5-15 yrs of experience)",
     goals: ["Leadership development"],
   },
   advanced_professional: {
-    label: "Advanced Professional",
+    label: "Advanced Professional (15+ yrs of experience)",
     goals: ["Executive leadership", "Giving back to society"],
   },
 };
@@ -65,6 +72,29 @@ const universalGoals = [
   "Innovation & entrepreneurship",
 ];
 
+const aiPriorities = [
+  {
+    id: "understand",
+    text: "Understand how AI will change my career and prepare",
+  },
+  {
+    id: "learn",
+    text: "Learn essential AI skills immediately",
+  },
+  {
+    id: "stay-updated",
+    text: "Stay up to date with recent AI developments (resources and events)",
+  },
+  {
+    id: "guidance",
+    text: "Interact with career assistants for career guidance on various topics",
+  },
+  {
+    id: "jobs",
+    text: "Explore job opportunities that require AI skills",
+  },
+];
+
 export default function CareerQuestionnaire({
   onComplete,
 }: CareerQuestionnaireProps) {
@@ -72,7 +102,7 @@ export default function CareerQuestionnaire({
   const [preferences, setPreferences] = useState<UserPreferences>({
     careerStage: null,
     goals: [],
-    aiInterest: null,
+    priorities: aiPriorities.map((p) => p.text),
   });
   const [availableGoals, setAvailableGoals] = useState<string[]>([]);
   useEffect(() => {
@@ -87,6 +117,21 @@ export default function CareerQuestionnaire({
 
   const totalSteps = 3;
   const progress = (step / totalSteps) * 100;
+
+  const [priorityItems, setPriorityItems] = useState(aiPriorities);
+  const handleDragEnd = (result: DropResult) => {
+    if (!result.destination) return;
+
+    const items = Array.from(priorityItems);
+    const [reorderedItem] = items.splice(result.source.index, 1);
+    items.splice(result.destination.index, 0, reorderedItem);
+
+    setPriorityItems(items);
+    setPreferences((prev) => ({
+      ...prev,
+      priorities: items.map((item) => item.text),
+    }));
+  };
 
   const handleNext = () => {
     if (step < totalSteps) {
@@ -236,64 +281,68 @@ export default function CareerQuestionnaire({
           )}
 
           {step === 3 && (
-            <div className="space-y-3">
+            <div className="space-y-4">
               <h3 className="text-lg font-medium text-slate-800">
-                How interested are you in AI and related technologies for your
-                career?
+                Prioritize what matters most to you about AI
               </h3>
-              <RadioGroup
-                value={preferences.aiInterest || ""}
-                onValueChange={(value) =>
-                  updatePreferences(
-                    "aiInterest",
-                    value as UserPreferences["aiInterest"]
-                  )
-                }
-                className=""
-              >
-                <div
-                  className={`flex items-center space-x-3 p-2 rounded-lg border-2 transition-all cursor-pointer ${
-                    preferences.aiInterest === "high"
-                      ? "border-pink-500 bg-pink-50"
-                      : "border-slate-200 hover:border-slate-300 hover:bg-slate-50"
-                  }`}
-                  onClick={() => updatePreferences("aiInterest", "high")}
-                >
-                  <RadioGroupItem value="high" id="high" className="sr-only" />
-                  {preferences.aiInterest === "high" ? (
-                    <CheckCircle2 className="h-5 w-5 text-pink-500 flex-shrink-0" />
-                  ) : (
-                    <Circle className="h-5 w-5 text-slate-300 flex-shrink-0" />
+              <p className="text-sm text-slate-500 mb-3">
+                Drag items to reorder by importance (click and drag anywhere on
+                an item)
+              </p>
+              <DragDropContext onDragEnd={handleDragEnd}>
+                <Droppable droppableId="priorities">
+                  {(provided) => (
+                    <div
+                      {...provided.droppableProps}
+                      ref={provided.innerRef}
+                      className="space-y-0" 
+                      style={{ minHeight: priorityItems.length * 68 }} 
+                    >
+                      {priorityItems.map((priority, index) => (
+                        <Draggable
+                          key={priority.id}
+                          draggableId={priority.id}
+                          index={index}
+                        >
+                          {(provided, snapshot) => (
+                            <div
+                              ref={provided.innerRef}
+                              {...provided.draggableProps}
+                              {...provided.dragHandleProps}
+                              className={`flex items-center p-3 bg-white border rounded-lg ${
+                                snapshot.isDragging
+                                  ? "shadow-lg border-pink-400 opacity-90"
+                                  : "border-slate-200 shadow-sm hover:shadow-md hover:border-pink-300"
+                              } transition-shadow duration-200 cursor-grab active:cursor-grabbing`}
+                              style={{
+                                ...provided.draggableProps.style,
+                                height: "60px", 
+                                marginBottom: "8px",
+                              }}
+                            >
+                              <div className="flex items-center w-full">
+                                <div className="flex items-center justify-center h-8 w-8 rounded-full bg-pink-50 text-pink-600 mr-3 flex-shrink-0">
+                                  <span className="font-medium">
+                                    {index + 1}
+                                  </span>
+                                </div>
+                                <span className="text-slate-800 font-normal text-sm">
+                                  {priority.text}
+                                </span>
+                                <GripVertical
+                                  size={20}
+                                  className="ml-auto text-slate-400"
+                                />
+                              </div>
+                            </div>
+                          )}
+                        </Draggable>
+                      ))}
+                      {provided.placeholder}
+                    </div>
                   )}
-                  <Label
-                    htmlFor="high"
-                    className="text-sm font-normal cursor-pointer flex-1"
-                  >
-                    I want to pursue an AI-focused career path
-                  </Label>
-                </div>
-                <div
-                  className={`flex items-center space-x-3 p-2 rounded-lg border-2 transition-all cursor-pointer ${
-                    preferences.aiInterest === "low"
-                      ? "border-pink-500 bg-pink-50"
-                      : "border-slate-200 hover:border-slate-300 hover:bg-slate-50"
-                  }`}
-                  onClick={() => updatePreferences("aiInterest", "low")}
-                >
-                  <RadioGroupItem value="low" id="low" className="sr-only" />
-                  {preferences.aiInterest === "low" ? (
-                    <CheckCircle2 className="h-5 w-5 text-pink-500 flex-shrink-0" />
-                  ) : (
-                    <Circle className="h-5 w-5 text-slate-300 flex-shrink-0" />
-                  )}
-                  <Label
-                    htmlFor="low"
-                    className="text-sm font-normal cursor-pointer flex-1"
-                  >
-                    I would like to persue a career in a different field
-                  </Label>
-                </div>
-              </RadioGroup>
+                </Droppable>
+              </DragDropContext>
             </div>
           )}
         </CardContent>
@@ -309,8 +358,7 @@ export default function CareerQuestionnaire({
             onClick={handleNext}
             disabled={
               (step === 1 && !preferences.careerStage) ||
-              (step === 2 && preferences.goals.length === 0) ||
-              (step === 3 && !preferences.aiInterest)
+              (step === 2 && preferences.goals.length === 0)
             }
             className="bg-pink-600 hover:bg-pink-700"
           >

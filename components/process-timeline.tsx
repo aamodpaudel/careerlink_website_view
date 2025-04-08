@@ -15,7 +15,7 @@ type StepsTimelineProps = {
 
 export default function StepsTimeline({ steps }: StepsTimelineProps) {
   return (
-    <section className="container py-12 md:py-24 max-w-6xl mx-auto">
+    <section className="container py-12 md:py-16 max-w-6xl mx-auto">
       <div className="md:hidden">
         <div className="relative">
           {steps.map((step, index) => {
