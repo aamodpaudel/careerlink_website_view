@@ -7,7 +7,7 @@ import {
   Check,
   ArrowRight,
   Star,
-  BrainCircuit,
+  Bot,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
@@ -61,7 +61,7 @@ const solutions = [
     subtitle: "Your Personal Career Assistant",
     description:
       "AI-powered career assistant that provides personalized recommendations and insights.",
-    icon: BrainCircuit,
+    icon: Bot,
     stats: "Over 50,000 career agents consultations completed!",
     features: [
       "AI-powered personalized recommendations",

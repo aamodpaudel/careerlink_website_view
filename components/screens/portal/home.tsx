@@ -13,12 +13,14 @@ import {
   Search,
   Compass,
   RefreshCw,
+  Bot,
+  FileText,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { CAREER_GPS_URL, COMMUNITY_URL, AI_CAREER_GPS_URL } from "@/consts";
+import { CAREER_GPS_URL, COMMUNITY_URL } from "@/consts";
 import CareerChargePromo from "@/components/screens/careerChargePromo";
-import type { UserPreferences } from "@/components/screens/portal/career-questionare";
+import { UserPreferences } from "./career-questionare";
 
 type CommunityFeature = string;
 
@@ -52,38 +54,25 @@ const iconMap = {
   Check: Check,
   Compass: Compass,
   RefreshCw: RefreshCw,
+  Bot: Bot,
+  FileText: FileText,
 };
 
 const communitiesData: Community[] = [
   {
-    id: "careerGPS",
-    icon: "Compass",
+    id: "aiGPS",
+    icon: "Brain",
     title: "CareerGPS",
     description:
-      "Navigate your career journey with personalized guidance and support.",
+      "Specialized career guidance for AI professionals and enthusiasts.",
     features: [
-      "Direction on career & skill development",
-      "Step-by-step education & career navigation",
-      "Insights to build leadership & communication skills",
+      "Personalized AI-driven career guidance",
+      "Roadmap to essential AI skills",
+      "Actionable steps to future-proof your career",
     ],
-    buttonText: "Join CareerGPS",
+    buttonText: "Join AI CareerGPS",
     buttonLink: CAREER_GPS_URL,
-    priority: 1,
-  },
-  {
-    id: "general",
-    icon: "Briefcase",
-    title: "Career Circle",
-    description:
-      "Connect with professionals, access tools, and get support to build your career effectively.",
-    features: [
-      "Connect with peers for skill-building",
-      "Learn collaboration & leadership skills",
-      "Exchange knowledge & experiences",
-    ],
-    buttonText: "Join Career Circle",
-    buttonLink: COMMUNITY_URL,
-    priority: 2,
+    priority: 0,
   },
   {
     id: "ai",
@@ -97,45 +86,60 @@ const communitiesData: Community[] = [
       "Collaborate on real-world AI projects",
     ],
     buttonText: "Join AI Circle",
-    buttonLink: "https://ai.careerlink.ai/",
-    isPopular: false,
+    buttonLink: COMMUNITY_URL,
+    isPopular: true,
     priority: 0,
   },
   {
-    id: "aiGPS",
-    icon: "Brain",
-    title: "AI CareerGPS",
+    id: "aiEvents",
+    icon: "Calendar",
+    title: "AI Events",
     description:
-      "Specialized career guidance for AI professionals and enthusiasts.",
+      "Discover and participate in AI-focused events, workshops, and conferences.",
     features: [
-      "Personalized AI-driven career guidance",
-      "Roadmap to essential AI skills",
-      "Actionable steps to future-proof your career",
+      "Connect with AI industry leaders",
+      "Hands-on workshops and hackathons",
+      "Stay updated with the latest AI trends",
     ],
-    buttonText: "Join AI CareerGPS",
-    buttonLink: AI_CAREER_GPS_URL,
-    priority: 0,
+    buttonText: "Explore AI Events",
+    buttonLink: "/events",
+    priority: 2,
+  },
+  {
+    id: "aiResources",
+    icon: "BookOpen",
+    title: "AI Resources",
+    description:
+      "Access curated learning materials, tutorials, and tools for AI development.",
+    features: [
+      "Curated learning paths for all skill levels",
+      "Practical tutorials and code examples",
+      "Tools and frameworks recommendations",
+    ],
+    buttonText: "Browse AI Resources",
+    buttonLink: "/resources",
+    priority: 3,
   },
 ];
 
 const quickActionsData: QuickAction[] = [
+  // {
+  //   icon: "Calendar",
+  //   title: "I am attending an event",
+  //   description: "Sign up for an upcoming event",
+  //   href: "/events",
+  // },
+  // {
+  //   icon: "BookOpen",
+  //   title: "I am looking for resources",
+  //   description: "Browse career development resources",
+  //   href: "/resources",
+  // },
   {
-    icon: "Calendar",
-    title: "I am attending an event",
-    description: "Sign up for an upcoming event",
-    href: "/events",
-  },
-  {
-    icon: "BookOpen",
-    title: "I am looking for resources",
-    description: "Browse career development resources",
-    href: "/resources",
-  },
-  {
-    icon: "Search",
-    title: "I need to explore jobs",
-    description: "Explore job opportunities",
-    href: "/jobs",
+    icon: "Bot",
+    title: "Career Agents",
+    description: "Get personalized career guidance from AI agents",
+    href: "/careeragents",
   },
   {
     icon: "Building2",
@@ -154,27 +158,35 @@ export default function Home({
   userPreferences,
   onResetPreferences,
 }: HomeProps) {
-  const sortedCommunities = [...communitiesData].sort((a, b) => {
-    if (!userPreferences) return 0;
+  // // Sort communities based on user preferences
+  // const sortedCommunities = [...communitiesData].sort((a, b) => {
+  //   if (!userPreferences) return 0;
 
-    if (userPreferences.aiInterest === "high") {
-      if (a.id === "ai") return -1;
-      if (b.id === "ai") return 1;
-      if (a.id === "aiGPS") return -1;
-      if (b.id === "aiGPS") return 1;
-      if (a.id === "careerGPS") return -1;
-      if (b.id === "careerGPS") return 1;
-    } else {
-      if (a.id === "general") return -1;
-      if (b.id === "general") return 1;
-      if (a.id === "careerGPS") return -1;
-      if (b.id === "careerGPS") return 1;
-    }
+  //   // Prioritize AI-related communities based on user's priorities
+  //   const aiPriority = userPreferences.priorities.findIndex(
+  //     (priority) =>
+  //       priority.includes("Learn essential AI skills") ||
+  //       priority.includes("AI will change my career")
+  //   );
 
-    return (a.priority || 99) - (b.priority || 99);
-  });
+  //   const isAIFocused = aiPriority >= 0 && aiPriority < 2; // If AI is in top 2 priorities
 
-  const highlightAI = userPreferences?.aiInterest === "high";
+  //   if (isAIFocused) {
+  //     if (a.id === "aiGPS") return -1;
+  //     if (b.id === "aiGPS") return 1;
+  //     if (a.id === "ai") return -1;
+  //     if (b.id === "ai") return 1;
+  //   }
+
+  //   return (a.priority || 99) - (b.priority || 99);
+  // });
+
+  // // Determine if AI should be highlighted based on user preferences
+  // const highlightAI = userPreferences?.priorities.some(
+  //   (priority) =>
+  //     priority.includes("Learn essential AI skills") ||
+  //     priority.includes("AI will change my career")
+  // );
 
   return (
     <div className="min-h-screen">
@@ -203,7 +215,7 @@ export default function Home({
                 </Button>
               </div>
             )}
-            {userPreferences && (
+            {/* {userPreferences && (
               <section className="container px-4 mx-auto">
                 <div className="max-w-2xl mx-auto bg-slate-50 rounded-lg p-3 border border-slate-100 md:text-center">
                   <p className="text-slate-600 text-sm mb-1 ">
@@ -230,29 +242,31 @@ export default function Home({
                       We recommend you explore{" "}
                       <span className="font-medium text-pink-600">
                         {highlightAI ? "AI Circle" : "Career Circle"}
+                        AI Circle
                       </span>{" "}
                       and{" "}
                       <span className="font-medium text-pink-600">
-                        {highlightAI ? "AI Career GPS" : "Career GPS"}
+                        {highlightAI ? "AI CareerGPS" : "CareerGPS"}
+                        CareerGPS
                       </span>{" "}
                       to help you achieve your goals.
                     </p>
                   </div>
                 </div>
               </section>
-            )}
+            )} */}
           </div>
         </section>
 
-        <section className="px-4 mx-auto mb-12 md:mb-20">
+        <section className="px-4 mx-auto my-12 pb-12">
           <div className="grid gap-6 md:gap-8 md:grid-cols-2 xl:grid-cols-4 max-w-8xl mx-auto">
-            {sortedCommunities.map((community) => {
+            {communitiesData.map((community) => {
               const IconComponent = iconMap[community.icon];
-              const isHighlighted =
-                (highlightAI &&
-                  (community.id === "ai" || community.id === "aiGPS")) ||
-                (!highlightAI &&
-                  (community.id === "general" || community.id === "careerGPS"));
+              const isHighlighted = true;
+              // (highlightAI &&
+              //   (community.id === "ai" || community.id === "aiGPS")) ||
+              // (!highlightAI &&
+              //   (community.id === "general" || community.id === "careerGPS"));
 
               return (
                 <div
@@ -273,11 +287,11 @@ export default function Home({
                     </Badge>
                   )}
 
-                  {isHighlighted && !community.isPopular && (
+                  {/* {isHighlighted && !community.isPopular && (
                     <Badge className="absolute top-3 right-3 bg-amber-100 text-amber-600 hover:bg-amber-100">
                       Recommended
                     </Badge>
-                  )}
+                  )} */}
 
                   <div className="border-b border-slate-100 p-4 md:p-6">
                     <div className="flex items-center gap-3 mb-3 md:mb-4">
@@ -364,7 +378,7 @@ export default function Home({
               </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-2xl mx-auto">
               {quickActionsData.map((action, index) => {
                 const IconComponent = iconMap[action.icon];
                 return (
