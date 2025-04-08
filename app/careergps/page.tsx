@@ -1,7 +1,11 @@
-import React from 'react'
+import HeroSection from "@/components/screens/careergps/herosection";
+import React from "react";
 
 export default function CareerGPSPage() {
   return (
-    <div>page</div>
-  )
+    <>
+      {" "}
+      <HeroSection />{" "}
+    </>
+  );
 }
