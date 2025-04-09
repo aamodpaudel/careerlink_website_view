@@ -16,6 +16,8 @@ import { COMMUNITY_URL } from "@/consts";
 export default function Navbar() {
   const pathname = usePathname();
   const [careerGpsOpen, setCareerGpsOpen] = useState(false);
+  const [isSheetOpen, setIsSheetOpen] = useState(false);
+
   //  {   For  CareerGPS submenu
   //     href: "/careergps",
   //     label: "CareerGPS",
@@ -41,6 +43,10 @@ export default function Navbar() {
     pathname === "/careergps" ||
     pathname === "/careergps/individual" ||
     pathname === "/careergps/organization";
+
+  const handleNavigationClick = () => {
+    setIsSheetOpen(false);
+  };
 
   return (
     <header className="w-full bg-white">
@@ -115,7 +121,7 @@ export default function Navbar() {
             </Button>
           </div>
 
-          <Sheet>
+          <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
             <SheetTrigger asChild className="md:hidden hover:cursor-pointer">
               <Menu className="h-5 w-5 text-gray-700" />
             </SheetTrigger>
@@ -178,6 +184,7 @@ export default function Navbar() {
                     <Link
                       key={link.href}
                       href={link.href}
+                      onClick={handleNavigationClick}
                       className={`flex items-center rounded-lg px-4 py-3 text-lg transition-all duration-200
                       ${
                         pathname === link.href
@@ -198,6 +205,7 @@ export default function Navbar() {
                 <Link
                   href={COMMUNITY_URL + "/login"}
                   target="_blank"
+                  onClick={handleNavigationClick}
                   className="mt-4 flex items-center justify-center gap-2 rounded-lg bg-pink-600 px-4 py-3 text-lg font-medium text-white transition-all duration-200 hover:bg-pink-700"
                 >
                   <LogIn className="h-5 w-5" />
@@ -212,6 +220,7 @@ export default function Navbar() {
                   <Button
                     className="mt-2 w-full bg-pink-600 hover:bg-pink-700 text-white"
                     variant="default"
+                    onClick={handleNavigationClick}
                   >
                     Contact Support
                   </Button>
