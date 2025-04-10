@@ -19,8 +19,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { CAREER_GPS_URL, COMMUNITY_URL } from "@/consts";
-import CareerChargePromo from "@/components/screens/careerChargePromo";
-import { UserPreferences } from "./career-questionare";
+import type { UserPreferences } from "./career-questionare";
 
 type CommunityFeature = string;
 
@@ -75,7 +74,7 @@ const communitiesData: Community[] = [
     priority: 0,
   },
   {
-    id: "ai",
+    id: "aiCircle",
     icon: "Brain",
     title: "AI Circle",
     description:
@@ -87,7 +86,6 @@ const communitiesData: Community[] = [
     ],
     buttonText: "Join AI Circle",
     buttonLink: COMMUNITY_URL,
-    isPopular: true,
     priority: 0,
   },
   {
@@ -120,21 +118,24 @@ const communitiesData: Community[] = [
     buttonLink: "/resources",
     priority: 3,
   },
+  {
+    id: "aiJobs",
+    icon: "Briefcase",
+    title: "AI Jobs",
+    description:
+      "Discover career opportunities in AI and related fields tailored to your skills and interests.",
+    features: [
+      "Browse AI-focused job listings",
+      "Connect with AI employers and recruiters",
+      "Get personalized job recommendations",
+    ],
+    buttonText: "Explore AI Jobs",
+    buttonLink: "/jobs",
+    priority: 1,
+  },
 ];
 
 const quickActionsData: QuickAction[] = [
-  // {
-  //   icon: "Calendar",
-  //   title: "I am attending an event",
-  //   description: "Sign up for an upcoming event",
-  //   href: "/events",
-  // },
-  // {
-  //   icon: "BookOpen",
-  //   title: "I am looking for resources",
-  //   description: "Browse career development resources",
-  //   href: "/resources",
-  // },
   {
     icon: "Bot",
     title: "Career Agents",
@@ -158,35 +159,48 @@ export default function Home({
   userPreferences,
   onResetPreferences,
 }: HomeProps) {
-  // // Sort communities based on user preferences
-  // const sortedCommunities = [...communitiesData].sort((a, b) => {
-  //   if (!userPreferences) return 0;
+  const sortedCommunities = [...communitiesData].sort((a, b) => {
+    if (!userPreferences) return 0;
+    const priorities = userPreferences.priorities;
+    const priorityMapping: Record<string, string[]> = {
+      "Understand how AI will change my career and prepare": [
+        "aiCircle",
+        "aiGPS",
+      ],
+      "Learn essential AI skills immediately": ["aiCircle", "aiResources"],
+      "Stay up to date with recent AI developments": [
+        "aiEvents",
+        "aiResources",
+      ],
+      "Interact with career assistants for career guidance on various topics": [
+        "aiGPS",
+      ],
+      "Explore job opportunities that require AI skills": ["aiJobs"], 
+    };
+    const getScore = (communityId: string) => {
+      let score = 0;
+      priorities.forEach((priority, index) => {
+        const priorityScore = priorities.length - index;
+        for (const [key, communities] of Object.entries(priorityMapping)) {
+          if (priority.includes(key) && communities.includes(communityId)) {
+            score += priorityScore * 100;
+            if (index === 0) score += 500;
+            if (index === 1) score += 300;
+            if (index === 2) score += 100;
 
-  //   // Prioritize AI-related communities based on user's priorities
-  //   const aiPriority = userPreferences.priorities.findIndex(
-  //     (priority) =>
-  //       priority.includes("Learn essential AI skills") ||
-  //       priority.includes("AI will change my career")
-  //   );
+            // Give extra weight to aiJobs when job-related priorities are selected
+            if (communityId === "aiJobs" && priority.includes("job") && index > 2) {
+              score += 1000;
+            }
+          }
+        }
+      });
 
-  //   const isAIFocused = aiPriority >= 0 && aiPriority < 2; // If AI is in top 2 priorities
+      return score;
+    };
 
-  //   if (isAIFocused) {
-  //     if (a.id === "aiGPS") return -1;
-  //     if (b.id === "aiGPS") return 1;
-  //     if (a.id === "ai") return -1;
-  //     if (b.id === "ai") return 1;
-  //   }
-
-  //   return (a.priority || 99) - (b.priority || 99);
-  // });
-
-  // // Determine if AI should be highlighted based on user preferences
-  // const highlightAI = userPreferences?.priorities.some(
-  //   (priority) =>
-  //     priority.includes("Learn essential AI skills") ||
-  //     priority.includes("AI will change my career")
-  // );
+    return getScore(b.id) - getScore(a.id);
+  });
 
   return (
     <div className="min-h-screen">
@@ -215,12 +229,12 @@ export default function Home({
                 </Button>
               </div>
             )}
-            {/* {userPreferences && (
+            {userPreferences && (
               <section className="container px-4 mx-auto">
-                <div className="max-w-2xl mx-auto bg-slate-50 rounded-lg p-3 border border-slate-100 md:text-center">
+                <div className="max-w-3xl mx-auto bg-slate-50 rounded-lg p-3 border border-slate-100 md:text-center">
                   <p className="text-slate-600 text-sm mb-1 ">
                     Based on your profile as a{" "}
-                    <span className="font-medium">
+                    <span className="font-medium text-slate-700 ">
                       {userPreferences.careerStage === "high_school" &&
                         "High School Student"}
                       {userPreferences.careerStage === "college" &&
@@ -231,139 +245,238 @@ export default function Home({
                         "Mid Career Professional"}
                       {userPreferences.careerStage ===
                         "advanced_professional" && "Advanced Professional"}
-                    </span>
-                    {highlightAI && (
-                      <span> with an interest in AI technologies</span>
-                    )}
-                    , we&apos;ve customized your experience.
+                    </span>{" "}
+                    and the career goals and priorities you shared,
                   </p>
                   <div className="text-sm text-slate-600 ">
                     <p>
-                      We recommend you explore{" "}
+                      We recommend you start with{" "}
                       <span className="font-medium text-pink-600">
-                        {highlightAI ? "AI Circle" : "Career Circle"}
-                        AI Circle
+                        {sortedCommunities[0]?.title || "AI Circle"}
                       </span>{" "}
-                      and{" "}
+                       and  { " "}
                       <span className="font-medium text-pink-600">
-                        {highlightAI ? "AI CareerGPS" : "CareerGPS"}
-                        CareerGPS
+                        {sortedCommunities[1]?.title || "CareerGPS"}
                       </span>{" "}
-                      to help you achieve your goals.
+                      to help you achieve your goals and priorites.
                     </p>
                   </div>
                 </div>
               </section>
-            )} */}
+            )}
           </div>
         </section>
 
         <section className="px-4 mx-auto my-12 pb-12">
-          <div className="grid gap-6 md:gap-8 md:grid-cols-2 xl:grid-cols-4 max-w-8xl mx-auto">
-            {communitiesData.map((community) => {
-              const IconComponent = iconMap[community.icon];
-              const isHighlighted = true;
-              // (highlightAI &&
-              //   (community.id === "ai" || community.id === "aiGPS")) ||
-              // (!highlightAI &&
-              //   (community.id === "general" || community.id === "careerGPS"));
+          <div className="max-w-6xl mx-auto">
 
-              return (
-                <div
-                  key={community.id}
-                  className={`bg-white rounded-xl border ${
-                    isHighlighted ? "border-pink-200" : "border-slate-100"
-                  } shadow-sm overflow-hidden transition-all duration-300 hover:shadow-md ${
-                    isHighlighted
-                      ? "ring-2 ring-pink-100"
-                      : "hover:border-pink-100"
-                  } flex flex-col h-full ${
-                    community.isPopular || isHighlighted ? "relative" : ""
-                  }`}
-                >
-                  {community.isPopular && (
-                    <Badge className="absolute top-3 right-3 bg-pink-100 text-pink-600 hover:bg-pink-100">
-                      Popular
-                    </Badge>
-                  )}
+            {sortedCommunities.length > 0 && (
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 mb-6 md:mb-8">
+                {sortedCommunities.slice(0, 3).map((community, index) => {
+                  const IconComponent = iconMap[community.icon];
+                  const isRecommended =
+                    userPreferences && (index === 0 || index === 1);
 
-                  {/* {isHighlighted && !community.isPopular && (
-                    <Badge className="absolute top-3 right-3 bg-amber-100 text-amber-600 hover:bg-amber-100">
-                      Recommended
-                    </Badge>
-                  )} */}
+                  return (
+                    <div
+                      key={community.id}
+                      className={`bg-white rounded-xl border ${
+                        isRecommended ? "border-pink-200" : "border-slate-100"
+                      } shadow-sm overflow-hidden transition-all duration-300 hover:shadow-md ${
+                        isRecommended
+                          ? "ring-2 ring-pink-100"
+                          : "hover:border-pink-100"
+                      } flex flex-col h-full ${
+                        community.isPopular || isRecommended ? "relative" : ""
+                      }`}
+                    >
+                      {community.isPopular && (
+                        <Badge className="absolute top-3 right-3 bg-pink-100 text-pink-600 hover:bg-pink-100">
+                          Popular
+                        </Badge>
+                      )}
 
-                  <div className="border-b border-slate-100 p-4 md:p-6">
-                    <div className="flex items-center gap-3 mb-3 md:mb-4">
-                      <div
-                        className={`${
-                          isHighlighted ? "bg-pink-50" : "bg-slate-50"
-                        } p-2 rounded-full`}
-                      >
-                        <IconComponent
-                          className={`h-5 w-5 ${
-                            isHighlighted ? "text-pink-500" : "text-slate-500"
-                          }`}
-                        />
-                      </div>
-                      <h3 className="text-lg md:text-xl font-medium text-slate-900">
-                        {community.title}
-                      </h3>
-                    </div>
-                    <p className="text-slate-600 text-xs md:text-sm">
-                      {community.description}
-                    </p>
-                  </div>
+                      {isRecommended && !community.isPopular && (
+                        <Badge className="absolute top-3 right-3 bg-amber-100 text-amber-600 hover:bg-amber-100">
+                          {index === 0 ? "Top Recommendation" : "Recommended"}
+                        </Badge>
+                      )}
 
-                  <div className="p-4 md:p-6 flex-grow">
-                    <h4 className="font-medium mb-3 md:mb-4 text-slate-800">
-                      What You&apos;ll Get
-                    </h4>
-                    <ul className="space-y-2 md:space-y-3 mb-6">
-                      {community.features.map((feature, index) => (
-                        <li key={index} className="flex items-start gap-2.5">
+                      <div className="border-b border-slate-100 p-4 md:p-6">
+                        <div className="flex items-center gap-3 mb-3 md:mb-4">
                           <div
-                            className={`rounded-full ${
-                              isHighlighted ? "bg-pink-100" : "bg-slate-100"
-                            } h-5 w-5 mt-0.5 flex items-center justify-center flex-shrink-0`}
+                            className={`${
+                              isRecommended ? "bg-pink-50" : "bg-slate-50"
+                            } p-2 rounded-full`}
                           >
-                            <Check
-                              className={`h-3 w-3 ${
-                                isHighlighted
+                            <IconComponent
+                              className={`h-5 w-5 ${
+                                isRecommended
                                   ? "text-pink-500"
                                   : "text-slate-500"
                               }`}
                             />
                           </div>
-                          <span className="text-xs md:text-sm text-slate-600">
-                            {feature}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+                          <h3 className="text-lg md:text-xl font-medium text-slate-900">
+                            {community.title}
+                          </h3>
+                        </div>
+                        <p className="text-slate-600 text-xs md:text-sm">
+                          {community.description}
+                        </p>
+                      </div>
 
-                  <div className="px-4 md:px-6 pb-4 md:pb-6 mt-auto">
-                    <Button
-                      className={`w-full ${
-                        isHighlighted
-                          ? "bg-pink-600 hover:bg-pink-700"
-                          : "bg-slate-600 hover:bg-slate-700"
-                      } text-white`}
-                      asChild
+                      <div className="p-4 md:p-6 flex-grow">
+                        <h4 className="font-medium mb-3 md:mb-4 text-slate-800">
+                          What You&apos;ll Get
+                        </h4>
+                        <ul className="space-y-2 md:space-y-3 mb-6">
+                          {community.features.map((feature, featureIndex) => (
+                            <li
+                              key={featureIndex}
+                              className="flex items-start gap-2.5"
+                            >
+                              <div
+                                className={`rounded-full ${
+                                  isRecommended ? "bg-pink-100" : "bg-slate-100"
+                                } h-5 w-5 mt-0.5 flex items-center justify-center flex-shrink-0`}
+                              >
+                                <Check
+                                  className={`h-3 w-3 ${
+                                    isRecommended
+                                      ? "text-pink-500"
+                                      : "text-slate-500"
+                                  }`}
+                                />
+                              </div>
+                              <span className="text-xs md:text-sm text-slate-600">
+                                {feature}
+                              </span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      <div className="px-4 md:px-6 pb-4 md:pb-6 mt-auto">
+                        <Button
+                          className="w-full bg-pink-600 hover:bg-pink-700 text-white"
+                          asChild
+                        >
+                          <Link
+                            href={community.buttonLink}
+                            className="flex items-center justify-center"
+                          >
+                            <Users className="mr-2 h-4 w-4" />
+                            {community.buttonText}
+                          </Link>
+                        </Button>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+
+   
+            {sortedCommunities.length > 3 && (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 max-w-3xl mx-auto">
+                {sortedCommunities.slice(3, 5).map((community) => {
+                  const IconComponent = iconMap[community.icon];
+                  const isRecommended = false;
+
+                  return (
+                    <div
+                      key={community.id}
+                      className={`bg-white rounded-xl border ${
+                        isRecommended ? "border-pink-200" : "border-slate-100"
+                      } shadow-sm overflow-hidden transition-all duration-300 hover:shadow-md ${
+                        isRecommended
+                          ? "ring-2 ring-pink-100"
+                          : "hover:border-pink-100"
+                      } flex flex-col h-full ${
+                        community.isPopular || isRecommended ? "relative" : ""
+                      }`}
                     >
-                      <Link
-                        href={community.buttonLink}
-                        className="flex items-center justify-center"
-                      >
-                        <Users className="mr-2 h-4 w-4" />
-                        {community.buttonText}
-                      </Link>
-                    </Button>
-                  </div>
-                </div>
-              );
-            })}
+                      {community.isPopular && (
+                        <Badge className="absolute top-3 right-3 bg-pink-100 text-pink-600 hover:bg-pink-100">
+                          Popular
+                        </Badge>
+                      )}
+
+                      <div className="border-b border-slate-100 p-4 md:p-6">
+                        <div className="flex items-center gap-3 mb-3 md:mb-4">
+                          <div
+                            className={`${
+                              isRecommended ? "bg-pink-50" : "bg-slate-50"
+                            } p-2 rounded-full`}
+                          >
+                            <IconComponent
+                              className={`h-5 w-5 ${
+                                isRecommended
+                                  ? "text-pink-500"
+                                  : "text-slate-500"
+                              }`}
+                            />
+                          </div>
+                          <h3 className="text-lg md:text-xl font-medium text-slate-900">
+                            {community.title}
+                          </h3>
+                        </div>
+                        <p className="text-slate-600 text-xs md:text-sm">
+                          {community.description}
+                        </p>
+                      </div>
+
+                      <div className="p-4 md:p-6 flex-grow">
+                        <h4 className="font-medium mb-3 md:mb-4 text-slate-800">
+                          What You&apos;ll Get
+                        </h4>
+                        <ul className="space-y-2 md:space-y-3 mb-6">
+                          {community.features.map((feature, featureIndex) => (
+                            <li
+                              key={featureIndex}
+                              className="flex items-start gap-2.5"
+                            >
+                              <div
+                                className={`rounded-full ${
+                                  isRecommended ? "bg-pink-100" : "bg-slate-100"
+                                } h-5 w-5 mt-0.5 flex items-center justify-center flex-shrink-0`}
+                              >
+                                <Check
+                                  className={`h-3 w-3 ${
+                                    isRecommended
+                                      ? "text-pink-500"
+                                      : "text-slate-500"
+                                  }`}
+                                />
+                              </div>
+                              <span className="text-xs md:text-sm text-slate-600">
+                                {feature}
+                              </span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      <div className="px-4 md:px-6 pb-4 md:pb-6 mt-auto">
+                        <Button
+                          className="w-full bg-pink-600 hover:bg-pink-700 text-white"
+                          asChild
+                        >
+                          <Link
+                            href={community.buttonLink}
+                            className="flex items-center justify-center"
+                          >
+                            <Users className="mr-2 h-4 w-4" />
+                            {community.buttonText}
+                          </Link>
+                        </Button>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
           </div>
         </section>
 
@@ -394,7 +507,6 @@ export default function Home({
             </div>
           </div>
         </section>
-        <CareerChargePromo />
       </main>
     </div>
   );
