@@ -17,7 +17,6 @@ import { Checkbox } from "@/components/ui/checkbox";
 import {
   CheckCircle2,
   Circle,
-  X,
   CheckCheck,
   Clock,
   Target,

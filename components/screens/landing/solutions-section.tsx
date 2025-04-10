@@ -36,7 +36,7 @@ const solutions = [
   },
   {
     id: "aicircles",
-    title: "AI Circle",
+    title: "Career Circle",
     subtitle: "AI Enthusiasts and Professionals",
     description:
       "Join a community of AI enthusiasts and professionals to learn, share, and grow together.",
@@ -52,7 +52,7 @@ const solutions = [
     videoDescription:
       "See how Career Circles foster professional growth through community",
     ctaText: "Learn More",
-    href: "/aicircle",
+    href: "/careercircle",
     popular: false,
   },
   {
