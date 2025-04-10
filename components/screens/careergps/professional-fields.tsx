@@ -40,6 +40,7 @@ const fields = [
       "Navigate the rapidly evolving tech landscape with AI-powered career guidance.",
     icon: Flask,
     color: "bg-blue-100 text-blue-600",
+    href: "/careergps/science-technology",
   },
   {
     id: "business-finance",
@@ -189,7 +190,7 @@ export default function ProfessionalFields() {
       </p>
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
         {visibleFields.map((field) => (
-          <Link key={field.id} href={"#"}>
+          <Link key={field.id} href={field.href || "#"}>
             <Card className="h-full transition-all duration-200 hover:shadow-md hover:border-pink-300 cursor-pointer">
               <CardHeader>
                 <div

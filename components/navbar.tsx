@@ -33,7 +33,7 @@ export default function Navbar() {
       label: "CareerGPS",
       hasSubmenu: false,
     },
-    { href: "/aicircle", label: "AI Circle", hasSubmenu: false },
+    { href: "/careercircle", label: "Career Circle", hasSubmenu: false },
     { href: "/careeragents", label: "Career Agents", hasSubmenu: false },
     { href: "/organizations", label: "For Organizations", hasSubmenu: false },
     { href: "/about", label: "About Us", hasSubmenu: false },
