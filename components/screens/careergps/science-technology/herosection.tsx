@@ -1,5 +1,6 @@
 import React from "react";
 import GenericHeroSection from "@/components/herosection-generic";
+import { COMMUNITY_URL } from "@/consts";
 
 const heroconfig = {
   title: {
@@ -21,7 +22,7 @@ const heroconfig = {
   statsText: "advanced professionals have build their career with us.",
   statsHighlight: "10000+",
   ctaText: "Try CareerGPS for Free",
-  ctaUrl: "/community/careergps",
+  ctaUrl: COMMUNITY_URL + "/careergps",
   ctaIcon: true,
   imageSrc: "/images/hero-science.png",
   imageAlt: "CareerGPS Interface Preview",

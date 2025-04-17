@@ -106,7 +106,10 @@ export default function GenericHeroSection({
         )}
 
         {ctaText && ctaUrl && (
-          <Link href={ctaUrl} target="_blank">
+          <Link
+            href={ctaUrl}
+            target={ctaUrl.startsWith("http") ? "_blank" : "_self"}
+          >
             <Button
               size="lg"
               className={`mt-6 ${colors.button} text-lg hover:cursor-pointer h-14 w-full md:w-auto`}
