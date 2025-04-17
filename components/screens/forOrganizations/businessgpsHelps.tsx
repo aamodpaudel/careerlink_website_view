@@ -1,5 +1,4 @@
 import React from "react";
-import { Card, CardContent } from "@/components/ui/card";
 import { Brain, BarChart2, Briefcase, Lightbulb } from "lucide-react";
 import CardWithIcon from "@/components/card-with-icon";
 

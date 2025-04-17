@@ -81,7 +81,7 @@ export default function GenericHeroSection({
         </p>
 
         {avatars.length > 0 && (
-          <div className="flex items-center gap-4">
+          <div className="flex md:items-center gap-4 flex-col md:flex-row">
             <div className="flex -space-x-3">
               {avatars.map((src, index) => (
                 <Image
