@@ -1,6 +1,6 @@
 import React from "react";
-import { Card, CardContent } from "@/components/ui/card";
 import { Target, Brain, Code, Search } from "lucide-react";
+import CardWithIcon from "@/components/card-with-icon";
 
 const features = [
   {
@@ -36,7 +36,8 @@ export default function Impact() {
     >
       <div className="container px-4 ">
         <h2 className="md:text-center text-4xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none mb-4 max-w-5xl mx-auto">
-          Impact of AI on <span className="text-pink-600">Science and Technology Careers</span>
+          Impact of AI on{" "}
+          <span className="text-pink-600">Science and Technology Careers</span>
         </h2>
         <p className="md:text-center text-muted-foreground md:text-xl mb-16 max-w-4xl mx-auto">
           The rise of AI is transforming the landscape of science and technology
@@ -46,17 +47,7 @@ export default function Impact() {
         </p>
         <div className="mb-1">
           <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-2 max-w-5xl mx-auto">
-            {features.map((feature, index) => (
-              <Card key={index} className="bg-white border-0 shadow-sm">
-                <CardContent className="px-6 flex flex-col items-start space-y-4">
-                  <div className="p-2 rounded-full bg-pink-100">
-                    <feature.icon className="h-6 w-6 text-pink-600" />
-                  </div>
-                  <h3 className="text-xl font-bold">{feature.title}</h3>
-                  <p className="text-muted-foreground">{feature.description}</p>
-                </CardContent>
-              </Card>
-            ))}
+            <CardWithIcon items={features} />
           </div>
         </div>
       </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import type React from "react";
+import React from "react";
 import Link from "next/link";
 import {
   Check,
@@ -175,7 +175,7 @@ export default function Home({
       "Interact with career assistants for career guidance on various topics": [
         "aiGPS",
       ],
-      "Explore job opportunities that require AI skills": ["aiJobs"], 
+      "Explore job opportunities that require AI skills": ["aiJobs"],
     };
     const getScore = (communityId: string) => {
       let score = 0;
@@ -188,8 +188,11 @@ export default function Home({
             if (index === 1) score += 300;
             if (index === 2) score += 100;
 
-            // Give extra weight to aiJobs when job-related priorities are selected
-            if (communityId === "aiJobs" && priority.includes("job") && index > 2) {
+            if (
+              communityId === "aiJobs" &&
+              priority.includes("job") &&
+              index > 2
+            ) {
               score += 1000;
             }
           }
@@ -202,10 +205,22 @@ export default function Home({
     return getScore(b.id) - getScore(a.id);
   });
 
+  const getLowestPriorityQuickAction = (): QuickAction | null => {
+    if (sortedCommunities.length < 5) return null;
+
+    const lowestPriorityCommunity = sortedCommunities[4];
+    return {
+      icon: lowestPriorityCommunity.icon,
+      title: lowestPriorityCommunity.title,
+      description: lowestPriorityCommunity.description,
+      href: lowestPriorityCommunity.buttonLink,
+    };
+  };
+
   return (
     <div className="min-h-screen">
       <main className="container mx-auto px-4 md:px-6">
-        <section className="pt-12 md:pt-16 pb-8" id="communities">
+        <section className="pt-12 md:pt-16 " id="communities">
           <div className="max-w-4xl mx-auto text-center space-y-4">
             <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none">
               Take a big <span className="text-pink-600">Step</span> in your{" "}
@@ -230,7 +245,7 @@ export default function Home({
               </div>
             )}
             {userPreferences && (
-              <section className="container px-4 mx-auto">
+              <section className="md:container md:px-4 mx-auto hidden md:block">
                 <div className="max-w-3xl mx-auto bg-slate-50 rounded-lg p-3 border border-slate-100 md:text-center">
                   <p className="text-slate-600 text-sm mb-1 ">
                     Based on your profile as a{" "}
@@ -254,7 +269,7 @@ export default function Home({
                       <span className="font-medium text-pink-600">
                         {sortedCommunities[0]?.title || "AI Circle"}
                       </span>{" "}
-                       and  { " "}
+                      and{" "}
                       <span className="font-medium text-pink-600">
                         {sortedCommunities[1]?.title || "CareerGPS"}
                       </span>{" "}
@@ -268,11 +283,10 @@ export default function Home({
         </section>
 
         <section className="px-4 mx-auto my-12 pb-12">
-          <div className="max-w-6xl mx-auto">
-
+          <div className="max-w-8xl mx-auto">
             {sortedCommunities.length > 0 && (
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 mb-6 md:mb-8">
-                {sortedCommunities.slice(0, 3).map((community, index) => {
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8 mb-6 md:mb-8">
+                {sortedCommunities.slice(0, 4).map((community, index) => {
                   const IconComponent = iconMap[community.icon];
                   const isRecommended =
                     userPreferences && (index === 0 || index === 1);
@@ -298,108 +312,7 @@ export default function Home({
 
                       {isRecommended && !community.isPopular && (
                         <Badge className="absolute top-3 right-3 bg-amber-100 text-amber-600 hover:bg-amber-100">
-                          {index === 0 ? "Top Recommendation" : "Recommended"}
-                        </Badge>
-                      )}
-
-                      <div className="border-b border-slate-100 p-4 md:p-6">
-                        <div className="flex items-center gap-3 mb-3 md:mb-4">
-                          <div
-                            className={`${
-                              isRecommended ? "bg-pink-50" : "bg-slate-50"
-                            } p-2 rounded-full`}
-                          >
-                            <IconComponent
-                              className={`h-5 w-5 ${
-                                isRecommended
-                                  ? "text-pink-500"
-                                  : "text-slate-500"
-                              }`}
-                            />
-                          </div>
-                          <h3 className="text-lg md:text-xl font-medium text-slate-900">
-                            {community.title}
-                          </h3>
-                        </div>
-                        <p className="text-slate-600 text-xs md:text-sm">
-                          {community.description}
-                        </p>
-                      </div>
-
-                      <div className="p-4 md:p-6 flex-grow">
-                        <h4 className="font-medium mb-3 md:mb-4 text-slate-800">
-                          What You&apos;ll Get
-                        </h4>
-                        <ul className="space-y-2 md:space-y-3 mb-6">
-                          {community.features.map((feature, featureIndex) => (
-                            <li
-                              key={featureIndex}
-                              className="flex items-start gap-2.5"
-                            >
-                              <div
-                                className={`rounded-full ${
-                                  isRecommended ? "bg-pink-100" : "bg-slate-100"
-                                } h-5 w-5 mt-0.5 flex items-center justify-center flex-shrink-0`}
-                              >
-                                <Check
-                                  className={`h-3 w-3 ${
-                                    isRecommended
-                                      ? "text-pink-500"
-                                      : "text-slate-500"
-                                  }`}
-                                />
-                              </div>
-                              <span className="text-xs md:text-sm text-slate-600">
-                                {feature}
-                              </span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-
-                      <div className="px-4 md:px-6 pb-4 md:pb-6 mt-auto">
-                        <Button
-                          className="w-full bg-pink-600 hover:bg-pink-700 text-white"
-                          asChild
-                        >
-                          <Link
-                            href={community.buttonLink}
-                            className="flex items-center justify-center"
-                          >
-                            <Users className="mr-2 h-4 w-4" />
-                            {community.buttonText}
-                          </Link>
-                        </Button>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            )}
-
-   
-            {sortedCommunities.length > 3 && (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 max-w-3xl mx-auto">
-                {sortedCommunities.slice(3, 5).map((community) => {
-                  const IconComponent = iconMap[community.icon];
-                  const isRecommended = false;
-
-                  return (
-                    <div
-                      key={community.id}
-                      className={`bg-white rounded-xl border ${
-                        isRecommended ? "border-pink-200" : "border-slate-100"
-                      } shadow-sm overflow-hidden transition-all duration-300 hover:shadow-md ${
-                        isRecommended
-                          ? "ring-2 ring-pink-100"
-                          : "hover:border-pink-100"
-                      } flex flex-col h-full ${
-                        community.isPopular || isRecommended ? "relative" : ""
-                      }`}
-                    >
-                      {community.isPopular && (
-                        <Badge className="absolute top-3 right-3 bg-pink-100 text-pink-600 hover:bg-pink-100">
-                          Popular
+                          Recommended
                         </Badge>
                       )}
 
@@ -491,7 +404,7 @@ export default function Home({
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-2xl mx-auto">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-4xl mx-auto">
               {quickActionsData.map((action, index) => {
                 const IconComponent = iconMap[action.icon];
                 return (
@@ -504,6 +417,20 @@ export default function Home({
                   />
                 );
               })}
+              {getLowestPriorityQuickAction() && (
+                <QuickActionCard
+                  key="lowest-priority"
+                  icon={React.createElement(
+                    iconMap[getLowestPriorityQuickAction()!.icon],
+                    {
+                      className: "h-5 w-5 text-pink-500",
+                    }
+                  )}
+                  title={getLowestPriorityQuickAction()!.title}
+                  description={getLowestPriorityQuickAction()!.description}
+                  href={getLowestPriorityQuickAction()!.href}
+                />
+              )}
             </div>
           </div>
         </section>

@@ -1,6 +1,6 @@
 import React from "react";
-import { Card, CardContent } from "@/components/ui/card";
 import { Users, Target, Clock } from "lucide-react";
+import CardWithIcon from "@/components/card-with-icon";
 
 const features = [
   {
@@ -30,28 +30,16 @@ export default function AICircleHelp() {
     >
       <div className="container px-4 ">
         <h2 className="md:text-center text-4xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none mb-4 max-w-5xl mx-auto">
-          AI Circles – Learn by{" "}
-          <span className="text-pink-600 dark:text-pink-400">
-            Solving Real Problems
-          </span>{" "}
-          Together
+          What Makes{" "}
+          <span className="text-pink-600 dark:text-pink-400">AI Circles</span>{" "}
+          Unique?
         </h2>
         <p className="md:text-center text-muted-foreground md:text-xl mb-16  mx-auto">
-          What Makes AI Circles Unique?
+          Learn by Solving Real Problems Together
         </p>
         <div className="mb-1">
           <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3 max-w-6xl mx-auto">
-            {features.map((feature, index) => (
-              <Card key={index} className="bg-white border-0 shadow-sm">
-                <CardContent className="px-6 flex flex-col items-start space-y-4">
-                  <div className="p-2 rounded-full bg-pink-100">
-                    <feature.icon className="h-6 w-6 text-pink-600" />
-                  </div>
-                  <h3 className="text-xl font-bold">{feature.title}</h3>
-                  <p className="text-muted-foreground">{feature.description}</p>
-                </CardContent>
-              </Card>
-            ))}
+            <CardWithIcon items={features} />
           </div>
         </div>
       </div>
