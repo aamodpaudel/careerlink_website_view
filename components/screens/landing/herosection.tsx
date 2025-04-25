@@ -306,7 +306,7 @@ export default function Herosection() {
         </div>
       </section>
 
-      <section className="lg:min-h-screen mt-12 lg:-mt-23 ">
+      <section className="lg:min-h-screen mt-12 lg:-mt-23">
         <motion.div
           className="aspect-video w-full relative"
           initial="hidden"
@@ -324,12 +324,11 @@ export default function Herosection() {
           >
             <source src={CAREERLINK_VIDEO_URL} type="video/mp4" />
           </video>
-
           {!isPlaying && (
-            <div className="absolute inset-0 flex items-center justify-center rounded-3xl">
+            <div className="absolute inset-0 flex items-center justify-center rounded-3xl pointer-events-none">
               <Button
                 onClick={handlePlayClick}
-                className="lg:w-26 lg:h-26 rounded-full bg-black/50 hover:bg-black/70 hover:scale-105 transition-all duration-300 flex items-center justify-center group hover:cursor-pointer"
+                className="lg:w-26 lg:h-26 rounded-full bg-black/50 hover:bg-black/70 hover:scale-105 transition-all duration-300 flex items-center justify-center group hover:cursor-pointer pointer-events-auto"
               >
                 <Play
                   size={48}
