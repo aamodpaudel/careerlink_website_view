@@ -1,5 +1,5 @@
 export const CAREERLINK_VIDEO_URL =
-  "https://starleaders-dev.s3.amazonaws.com/media/videos/4288aeb0ff46c2866a09c44491c7098750d612b5-video.mp4";
+  "https://starleaders-dev.s3.amazonaws.com/media/videos/43d51242850ed8c2712e6acfeb02feed78b4b504-video.mp4";
 
 export const NO_OF_PROFESSIONALS = 50000;
 export const CAREER_GPS_CONSULTATIONS = 45000;
