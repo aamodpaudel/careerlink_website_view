@@ -17,15 +17,8 @@ import {
   Gavel,
   Leaf,
   Users,
-  Building,
-  Dumbbell,
   Truck,
-  Plane,
-  Wheat,
   Rocket,
-  BatteryCharging,
-  Factory,
-  Shield,
   ChevronUp,
   ChevronDown,
 } from "lucide-react";
@@ -52,43 +45,19 @@ const fields = [
   },
   {
     id: "health-medicine",
-    title: "Health, Medicine & Life Sciences",
+    title: "Health & Life Sciences",
     description:
       "Discover how AI is reshaping healthcare and medical career paths.",
     icon: Stethoscope,
     color: "bg-red-100 text-red-600",
   },
   {
-    id: "creative-arts",
-    title: "Creative Arts, Media & Communication",
+    id: "arts-media-communication",
+    title: "Arts, Media & Communication",
     description:
       "Explore new creative possibilities in the age of AI-generated content.",
     icon: PaintBrush,
     color: "bg-purple-100 text-purple-600",
-  },
-  {
-    id: "education",
-    title: "Education & Teaching",
-    description:
-      "Transform your teaching career with AI-enhanced educational tools.",
-    icon: GraduationCap,
-    color: "bg-amber-100 text-amber-600",
-  },
-  {
-    id: "law-public-policy",
-    title: "Law, Public Policy & Governance",
-    description:
-      "Understand how AI is shaping the future of legal systems and governance.",
-    icon: Gavel,
-    color: "bg-indigo-100 text-indigo-600",
-  },
-  {
-    id: "environmental-science",
-    title: "Environmental Science & Sustainability",
-    description:
-      "Leverage AI to address climate change and sustainability challenges.",
-    icon: Leaf,
-    color: "bg-green-100 text-green-600",
   },
   {
     id: "social-sciences",
@@ -99,76 +68,44 @@ const fields = [
     color: "bg-yellow-100 text-yellow-600",
   },
   {
-    id: "architecture-design",
-    title: "Architecture & Design",
+    id: "education-training",
+    title: "Education & Training",
     description:
-      "Use AI tools to create sustainable and futuristic architectural designs.",
-    icon: Building,
-    color: "bg-gray-100 text-gray-600",
-  },
-  {
-    id: "sports-fitness",
-    title: "Sports, Fitness & Wellness",
-    description:
-      "Enhance performance and health with AI-driven sports science.",
-    icon: Dumbbell,
+      "Enhance learning experiences with AI-driven educational tools.",
+    icon: GraduationCap,
     color: "bg-orange-100 text-orange-600",
   },
   {
-    id: "transport-logistics",
-    title: "Transport, Logistics & Supply Chain",
+    id: "Law-government-public-service",
+    title: "Law, Government & Public Service",
     description:
-      "Optimize operations with AI-powered logistics and transportation systems.",
+      "Understand the implications of AI in legal and public sectors.",
+    icon: Gavel,
+    color: "bg-amber-100 text-amber-600",
+  },
+  {
+    id: "skilled-trades-services",
+    title: "Skilled Trades & Services",
+    description:
+      "Discover how AI is enhancing traditional trades and services.",
     icon: Truck,
-    color: "bg-teal-100 text-teal-600",
+    color: "bg-rose-100 text-rose-600",
   },
   {
-    id: "hospitality-tourism",
-    title: "Hospitality & Tourism",
+    id: "environment-agriculture-sustainability",
+    title: "Environment, Agriculture & Sustainability",
     description:
-      "Deliver personalized experiences using AI in travel and hospitality.",
-    icon: Plane,
-    color: "bg-pink-100 text-pink-600",
+      "Explore AI's role in promoting sustainable practices and environmental conservation.",
+    icon: Leaf,
+    color: "bg-green-100 text-green-600",
   },
   {
-    id: "agriculture",
-    title: "Agriculture & Food Sciences",
+    id: "undecided-multidisciplinary",
+    title: "Undecided / Multidisciplinary",
     description:
-      "Revolutionize farming and food systems with precision AI technologies.",
-    icon: Wheat,
-    color: "bg-lime-100 text-lime-600",
-  },
-  {
-    id: "aerospace",
-    title: "Aerospace & Aviation",
-    description:
-      "Explore how AI is taking flight in aviation and space exploration.",
+      "Explore diverse career paths and find your passion with AI assistance.",
     icon: Rocket,
-    color: "bg-sky-100 text-sky-600",
-  },
-  {
-    id: "energy-resources",
-    title: "Energy & Natural Resources",
-    description:
-      "Harness AI to create efficient and sustainable energy solutions.",
-    icon: BatteryCharging,
-    color: "bg-cyan-100 text-cyan-600",
-  },
-  {
-    id: "manufacturing",
-    title: "Manufacturing & Production",
-    description:
-      "Improve quality and efficiency with AI-driven manufacturing processes.",
-    icon: Factory,
-    color: "bg-zinc-100 text-zinc-600",
-  },
-  {
-    id: "security-defense",
-    title: "Security, Defense & Intelligence",
-    description:
-      "Utilize AI for national security, surveillance, and strategic analysis.",
-    icon: Shield,
-    color: "bg-neutral-100 text-neutral-600",
+    color: "bg-gray-100 text-gray-600",
   },
 ];
 
