@@ -1,6 +1,6 @@
 import React from "react";
 import GenericHeroSection from "@/components/herosection-generic";
-import { COMMUNITY_URL } from "@/consts";
+import { CAREERLINK_CIRCLE_VIDEO_URL, COMMUNITY_URL } from "@/consts";
 
 const heroconfig = {
   title: {
@@ -23,8 +23,9 @@ const heroconfig = {
   ctaText: "Find Your AI Circle",
   ctaUrl: COMMUNITY_URL + "/circles",
   ctaIcon: true,
-  imageSrc: "/images/aicircle.png",
+  imageSrc: "/images/cricle-video.png",
   imageAlt: "AI Circle Interface Preview",
+  video_url: CAREERLINK_CIRCLE_VIDEO_URL,
 };
 
 export default function HeroSection() {

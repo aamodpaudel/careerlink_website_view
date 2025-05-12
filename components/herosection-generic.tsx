@@ -19,6 +19,7 @@ type GenericHeroSectionProps = {
   imageSrc?: string;
   imageAlt?: string;
   colorScheme?: "pink" | "blue" | "green" | "amber";
+  video_url?: string;
 };
 const colorMappings = {
   pink: {
@@ -54,7 +55,9 @@ export default function GenericHeroSection({
   imageSrc,
   imageAlt,
   colorScheme = "pink",
+  video_url = "",
 }: GenericHeroSectionProps) {
+  console.log(video_url);
   const colors = colorMappings[colorScheme] || colorMappings.pink;
   const renderTitle = () => {
     if (!title || !title.sections) return null;
@@ -126,13 +129,27 @@ export default function GenericHeroSection({
             className={`absolute inset-0 bg-gradient-to-r ${colors.gradient} rounded-xl blur-[100px] opacity-30`}
           ></div>
           <div className="relative overflow-hidden rounded-2xl shadow-xl bg-white p-2 backdrop-blur-lg">
-            <Image
-              src={imageSrc}
-              alt={imageAlt || "Hero Image"}
-              width={600}
-              height={400}
-              className="w-full rounded-xl object-cover"
-            />
+            {video_url ? (
+              <video
+                className="rounded-2xl"
+                loop
+                muted
+                playsInline
+                controls
+                src={video_url}
+                poster={imageSrc}
+              >
+                Your browser does not support the video tag.
+              </video>
+            ) : (
+              <Image
+                src={imageSrc}
+                alt={imageAlt || "Hero Image"}
+                width={600}
+                height={400}
+                className="w-full rounded-xl object-cover"
+              />
+            )}
           </div>
         </div>
       )}
