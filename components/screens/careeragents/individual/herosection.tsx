@@ -1,6 +1,6 @@
 import React from "react";
 import GenericHeroSection from "@/components/herosection-generic";
-import { CAREER_GPS_URL } from "@/consts";
+import { CAREER_GPS_URL, CAREERLINK_AGENT_VIDEO_URL } from "@/consts";
 
 const heroconfig = {
   title: {
@@ -23,8 +23,9 @@ const heroconfig = {
   ctaText: "Try Career Agents for Free",
   ctaUrl: CAREER_GPS_URL,
   ctaIcon: true,
-  imageSrc: "/images/career-coach.jpg",
+  imageSrc: "/images/career-agent-video-thumbnail.png",
   imageAlt: "Career Agent Interface Preview",
+  video_url: CAREERLINK_AGENT_VIDEO_URL,
 };
 
 
