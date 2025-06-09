@@ -19,8 +19,8 @@ export default function OrganizationSection() {
     <section className="py-12">
       <div className="container mx-auto md:px-6">
         <h2 className="md:text-center text-4xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none max-w-4xl mx-auto md:p-4">
-          Trusted by the most <span className="text-pink-600">innovative </span>
-          Organizations
+          Trusted by <span className="text-pink-600">Organizations </span>{" "}
+          Making Social Impact Globally
         </h2>
         <p className="md:text-center text-muted-foreground md:text-xl mt-4 md:mb-12 max-w-5xl mx-auto text-lg">
           Empowering visionary companies to pioneer the future of their

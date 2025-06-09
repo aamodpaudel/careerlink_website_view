@@ -1,5 +1,4 @@
 import BusinessGPSHelp from "@/components/screens/forOrganizations/businessgpsHelps";
-import ExpertiseSection from "@/components/screens/forOrganizations/expertise";
 import Herosection from "@/components/screens/forOrganizations/herosection";
 import ImpactSection from "@/components/screens/forOrganizations/impact";
 import BusinessPromo from "@/components/screens/businessPromo";
@@ -13,7 +12,6 @@ export default function BusinessGPS() {
       <Herosection />
       <ImpactSection />
       <BusinessGPSHelp />
-      <ExpertiseSection />
       <CredentailsSection />
       <OrganizationSection />
       <BusinessPromo />

@@ -1,47 +1,45 @@
 import React from "react";
-import { Brain, BarChart2, Briefcase, Lightbulb } from "lucide-react";
+import { BarChart2, Lightbulb, User } from "lucide-react";
 import CardWithIcon from "@/components/card-with-icon";
 
 const features = [
   {
-    icon: Brain,
-    title: "Career Development",
+    icon: User,
+    title: "Workforce Upskilling",
     description:
-      "Help employees navigate their career paths with CareerGPS and CareerCircle",
-  },
-  {
-    icon: BarChart2,
-    title: "AI Skills Training",
-    description: "Train your workforce on essential AI skills for the future",
-  },
-  {
-    icon: Briefcase,
-    title: "Talent Recruitment",
-    description: "Find and attract top talent with AI-powered matching",
+      "Equip your teams with essential AI skills to meet future demands and drive innovation.",
   },
   {
     icon: Lightbulb,
-    title: "AI Strategy",
-    description: "Develop an AI investment strategy for business growth",
+    title: "AI Solution Development & Deployment",
+    description:
+      "Design and implement scalable AI solutions. Deploy them in production, measure adoption and ROI, and stay ahead with architecture built for the Agentic AI era.",
+  },
+  {
+    icon: BarChart2,
+    title: "AI Strategy & Investment",
+    description:
+      "Identify capability gaps, uncover high-impact opportunities, and prioritize investments that deliver results.",
   },
 ];
 export default function BusinessGPSHelp() {
   return (
     <section
-      className="container py-12 md:py-24 max-w-7xl mx-auto bg bg-pink-50 rounded-2xl"
+      className="container py-12 md:py-24 max-w-8xl mx-auto bg bg-pink-50 rounded-2xl"
       id="ai-section"
     >
-      <div className="container mx-auto px-4 max-w-5xl">
-        <h2 className="md:text-center text-4xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none mb-4">
-          How <span className="text-pink-600 dark:text-pink-400">We</span> help
-          organizations
+      <div className="container mx-auto px-6 max-w-7xl">
+        <h2 className="md:text-center text-4xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none mb-4 max-w-5xl mx-auto">
+          How <span className="text-pink-600 dark:text-pink-400">We</span> Help
+          Organizations Stay Ahead with{" "}
+          <span className="text-pink-600 dark:text-pink-400">AI</span>
         </h2>
-        <p className="md:text-center text-muted-foreground md:text-xl mb-16  mx-auto">
-          Blending digital intelligence with human expertise to guide your
-          career growth journey
+        <p className="md:text-center text-muted-foreground md:text-xl mb-16 max-w-4xl mx-auto">
+          We support organizations in three strategic areas—so they don&apos;t
+          just survive AI disruption, but lead through it
         </p>
         <div className="mb-1">
-          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-2 max-w-4xl mx-auto">
+          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3 max-w-8xl mx-auto">
             <CardWithIcon items={features} />
           </div>
         </div>
