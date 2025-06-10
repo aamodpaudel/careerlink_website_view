@@ -29,12 +29,11 @@ export default function Navbar() {
   //   },
   const navLinks = [
     {
-      href: "/careergps",
-      label: "CareerGPS",
+      href: "/aihub",
+      label: "AI Hub",
       hasSubmenu: false,
     },
     { href: "/careercircle", label: "Career Circle", hasSubmenu: false },
-    { href: "/careeragents", label: "Career Agents", hasSubmenu: false },
     { href: "/organizations", label: "For Organizations", hasSubmenu: false },
     { href: "/about", label: "About Us", hasSubmenu: false },
   ];

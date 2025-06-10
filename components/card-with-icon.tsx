@@ -1,10 +1,12 @@
 import React from "react";
 import { Card, CardContent } from "./ui/card";
+import { ArrowRight } from "lucide-react";
 
 type CardWithIconItem = {
   icon: React.ElementType;
   title: string;
   description: string;
+  learnmore?: string;
 };
 
 export default function CardWithIcon({ items }: { items: CardWithIconItem[] }) {
@@ -18,6 +20,15 @@ export default function CardWithIcon({ items }: { items: CardWithIconItem[] }) {
             </div>
             <h3 className="text-xl font-bold">{item.title}</h3>
             <p className="text-muted-foreground">{item.description}</p>
+            {item.learnmore && (
+              <a
+                href={item.learnmore}
+                className="flex items-center mt-auto  text-pink-600 hover:text-pink-700"
+              >
+                Learn More
+                <ArrowRight className="w-4 h-4 ml-2" />
+              </a>
+            )}
           </CardContent>
         </Card>
       ))}
