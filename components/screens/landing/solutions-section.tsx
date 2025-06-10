@@ -100,16 +100,15 @@ export function SolutionsSection() {
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
         >
-          <h2 className="text-left md:text-center text-4xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none mb-6">
-            One Platform{" "}
+          <h2 className="text-left md:text-center text-4xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none mb-6 max-w-3xl mx-auto">
+            All-in-One Platform for{" "}
             <span className="text-pink-600 dark:text-pink-400 relative">
-              Many Solutions
+              Learning AI Skills
             </span>
           </h2>
           <p className="max-w-3xl text-left md:text-center text-muted-foreground text-lg md:text-xl mb-16 mx-auto">
-            Comprehensive tools and services designed to empower your career
-            journey and business growth through AI-driven insights and community
-            support.
+            Professional network for AI experts and enthusiasts to learn from
+            each other
           </p>
         </motion.div>
 

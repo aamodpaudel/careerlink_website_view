@@ -9,8 +9,8 @@ export default function Home() {
     <>
       <Herosection />
       <ImpactSection />
-      <UniqueValues />
       <SolutionsSection />
+      <UniqueValues />
       <CareerChargePromo />
     </>
   );
