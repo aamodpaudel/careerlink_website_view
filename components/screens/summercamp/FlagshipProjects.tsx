@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/ban-ts-comment */
 import React from "react";
 import {
   Brain,
@@ -22,7 +23,18 @@ const FlagshipProjects = () => {
     hoverBg: "hover:bg-pink-600",
     hoverText: "hover:text-white",
   };
-
+  type ProjectType = {
+    level: string;
+    icon: React.ElementType;
+    title: string;
+    subtitle: string;
+    focus: string;
+    goal: string;
+    row: number;
+    position: number;
+    url: string;
+    isDefault?: boolean;
+  };
   const projects = [
     {
       level: "Prerequisite",
@@ -106,7 +118,7 @@ const FlagshipProjects = () => {
     if (!acc[project.row]) acc[project.row] = [];
     acc[project.row][project.position] = project;
     return acc;
-  }, {} as Record<number, any[]>);
+  }, {} as Record<number, ProjectType[]>);
   return (
     <section className="py-20 px-4 bg-white">
       <div className="max-w-6xl mx-auto">
@@ -152,7 +164,7 @@ const FlagshipProjects = () => {
                   <React.Fragment key={project.level}>
                     <div
                       className={`relative group animate-fade-in ${
-                        project.isDefault ? "scale-105 z-10" : ""
+                        project.isDefault ? " z-10" : ""
                       } flex-1 max-w-sm`}
                       style={{
                         animationDelay: `${
@@ -163,9 +175,9 @@ const FlagshipProjects = () => {
                       <div
                         className={`w-full h-96 bg-white rounded-md ${
                           project.isDefault
-                            ? `border-l-4 ${pinkTheme.border} shadow-lg`
+                            ? `border-l-4 ${pinkTheme.border}`
                             : "border border-gray-200"
-                        } p-6 hover:shadow-md transition-all duration-300 hover:-translate-y-1 cursor-pointer flex flex-col`}
+                        } p-6  transition-all duration-300  cursor-pointer flex flex-col`}
                       >
                         <div
                           className={`absolute -top-3 left-1/2 transform -translate-x-1/2 ${pinkTheme.primary} text-white px-4 py-1 rounded-md text-sm font-semibold`}

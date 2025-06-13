@@ -37,24 +37,31 @@ const TechStack = () => {
             Professional Tech Stack
           </h2>
           <p className="text-xl text-gray-600">
-            Industry-standard tools and technologies you'll master
+            Industry-standard tools and technologies you&apos;ll master
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {techCategories.map((category, index) => (
-            <div 
+            <div
               key={index}
               className="bg-gradient-to-br from-pink-50 to-purple-50 p-6 rounded-xl border border-pink-100 hover:shadow-lg transition-all duration-300 hover:-translate-y-1 animate-fade-in"
               style={{ animationDelay: `${index * 0.1}s` }}
             >
-              <div className={`w-12 h-12 bg-gradient-to-r ${category.color} rounded-lg mb-4 flex items-center justify-center`}>
+              <div
+                className={`w-12 h-12 bg-gradient-to-r ${category.color} rounded-lg mb-4 flex items-center justify-center`}
+              >
                 <category.icon className="w-6 h-6 text-white" />
               </div>
-              <h3 className="text-xl font-bold text-purple-800 mb-4">{category.title}</h3>
+              <h3 className="text-xl font-bold text-purple-800 mb-4">
+                {category.title}
+              </h3>
               <ul className="space-y-2">
                 {category.technologies.map((tech, techIndex) => (
-                  <li key={techIndex} className="text-gray-600 flex items-center">
+                  <li
+                    key={techIndex}
+                    className="text-gray-600 flex items-center"
+                  >
                     <span className="w-2 h-2 bg-pink-400 rounded-full mr-3"></span>
                     {tech}
                   </li>
