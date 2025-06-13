@@ -161,7 +161,7 @@ const WeeklyJourney = () => {
   ];
 
   return (
-    <section className="py-20 px-4 bg-gradient-to-br from-purple-50 to-pink-50">
+    <section className="py-20 px-4 ">
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-16">
           <h2 className="text-left md:text-center text-4xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none mb-6 max-w-3xl mx-auto">
