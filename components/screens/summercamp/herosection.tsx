@@ -15,7 +15,7 @@ const heroconfig = {
     ],
   },
   description:
-    "Hands-on AI Summer Bootcamp for Students in Upper K-12 Levels. Today's AI enthusiasts in school are tomorrow's AI developers, leaders & entrepreneurs in industry. Build meaningful AI applications, master deep-learning fundamentals, and become an AI innovator in just 4 weeks.",
+    "Hands-on AI Summer Bootcamp for Students in High School. Today's AI enthusiasts in school are tomorrow's AI developers, leaders & entrepreneurs in industry. Build meaningful AI applications, master deep-learning fundamentals, and become an AI innovator in just 4 weeks.",
   avatars: [
     "/images/hero-avatar-2.png",
     "/images/hero-avatar-1.png",
@@ -24,7 +24,7 @@ const heroconfig = {
   ],
   statsText: "Limited Spots Available - Only 10 Students",
   statsHighlight: "",
-  ctaText: "Apply Now - Early Registration $700",
+  ctaText: "Apply Now - Early Registration $800",
   ctaUrl: SUMMER_CAMP_CIRCLE_URL,
   ctaIcon: true,
   imageSrc: "/images/hero-highschool.png",
@@ -50,7 +50,7 @@ const Features = [
   {
     icon: <DollarSign className="w-8 h-8 text-pink-600 mx-auto mb-3" />,
     title: "Investment",
-    description: "$700 Cost-friendly",
+    description: "$800 Cost-friendly",
   },
 ];
 const HeroSection = () => {
@@ -103,7 +103,7 @@ const HeroSection = () => {
           <div className="flex items-center justify-center gap-2 mb-4">
             <Clock className="w-5 h-5 text-pink-600" />
             <span className="text-pink-700 font-semibold">
-              Course Starts In:
+              Upcoming Course Starts Within:
             </span>
           </div>
           <div className="grid grid-cols-4 gap-4 max-w-md mx-auto">
