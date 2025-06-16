@@ -11,17 +11,19 @@ import {
   Lightbulb,
   Play,
   Sparkles,
-  Users,
+  Users
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { useRef, useState } from "react";
 import TextSwap from "@/components/text-swap";
+import Banner from "@/components/banner";
 
 export default function Herosection() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [showBanner, setShowBanner] = useState(true);
 
   const textVariants = {
     hidden: { opacity: 0, y: 20 },
@@ -32,11 +34,16 @@ export default function Herosection() {
     },
   };
 
+
   const handlePlayClick = () => {
     if (videoRef.current) {
       videoRef.current.play();
       setIsPlaying(true);
     }
+  };
+
+  const handleBannerClick = () => {
+    window.open("https://careerlink.ai/aisummercamp", "_blank");
   };
 
   const circleVariants = {
@@ -104,6 +111,7 @@ export default function Herosection() {
       },
     },
   };
+
   const taglines = [
     {
       heading: "The Future Belongs to Those Who Embrace AI — Will You?",
@@ -123,6 +131,14 @@ export default function Herosection() {
 
   return (
     <>
+      {showBanner && (
+        <Banner
+          onClose={() => setShowBanner(false)}
+          onClick={handleBannerClick}
+          title="🚀 AI Summer Camp: Pioneers Academy for High School"
+          subtitle="Hands-on AI Bootcamp for Students: Build apps, master deep learning, and become an AI innovator in just 4 weeks."
+        />
+      )}
       <section className="relative md:min-h-screen pt-8 flex md:items-center overflow-hidden">
         <div className="relative">
           <div className="grid gap-8 lg:grid-cols-2 lg:gap-16">
