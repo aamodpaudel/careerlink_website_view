@@ -9,11 +9,11 @@ type GenericHeroSectionProps = {
     sections?: { text: string; highlight?: boolean }[];
   };
   highlightedWord?: string;
-  description: string;
+  description: string | React.ReactNode;
   avatars?: string[];
   statsText?: string;
   statsHighlight?: string;
-  ctaText?: string;
+  ctaText?: string | React.ReactNode;
   ctaUrl?: string;
   ctaIcon?: boolean;
   imageSrc?: string;
@@ -79,9 +79,9 @@ export default function GenericHeroSection({
         <h1 className="text-4xl md:text-6xl font-bold tracking-tighter max-w-lg">
           {renderTitle() as React.ReactNode}
         </h1>
-        <p className="text-muted-foreground md:text-lg max-w-2xl">
-          {description}
-        </p>
+        <div className="text-muted-foreground md:text-lg max-w-2xl">
+          {typeof description === "string" ? <p>{description}</p> : description}
+        </div>
 
         {avatars.length > 0 && (
           <div className="flex md:items-center gap-4 flex-col md:flex-row">
@@ -117,6 +117,7 @@ export default function GenericHeroSection({
               size="lg"
               className={`mt-6 ${colors.button} text-lg hover:cursor-pointer h-14 w-full md:w-auto`}
             >
+              
               {ctaText} {ctaIcon && <ArrowRight className="ml-2" />}
             </Button>
           </Link>
