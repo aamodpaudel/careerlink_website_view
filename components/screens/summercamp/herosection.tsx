@@ -24,7 +24,7 @@ const heroconfig = {
   ],
   statsText: "Limited Spots Available - Only 10 Students",
   statsHighlight: "",
-  ctaText: "Apply Now - Early Registration $800",
+  ctaText: "Apply Now - <s>$800</s> $600 - 25% off Early Registration",
   ctaUrl: SUMMER_CAMP_CIRCLE_URL,
   ctaIcon: true,
   imageSrc: "/images/hero-highschool.png",
@@ -35,7 +35,7 @@ const Features = [
   {
     icon: <Calendar className="w-8 h-8 text-pink-600 mx-auto mb-3" />,
     title: "Duration",
-    description: "July 31 - Aug 30, 2025",
+    description: "4 weeks - 8 sessions",
   },
   {
     icon: <Users className="w-8 h-8 text-pink-600 mx-auto mb-3" />,
@@ -49,45 +49,15 @@ const Features = [
   },
   {
     icon: <DollarSign className="w-8 h-8 text-pink-600 mx-auto mb-3" />,
-    title: "Investment",
-    description: "$800 Cost-friendly",
+    title: "Cost",
+    description: "$600 after 25% off",
   },
 ];
 const HeroSection = () => {
-  const [timeLeft, setTimeLeft] = useState({
-    days: 0,
-    hours: 0,
-    minutes: 0,
-    seconds: 0,
-  });
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
     setIsVisible(true);
-  }, []);
-
-  useEffect(() => {
-    const targetDate = new Date("2025-07-31T00:00:00");
-
-    const updateCountdown = () => {
-      const now = new Date().getTime();
-      const distance = targetDate.getTime() - now;
-
-      if (distance > 0) {
-        setTimeLeft({
-          days: Math.floor(distance / (1000 * 60 * 60 * 24)),
-          hours: Math.floor(
-            (distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
-          ),
-          minutes: Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60)),
-          seconds: Math.floor((distance % (1000 * 60)) / 1000),
-        });
-      }
-    };
-
-    updateCountdown();
-    const interval = setInterval(updateCountdown, 1000);
-    return () => clearInterval(interval);
   }, []);
 
   return (
@@ -100,31 +70,28 @@ const HeroSection = () => {
         style={{ transitionDelay: "200ms" }}
       >
         <div className="bg-pink-100 rounded-2xl p-6 mb-8 border border-pink-200 ">
-          <div className="flex items-center justify-center gap-2 mb-4">
-            <Clock className="w-5 h-5 text-pink-600" />
+          <div className="flex items-center justify-center gap-2 mb-4 text-center">
+            <Clock className="w-5 h-5 text-pink-600 flex-shrink-0" />
             <span className="text-pink-700 font-semibold">
-              Upcoming Course Starts Within:
+              Courses are already running for June. Upcoming Courses will start for:
             </span>
           </div>
-          <div className="grid grid-cols-4 gap-4 max-w-md mx-auto">
-            {[
-              { label: "Days", value: timeLeft.days },
-              { label: "Hours", value: timeLeft.hours },
-              { label: "Minutes", value: timeLeft.minutes },
-              { label: "Seconds", value: timeLeft.seconds },
-            ].map((item) => (
-              <div key={item.label} className="text-center">
+          <div className="grid grid-cols-2 gap-4 max-w-xs mx-auto mb-4">
+            {["July", "August"].map((month) => (
+              <div key={month} className="text-center">
                 <div className="bg-white rounded-lg p-3 shadow-md border">
                   <div className="text-2xl font-bold text-pink-600">
-                    {item.value}
-                  </div>
-                  <div className="text-xs text-gray-600 uppercase tracking-wide">
-                    {item.label}
+                    {month}
                   </div>
                 </div>
               </div>
             ))}
           </div>
+          <p className="text-center text-sm text-gray-700">
+            Taught by world class mentors from top universities & industries like{" "}
+            <span className="font-semibold text-[#DB2777]">NYU</span> &{" "}
+            <span className="font-semibold text-[#DB2777]">Microsoft</span>
+          </p>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-12 text-center">
           {Features.map((feature, index) => (
