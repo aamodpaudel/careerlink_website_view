@@ -16,19 +16,17 @@ const heroconfig = {
     ],
   },
   description: (
-    <div className="text-justify">
-      <p className="mb-2 text-sm sm:text-base break-words">
-        Hands-on AI Summer Bootcamp for Students in High School. Today&apos;s AI
-        enthusiasts in school are tomorrow&apos;s AI developers, leaders &
-        entrepreneurs in industry. Build meaningful AI applications, master
-        deep-learning fundamentals, and become an AI innovator in just 4 weeks.
-        Gain mentorship from AI researchers at{" "}
-        <span className="font-semibold text-pink-600 break-words">
-          top US universities & Fortune 500 companies
-        </span>
-        .
-      </p>
-    </div>
+    <p className="mb-2 text-sm sm:text-base break-words">
+      Hands-on AI Summer Bootcamp for Students in High School. Today&apos;s AI
+      enthusiasts in school are tomorrow&apos;s AI developers, leaders &
+      entrepreneurs in industry. Build meaningful AI applications, master
+      deep-learning fundamentals, and become an AI innovator in just 4 weeks.
+      Gain mentorship from AI researchers at{" "}
+      <span className="font-semibold text-pink-600 break-words">
+        top US universities & Fortune 500 companies
+      </span>
+      .
+    </p>
   ),
   avatars: [
     "/images/hero-avatar-2.png",
@@ -54,22 +52,30 @@ const heroconfig = {
 
 const Features = [
   {
-    icon: <Calendar className="w-6 h-6 md:w-8 md:h-8 text-pink-600 mx-auto mb-2 md:mb-3" />,
+    icon: (
+      <Calendar className="w-6 h-6 md:w-8 md:h-8 text-pink-600 mx-auto mb-2 md:mb-3" />
+    ),
     title: "Duration",
     description: "4 weeks - 8 sessions",
   },
   {
-    icon: <Users className="w-6 h-6 md:w-8 md:h-8 text-pink-600 mx-auto mb-2 md:mb-3" />,
+    icon: (
+      <Users className="w-6 h-6 md:w-8 md:h-8 text-pink-600 mx-auto mb-2 md:mb-3" />
+    ),
     title: "Class Size",
     description: "Limited to 10 Students",
   },
   {
-    icon: <Award className="w-6 h-6 md:w-8 md:h-8 text-pink-600 mx-auto mb-2 md:mb-3" />,
+    icon: (
+      <Award className="w-6 h-6 md:w-8 md:h-8 text-pink-600 mx-auto mb-2 md:mb-3" />
+    ),
     title: "Certificate",
     description: "Included with Course",
   },
   {
-    icon: <DollarSign className="w-6 h-6 md:w-8 md:h-8 text-pink-600 mx-auto mb-2 md:mb-3" />,
+    icon: (
+      <DollarSign className="w-6 h-6 md:w-8 md:h-8 text-pink-600 mx-auto mb-2 md:mb-3" />
+    ),
     title: "Cost",
     description: "$600 after 25% off",
   },
@@ -108,7 +114,7 @@ const HeroSection = () => {
               {["July", "August", "September"].map((month) => (
                 <div
                   key={month}
-                  className="bg-white px-3 py-1.5 rounded-full shadow-sm text-sm sm:text-base md:text-lg font-medium text-gray-700 whitespace-nowrap"
+                  className="bg-emerald-700 min-w-24 text-center text-white px-3 py-1.5 rounded-sm shadow-sm text-sm sm:text-base md:text-lg font-medium whitespace-nowrap"
                 >
                   {month}
                 </div>
@@ -117,8 +123,13 @@ const HeroSection = () => {
           </div>
           <p className="text-center text-sm sm:text-base md:text-lg text-gray-700 break-words">
             Taught by world class mentors from universities like{" "}
-            <span className="font-semibold text-pink-600 text-base sm:text-lg md:text-xl break-words">NYU</span> & industries like{" "}
-            <span className="font-semibold text-pink-600 text-base sm:text-lg md:text-xl break-words">Microsoft</span>
+            <span className="font-semibold text-pink-600 text-base sm:text-lg md:text-xl break-words">
+              NYU
+            </span>{" "}
+            & industries like{" "}
+            <span className="font-semibold text-pink-600 text-base sm:text-lg md:text-xl break-words">
+              Microsoft
+            </span>
           </p>
         </div>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-6 mb-8 md:mb-12 text-center">
@@ -131,7 +142,9 @@ const HeroSection = () => {
               <h3 className="font-semibold text-pink-700 mb-1 md:mb-2 text-xs sm:text-sm md:text-base break-words">
                 {feature.title}
               </h3>
-              <p className="text-gray-600 text-xs sm:text-sm break-words">{feature.description}</p>
+              <p className="text-gray-600 text-xs sm:text-sm break-words">
+                {feature.description}
+              </p>
             </div>
           ))}
         </div>
