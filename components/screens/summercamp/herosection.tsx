@@ -18,8 +18,15 @@ const heroconfig = {
   description: (
     <div className="text-justify">
       <p className="mb-2">
-        Hands-on AI Summer Bootcamp for Students in High School. Today's AI enthusiasts in school are tomorrow's AI developers, leaders & entrepreneurs in industry. Build meaningful AI applications, master deep-learning fundamentals, and become an AI innovator in just 4 weeks. Gain mentorship from AI researchers at{" "}
-        <span className="font-semibold text-[#DB2777]">top US universities & Fortune 500 companies</span>.
+        Hands-on AI Summer Bootcamp for Students in High School. Today&apos;s AI
+        enthusiasts in school are tomorrow&apos;s AI developers, leaders &
+        entrepreneurs in industry. Build meaningful AI applications, master
+        deep-learning fundamentals, and become an AI innovator in just 4 weeks.
+        Gain mentorship from AI researchers at{" "}
+        <span className="font-semibold text-pink-600">
+          top US universities & Fortune 500 companies
+        </span>
+        .
       </p>
     </div>
   ),
