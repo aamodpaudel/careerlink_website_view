@@ -46,8 +46,10 @@ const heroconfig = {
   ),
   ctaUrl: SUMMER_CAMP_CIRCLE_URL,
   ctaIcon: true,
-  imageSrc: "/images/hero-highschool.png",
-  imageAlt: "Summer Camp Hero Image",
+  imageSrc: "/images/summer-camp.png",
+  imageAlt: "AI Summer Camp",
+  video_url:
+    "https://starleaders-dev.s3.amazonaws.com/media/videos/710f6b7d07957f44a366f464b7b890164219cba7-video.mp4",
 };
 
 const Features = [
@@ -114,7 +116,7 @@ const HeroSection = () => {
               {["July", "August", "September"].map((month) => (
                 <div
                   key={month}
-                  className="bg-emerald-700 min-w-24 text-center text-white px-3 py-1.5 rounded-sm shadow-sm text-sm sm:text-base md:text-lg font-medium whitespace-nowrap"
+                  className="bg-white min-w-24 text-center text-slate-800 px-3 py-1.5 rounded-sm shadow-sm text-sm sm:text-base md:text-lg font-medium whitespace-nowrap"
                 >
                   {month}
                 </div>
