@@ -44,7 +44,7 @@ const FlagshipProjects = () => {
       goal: "Write clean, functional Python code for any AI programming challenge",
       row: 0,
       position: 0,
-      url: "https://gps.careerlink.ai/circle/mastering-python-for-intelligent-automation-acdb65cf45",
+      url: "https://gps.careerlink.ai/circle/python-for-ai-learn-the-language-of-ai-from-scratch-287cf15b13",
     },
     {
       level: "Beginner",
