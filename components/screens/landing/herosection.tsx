@@ -121,6 +121,18 @@ export default function Herosection() {
       duration: 10000,
     },
     {
+      heading:
+        "Join The Professional Network for AI Enthusiasts, Entrepreneurs, and Leaders.",
+      subtext: "Your AI Journey Starts with Peers, Projects and Purpose.",
+      highlightWords: [
+        "AI",
+        "Entrepreneurs",
+        "Leaders",
+        "Enthusiasts",
+      ],
+      duration: 10000,
+    },
+    {
       heading: "Build Career with Clarity and Confidence",
       subtext:
         "Connect with the community, tools, and support for a better way to build your career",
