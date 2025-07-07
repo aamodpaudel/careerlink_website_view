@@ -85,7 +85,7 @@ const communitiesData: Community[] = [
       "Collaborate on real-world AI projects",
     ],
     buttonText: "Join AI Circle",
-    buttonLink: COMMUNITY_URL,
+    buttonLink: COMMUNITY_URL+"/circles",
     priority: 0,
   },
   {
