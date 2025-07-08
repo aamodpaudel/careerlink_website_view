@@ -2,7 +2,7 @@
 import { useState } from "react";
 import type React from "react";
 
-import { Plus, Send, Search, Users, Lightbulb, X } from "lucide-react";
+import { Plus, Send, Search, Users, Lightbulb } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
