@@ -273,7 +273,7 @@ export default function FeaturedResources({
     const fetchResources = async () => {
       try {
         const response = await getFeaturedResources({ search: searchQuery });
-        setResources(response.data);
+        setResources(response.data.data);
       } catch {
           console.error("Failed to fetch resources");
       } finally {

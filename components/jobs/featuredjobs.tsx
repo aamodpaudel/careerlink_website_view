@@ -12,12 +12,12 @@ export default function FeaturedJobs({ search }: { search?: string }) {
     setIsLoading(true);
     getFeaturedJobs({ search })
       .then((response) => {
-        if (response.data && Array.isArray(response.data)) {
-          setJobs(response.data);
-        } else if (response.data && response.data) {
-          setJobs([response.data]);
+        if (response.data.data && Array.isArray(response.data.data)) {
+          setJobs(response.data.data);
+        } else if (response.data.data && response.data.data) {
+          setJobs([response.data.data]);
         } else {
-          console.error("Unexpected response format:", response.data);
+          console.error("Unexpected response format:", response.data.data);
         }
       })
       .catch((error) => {
