@@ -1,4 +1,5 @@
 import { AI_URL, COMMUNITY_URL } from "@/consts";
+import { requestCircle } from "./postService";
 
 export const REMOTE_URL = process.env.NEXT_PUBLIC_REMOTE_URL || COMMUNITY_URL;
 
@@ -11,6 +12,7 @@ const apiEndpoints = {
   featuredResources: "api/v1/all-career-tips/featured/",
   featuredJobs: "api/v1/jobs/featured/",
   newsletter: "api/v1/newsletter/",
+  requestCircle: "api/v1/request-circle/",
 };
 
 export type EndpointsType = keyof typeof apiEndpoints;

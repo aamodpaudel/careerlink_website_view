@@ -17,3 +17,16 @@ export type NewsletterDataType = {
 export const subscribeToNewsletter = (postData: NewsletterDataType) => {
   return api.post(getApiEndpoint("newsletter"), postData);
 };
+
+export type RequestCircleDataType = {
+  title: string;
+  description: string;
+  target_career_stages: string[];
+  target_categories: string[];
+  email: string;
+  additional_info?: string;
+};
+
+export const requestCircle = (postData: RequestCircleDataType) => {
+  return api.post(getApiEndpoint("requestCircle"), postData);
+};
