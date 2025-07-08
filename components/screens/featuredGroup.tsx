@@ -51,10 +51,10 @@ export default function FeaturedGroups({
     setIsLoading(true);
     getFeaturedGroups({ group_type, domain_type, search })
       .then((response) => {
-        if (response.data && Array.isArray(response.data.results)) {
-          setFeaturedGroups(response.data.results);
-        } else if (response.data && response.data.results) {
-          setFeaturedGroups([response.data.results]);
+        if (response.data && Array.isArray(response.data.data || [])) {
+          setFeaturedGroups(response.data.data || []);
+        } else if (response.data && response.data.data || []) {
+          setFeaturedGroups([response.data.data || []]);
         } else {
           console.error("Unexpected response format:", response.data);
           setFeaturedGroups([]);

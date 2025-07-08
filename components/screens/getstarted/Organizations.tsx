@@ -134,7 +134,7 @@ export default function Organizations() {
     setIsLoading(true);
     getAppConfigGroup()
       .then((res) => {
-        setAppConfigGroup(res.data.results);
+        setAppConfigGroup(res.data.data || []);
         setIsLoading(false);
       })
       .catch((error) => {
