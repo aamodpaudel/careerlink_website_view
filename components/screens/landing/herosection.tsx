@@ -20,8 +20,8 @@ import { motion } from "framer-motion";
 import { useRef, useState } from "react";
 import TextSwap from "@/components/text-swap";
 import Banner from "@/components/banner";
-import RequestCircleButton from "../careercircle/request-circle-button";
-import RequestCircleForm from "../careercircle/request-circle-form";
+import RequestCircleButton from "../aitraining/request-circle-button";
+import RequestCircleForm from "../aitraining/request-circle-form";
 
 export default function Herosection() {
   const videoRef = useRef<HTMLVideoElement>(null);

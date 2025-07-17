@@ -28,12 +28,12 @@ export default function Navbar() {
   //     ],
   //   },
   const navLinks = [
-    {
-      href: "/aihub",
-      label: "AI Hub",
-      hasSubmenu: false,
-    },
-    { href: "/careercircle", label: "Career Circle", hasSubmenu: false },
+    // {
+    //   href: "/aihub",
+    //   label: "AI Hub",
+    //   hasSubmenu: false,
+    // },
+    { href: "/aitraining", label: "AI Training", hasSubmenu: false },
     { href: "/organizations", label: "For Organizations", hasSubmenu: false },
     { href: "/about", label: "About Us", hasSubmenu: false },
   ];
