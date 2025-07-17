@@ -16,22 +16,22 @@ const stats = [
     subtext: "From 25+ countries",
   },
   {
-    value: CAREER_GPS_CONSULTATIONS,
-    suffix: "+",
-    description: "Career GPS Consultations",
-    subtext: "Personalized Career Advice",
-  },
-  {
-    value: BUSINESS_GPS_CONSULTATIONS,
-    suffix: "+",
-    description: "Business GPS Consultations",
-    subtext: "AI Investment and Talent Strategy",
-  },
-  {
     value: CAREER_CIRCLES_COMPLETED,
     suffix: "+",
     description: "AI Career Circles Completed",
     subtext: "Collaboration on Trending topics",
+  },
+  {
+    value: CAREER_GPS_CONSULTATIONS,
+    suffix: "+",
+    description: "Agent Interactions",
+    subtext: "AI Career Guidance and Support",
+  },
+  {
+    value: BUSINESS_GPS_CONSULTATIONS,
+    suffix: "+",
+    description: "Organizations Success",
+    subtext: "Organizations using Careerlink",
   },
 ];
 export default function ImpactSection() {
