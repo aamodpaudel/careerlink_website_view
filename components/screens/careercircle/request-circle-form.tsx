@@ -98,7 +98,7 @@ export default function RequestCircleForm({
           <div className="grid gap-6">
             <div>
               <Label htmlFor="email" className="text-sm font-medium">
-                Your Work Email Address *
+                Your Email Address *
               </Label>
               <Input
                 id="email"
@@ -122,23 +122,6 @@ export default function RequestCircleForm({
                 required
               />
             </div>
-
-            <div>
-              <Label htmlFor="whatIsNeeded" className="text-sm font-medium">
-                What type of circle or community are you requesting? *
-              </Label>
-              <Textarea
-                id="whatIsNeeded"
-                placeholder="Describe what kind of circle or community you're looking for..."
-                value={formData.whatIsNeeded}
-                onChange={(e) =>
-                  handleInputChange("whatIsNeeded", e.target.value)
-                }
-                rows={4}
-                required
-              />
-            </div>
-
             <div>
               <Label htmlFor="urgency" className="text-sm font-medium">
                 How urgent is this request? *
@@ -159,20 +142,35 @@ export default function RequestCircleForm({
                 </SelectContent>
               </Select>
             </div>
+          </div>
 
-            <div>
-              <Label htmlFor="purpose" className="text-sm font-medium">
-                What is the intended purpose or goal of this circle? *
-              </Label>
-              <Textarea
-                id="purpose"
-                placeholder="Explain the purpose and goals of this circle..."
-                value={formData.purpose}
-                onChange={(e) => handleInputChange("purpose", e.target.value)}
-                rows={3}
-                required
-              />
-            </div>
+          <div>
+            <Label htmlFor="whatIsNeeded" className="text-sm font-medium">
+              What type of circle or community are you requesting? *
+            </Label>
+            <Textarea
+              id="whatIsNeeded"
+              placeholder="Describe what kind of circle or community you're looking for..."
+              value={formData.whatIsNeeded}
+              onChange={(e) =>
+                handleInputChange("whatIsNeeded", e.target.value)
+              }
+              rows={4}
+              required
+            />
+          </div>
+          <div>
+            <Label htmlFor="purpose" className="text-sm font-medium">
+              What is the intended purpose or goal of this circle? *
+            </Label>
+            <Textarea
+              id="purpose"
+              placeholder="Explain the purpose and goals of this circle..."
+              value={formData.purpose}
+              onChange={(e) => handleInputChange("purpose", e.target.value)}
+              rows={3}
+              required
+            />
           </div>
 
           <div className="flex gap-3 pt-4">
