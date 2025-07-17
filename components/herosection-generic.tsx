@@ -20,6 +20,9 @@ type GenericHeroSectionProps = {
   imageAlt?: string;
   colorScheme?: "pink" | "blue" | "green" | "amber";
   video_url?: string;
+  ctaText2?: string;
+  ctaUrl2?: string;
+  ctaIcon2?: boolean;
 };
 const colorMappings = {
   pink: {
@@ -56,6 +59,9 @@ export default function GenericHeroSection({
   imageAlt,
   colorScheme = "pink",
   video_url = "",
+  ctaText2 = "",
+  ctaUrl2 = "",
+  ctaIcon2 = false,
 }: GenericHeroSectionProps) {
   console.log(video_url);
   const colors = colorMappings[colorScheme] || colorMappings.pink;
@@ -117,8 +123,21 @@ export default function GenericHeroSection({
               size="lg"
               className={`mt-6 ${colors.button} text-lg hover:cursor-pointer h-14 w-full md:w-auto`}
             >
-              
               {ctaText} {ctaIcon && <ArrowRight className="ml-2" />}
+            </Button>
+          </Link>
+        )}
+        {ctaText2 && ctaUrl2 && (
+          <Link
+            href={ctaUrl2}
+            target={ctaUrl2.startsWith("http") ? "_blank" : "_self"}
+          >
+            <Button
+              size="lg"
+              variant="outline"
+              className={`mt-4 ml-2 text-lg hover:cursor-pointer h-14 w-full md:w-auto border border-pink-500 text-pink-600 hover:bg-pink-50 hover:text-pink-700`}
+            >
+              {ctaText2} {ctaIcon2 && <ArrowRight className="ml-2" />}
             </Button>
           </Link>
         )}

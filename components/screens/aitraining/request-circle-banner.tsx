@@ -8,7 +8,7 @@ import { useState } from "react";
 export default function RequestCircleBanner() {
     const [isDialogOpen, setIsDialogOpen] = useState(false);
   return (
-    <section className="bg-pink-50 py-12 rounded-2xl">
+    <section className="bg-pink-50 py-12 rounded-2xl" id="request-circle-banner">
       <div className="container mx-auto px-4">
         <Card className="max-w-4xl mx-auto border-pink-200 shadow-lg">
           <CardContent className="p-8">
