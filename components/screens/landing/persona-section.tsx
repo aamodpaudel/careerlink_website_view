@@ -35,7 +35,6 @@ const personas = [
       "Grant opportunity alerts",
       "Educational resource sharing",
     ],
-
     color: "bg-green-50 border-green-200",
     iconColor: "text-green-600",
     badgeColor: "bg-green-100 text-green-800",
@@ -106,16 +105,15 @@ export default function PersonaSection() {
         </div>
 
         <div className="max-w-6xl mx-auto">
-          {/* Top row - 3 cards */}
-          <div className="grid gap-6 md:grid-cols-3 mb-6">
+          <div className="grid gap-6 md:grid-cols-3 mb-6 items-stretch">
             {personas.slice(0, 3).map((persona) => {
               const IconComponent = persona.icon;
               return (
                 <div
                   key={persona.id}
-                  className={`${persona.color} hover:shadow-lg transition-shadow duration-300 rounded-lg border`}
+                  className={`${persona.color} h-full flex flex-col transition-shadow duration-300 rounded-lg border`}
                 >
-                  <div className="text-center pb-4 p-6">
+                  <div className="text-center pb-4 p-6 flex-grow flex flex-col">
                     <div className="mx-auto mb-4 p-3 rounded-full bg-white shadow-sm w-fit">
                       <IconComponent
                         className={`h-8 w-8 ${persona.iconColor}`}
@@ -127,7 +125,7 @@ export default function PersonaSection() {
                       Persona {persona.id}
                     </div>
                     <h3 className="text-xl font-bold mb-2">{persona.title}</h3>
-                    <p className="text-sm text-gray-600">
+                    <p className="text-sm text-gray-600 flex-grow">
                       {persona.description}
                     </p>
                   </div>
@@ -156,16 +154,15 @@ export default function PersonaSection() {
             })}
           </div>
 
-         
-          <div className="grid gap-6 md:grid-cols-2 max-w-3xl mx-auto">
+          <div className="grid gap-6 md:grid-cols-2 max-w-3xl mx-auto items-stretch">
             {personas.slice(3, 5).map((persona) => {
               const IconComponent = persona.icon;
               return (
                 <div
                   key={persona.id}
-                  className={`${persona.color} hover:shadow-lg transition-shadow duration-300 rounded-lg border`}
+                  className={`${persona.color} h-full flex flex-col transition-shadow duration-300 rounded-lg border`}
                 >
-                  <div className="text-center pb-4 p-6">
+                  <div className="text-center pb-4 p-6 flex-grow flex flex-col">
                     <div className="mx-auto mb-4 p-3 rounded-full bg-white shadow-sm w-fit">
                       <IconComponent
                         className={`h-8 w-8 ${persona.iconColor}`}
@@ -177,7 +174,7 @@ export default function PersonaSection() {
                       Persona {persona.id}
                     </div>
                     <h3 className="text-xl font-bold mb-2">{persona.title}</h3>
-                    <p className="text-sm text-gray-600">
+                    <p className="text-sm text-gray-600 flex-grow">
                       {persona.description}
                     </p>
                   </div>
