@@ -88,8 +88,8 @@ export default function RequestCircleForm({
             Request a New Circle
           </DialogTitle>
           <DialogDescription className="text-gray-600">
-            Help us understand what kind of circle you'd like to see. We'll
-            review your request and get back to you soon.
+            Help us understand what kind of circle you&apos;d like to see.
+            We&apos;ll review your request and get back to you soon.
           </DialogDescription>
         </DialogHeader>
 

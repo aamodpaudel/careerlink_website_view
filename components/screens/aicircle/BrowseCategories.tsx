@@ -55,7 +55,9 @@ export default function Home() {
             Find <span className="text-pink-600"> AI Circles</span> by Persona
           </h2>
           <p className="mx-auto max-w-2xl text-lg text-gray-600">
-            Explore AI Circles tailored for different personas. Whether you're a student, professional, or leader, find the right circle to enhance your AI journey.
+            Explore AI Circles tailored for different personas. Whether
+            you&apos;re a student, professional, or leader, find the right
+            circle to enhance your AI journey.
           </p>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
