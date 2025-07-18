@@ -57,10 +57,10 @@ export default function RequestCircleForm({
 
     requestCircle({
       email: formData.email,
-      who_are_you: formData.whoAreYou,
-      what_is_needed: formData.whatIsNeeded,
+      role: formData.whoAreYou,
+      type_of_circle: formData.whatIsNeeded,
       urgency: formData.urgency,
-      purpose: formData.purpose,
+      goal: formData.purpose,
     })
       .then(() => {
         toast.success(
@@ -71,7 +71,6 @@ export default function RequestCircleForm({
         toast.error("Failed to submit your request. Please try again later.");
       });
 
-    // Reset form
     setFormData({
       email: "",
       whoAreYou: "",

@@ -19,12 +19,12 @@ export const subscribeToNewsletter = (postData: NewsletterDataType) => {
 };
 
 export type RequestCircleDataType = {
-  title: string;
-  description: string;
-  target_career_stages: string[];
-  target_categories: string[];
   email: string;
-  additional_info?: string;
+  role: string;
+  urgency: string;
+  goal: string;
+  type_of_circle: string;
+
 };
 
 export const requestCircle = (postData: RequestCircleDataType) => {
