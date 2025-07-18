@@ -10,7 +10,6 @@ import {
   CheckCircle,
   Lightbulb,
   Play,
-  Plus,
   Sparkles,
   Users
 } from "lucide-react";
@@ -20,7 +19,6 @@ import { motion } from "framer-motion";
 import { useRef, useState } from "react";
 import TextSwap from "@/components/text-swap";
 import Banner from "@/components/banner";
-import RequestCircleButton from "../aitraining/request-circle-button";
 import RequestCircleForm from "../aitraining/request-circle-form";
 
 export default function Herosection() {
