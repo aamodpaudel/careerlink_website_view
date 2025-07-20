@@ -19,11 +19,13 @@ import { motion } from "framer-motion";
 import { useRef, useState } from "react";
 import TextSwap from "@/components/text-swap";
 import Banner from "@/components/banner";
+import RequestCircleForm from "../aitraining/request-circle-form";
 
 export default function Herosection() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [showBanner, setShowBanner] = useState(true);
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
 
   const textVariants = {
     hidden: { opacity: 0, y: 20 },
@@ -183,9 +185,22 @@ export default function Herosection() {
                     size="lg"
                     className="bg-pink-600 hover:bg-pink-700 text-lg hover:cursor-pointer h-14 w-full md:w-auto"
                   >
-                    Get Started <ArrowRight className="ml-2" />
+                    Join Platform <ArrowRight className="ml-2" />
                   </Button>
                 </Link>
+                <Button
+                  size="lg"
+                  className="border border-pink-600 text-pink-600 hover:bg-pink-50 hover:text-pink-700 h-14 w-full md:w-auto text-lg"
+                  onClick={() => setIsDialogOpen(true)}
+                  variant="outline"
+                >
+                  Request Your Ideal Circle
+                  <ArrowRight className="ml-2" />
+                </Button>
+                <RequestCircleForm
+                  isOpen={isDialogOpen}
+                  onOpenChange={setIsDialogOpen}
+                />
               </motion.div>
             </div>
 
