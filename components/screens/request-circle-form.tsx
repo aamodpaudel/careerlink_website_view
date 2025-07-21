@@ -445,7 +445,7 @@ function SuccessCard({ email, onGoHome, onTakeAssessment }: SuccessCardProps) {
         </Button>
         <Button
           onClick={onTakeAssessment}
-          className="w-full sm:w-1/2 h-12 bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white shadow-lg hover:shadow-xl transition-all duration-200"
+          className="w-full sm:w-1/2 h-12 bg-pink-600 hover:bg-pink-700 text-white shadow-lg hover:shadow-xl transition-all duration-200"
         >
           <BrainCircuit className="h-4 w-4 mr-2" />
           Take AI Assessment
