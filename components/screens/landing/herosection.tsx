@@ -2,7 +2,7 @@
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { CAREERLINK_VIDEO_URL } from "@/consts";
+import { CAREERLINK_VIDEO_URL, COMMUNITY_URL } from "@/consts";
 import {
   ArrowRight,
   Award,
@@ -185,10 +185,10 @@ export default function HeroSectionUpdated() {
                 variants={textVariants}
                 transition={{ delay: 0.6 }}
               >
-                <Link href="/portal/individual">
+                <Link href={COMMUNITY_URL}>
                   <Button
                     size="lg"
-                    className="bg-pink-600 hover:bg-pink-700 text-lg hover:cursor-pointer h-14 w-full md:w-auto shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
+                    className="bg-pink-600 hover:bg-pink-700 text-lg hover:cursor-pointer h-14 w-full md:w-auto shadow-lg"
                   >
                     Join Platform
                     <ArrowRight className="ml-2 h-5 w-5" />
@@ -198,10 +198,10 @@ export default function HeroSectionUpdated() {
                 <Link href="/apply-aitraining">
                   <Button
                     size="lg"
-                    className="border-2 border-pink-600 text-pink-600 hover:bg-gradient-to-r hover:from-pink-50 hover:to-purple-50 hover:text-pink-700 hover:border-purple-600 h-14 w-full md:w-auto text-lg transition-all duration-300 transform hover:scale-105"
+                    className="border-2 border-pink-600 text-pink-600 hover:bg-gradient-to-r hover:from-pink-50 hover:to-purple-50 h-14 w-full md:w-auto text-lg hover:text-pink-600"
                     variant="outline"
                   >
-                    Request Your Ideal Circle
+                    Request for AI Training
                     <ArrowRight className="ml-2 h-5 w-5" />
                   </Button>
                 </Link>
