@@ -177,7 +177,7 @@ export default function RequestCirclePage() {
             <div className="inline-flex items-center space-x-2 text-sm text-gray-500 bg-white/40 backdrop-blur-sm rounded-full px-4 py-2">
               <span>Questions about the process?</span>
               <a
-                href="mailto:support@example.com"
+                href="mailto:contact@careerlink.ai"
                 className="text-pink-600 hover:text-pink-700 font-medium transition-colors duration-200"
               >
                 Contact Support
