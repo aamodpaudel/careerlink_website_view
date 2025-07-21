@@ -315,7 +315,7 @@ function RequestForm({
             </div>
             <Textarea
               id="whatIsNeeded"
-              placeholder="Describe the type of AI training circle you're looking for (e.g., Machine Learning Basics, Data Science, AI Ethics, etc.)"
+              placeholder="Describe the specific use case or problem you want to address with this circle. What topics, tools, or skills are you interested in exploring?"
               value={formData.whatIsNeeded}
               onChange={(e) =>
                 handleInputChange("whatIsNeeded", e.target.value)
