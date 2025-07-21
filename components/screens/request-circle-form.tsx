@@ -139,12 +139,13 @@ export default function RequestCirclePage() {
                 <Sparkles className="h-8 w-8 text-white" />
               </div>
               <h1 className="text-4xl font-bold bg-gradient-to-r from-gray-900 via-gray-800 to-gray-900 bg-clip-text text-transparent">
-                {isSubmitted ? "Thank You!" : "Request AI Training Circle"}
+                {isSubmitted ? "Thank You!" : "Request for AI Training"}
               </h1>
               {!isSubmitted && (
                 <p className="text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed">
-                  Join a community of learners and get personalized AI training
-                  tailored to your goals and expertise level.
+                  Help us understand your needs better so we can create the
+                  perfect AI training circle for you. Please fill out the form
+                  below with as much detail as possible.
                 </p>
               )}
             </div>
@@ -246,7 +247,7 @@ function RequestForm({
                 <span className="text-white text-sm font-bold">2</span>
               </div>
               <Label className="text-base font-semibold text-gray-900">
-                Your Role or Background
+                Your Current Role
               </Label>
               <span className="text-pink-500">*</span>
             </div>
@@ -254,7 +255,7 @@ function RequestForm({
               value={formData.whoAreYou}
               onValueChange={(value) => handleInputChange("whoAreYou", value)}
             >
-              <SelectTrigger className="h-12 border-gray-200 focus:border-pink-500 focus:ring-pink-500/20">
+              <SelectTrigger className="h-12 border-gray-200 focus:border-pink-500 focus:ring-pink-500/20 w-full">
                 <SelectValue placeholder="Select your role" />
               </SelectTrigger>
               <SelectContent>
@@ -284,13 +285,13 @@ function RequestForm({
                 htmlFor="purpose"
                 className="text-base font-semibold text-gray-900"
               >
-                What is the intended purpose or goal?
+                What do you hope to achieve with this training?
               </Label>
               <span className="text-pink-500">*</span>
             </div>
             <Textarea
               id="purpose"
-              placeholder="What do you hope to achieve? What are your learning objectives and how will this circle help you reach your goals?"
+              placeholder=" What are your learning objectives and how will this circle help you reach your goals?"
               value={formData.purpose}
               onChange={(e) => handleInputChange("purpose", e.target.value)}
               rows={4}
@@ -309,7 +310,7 @@ function RequestForm({
                 htmlFor="whatIsNeeded"
                 className="text-base font-semibold text-gray-900"
               >
-                What type of usecase are you looking to solve?
+                What kind of real world problems do you want to solve?
               </Label>
               <span className="text-pink-500">*</span>
             </div>
@@ -333,7 +334,7 @@ function RequestForm({
                 <Clock className="h-4 w-4 text-white" />
               </div>
               <Label className="text-base font-semibold text-gray-900">
-                Urgency Level
+                How urgent is this request?
               </Label>
               <span className="text-pink-500">*</span>
             </div>
@@ -341,7 +342,7 @@ function RequestForm({
               value={formData.urgency}
               onValueChange={(value) => handleInputChange("urgency", value)}
             >
-              <SelectTrigger className="h-12 border-gray-200 focus:border-pink-500 focus:ring-pink-500/20">
+              <SelectTrigger className="h-12 border-gray-200 focus:border-pink-500 focus:ring-pink-500/20 w-full">
                 <SelectValue placeholder="How urgent is this request?" />
               </SelectTrigger>
               <SelectContent>
@@ -407,7 +408,7 @@ function SuccessCard({ email, onGoHome }: SuccessCardProps) {
           Request Submitted Successfully!
         </CardTitle>
         <CardDescription className="text-lg text-gray-600 max-w-md mx-auto leading-relaxed">
-          We've received your circle request and will review it shortly.
+          We&apos;ve received your request and will review it shortly.
         </CardDescription>
       </CardHeader>
       <CardContent className="relative pt-2 pb-6">
@@ -422,36 +423,36 @@ function SuccessCard({ email, onGoHome }: SuccessCardProps) {
             </li>
             <li className="flex items-center space-x-2">
               <div className="w-2 h-2 bg-pink-500 rounded-full" />
-              <span>We'll match you with the perfect learning circle</span>
+              <span>We&apos;ll match you with the perfect learning circle</span>
             </li>
             <li className="flex items-center space-x-2">
               <div className="w-2 h-2 bg-pink-500 rounded-full" />
-              <span>You'll receive an invitation to join your circle</span>
+              <span>You&apos;ll receive an invitation to join your circle</span>
             </li>
           </ul>
         </div>
+        <CardFooter className="pt-4">
+          <div className="flex flex-col sm:flex-row w-full gap-4">
+            <Button
+              onClick={onGoHome}
+              variant="outline"
+              className="flex-1 h-12 border-gray-200 hover:bg-gray-50 transition-all duration-200 bg-transparent"
+            >
+              <Home className="h-4 w-4 mr-2" />
+              Go to Home
+            </Button>
+            <Button
+              asChild
+              className="flex-1 h-12 bg-pink-600 hover:bg-pink-700 text-white shadow-lg hover:shadow-xl transition-all duration-200"
+            >
+              <Link href={CAREER_ASSESSMENT_URL} target="_blank">
+                <BrainCircuit className="h-4 w-4 mr-2" />
+                Take AI Assessment
+              </Link>
+            </Button>
+          </div>
+        </CardFooter>
       </CardContent>
-      <CardFooter className="pt-4">
-        <div className="flex flex-col sm:flex-row w-full gap-4">
-          <Button
-            onClick={onGoHome}
-            variant="outline"
-            className="flex-1 h-12 border-gray-200 hover:bg-gray-50 transition-all duration-200 bg-transparent"
-          >
-            <Home className="h-4 w-4 mr-2" />
-            Go to Home
-          </Button>
-          <Button
-            asChild
-            className="flex-1 h-12 bg-pink-600 hover:bg-pink-700 text-white shadow-lg hover:shadow-xl transition-all duration-200"
-          >
-            <Link href={CAREER_ASSESSMENT_URL} target="_blank">
-              <BrainCircuit className="h-4 w-4 mr-2" />
-              Take AI Assessment
-            </Link>
-          </Button>
-        </div>
-      </CardFooter>
     </Card>
   );
 }

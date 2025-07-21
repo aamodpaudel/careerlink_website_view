@@ -50,7 +50,7 @@ export default function RequestCircleBanner() {
             className="text-white px-10 py-4 text-lg font-semibold shadow-lg hover:shadow-xl transition-all duration-200 bg-pink-600 hover:bg-pink-700"
           >
             <Plus className="h-5 w-5 mr-2" />
-            Request Your Ideal Circle
+            Request for AI Training
           </Button>
         </Link>
       </div>
