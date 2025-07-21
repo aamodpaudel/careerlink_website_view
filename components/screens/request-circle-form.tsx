@@ -36,6 +36,8 @@ import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { requestCircle } from "@/services/api/postService";
+import { CAREER_ASSESSMENT_URL } from "@/consts";
+import Link from "next/link";
 
 const urgencyOptions = [
   {
@@ -95,7 +97,11 @@ export default function RequestCirclePage() {
       })
       .catch(() => {
         toast.error("Failed to submit your request. Please try again later.");
+      })
+      .finally(() => {
+        setIsSubmitting(false);
       });
+
     setFormData({
       email: "",
       whoAreYou: "",
@@ -137,11 +143,9 @@ export default function RequestCirclePage() {
               <div className="inline-flex items-center justify-center w-16 h-16 bg-pink-600 rounded-2xl mb-4 shadow-lg">
                 <Sparkles className="h-8 w-8 text-white" />
               </div>
-
               <h1 className="text-4xl font-bold bg-gradient-to-r from-gray-900 via-gray-800 to-gray-900 bg-clip-text text-transparent">
                 {isSubmitted ? "Thank You!" : "Request AI Training Circle"}
               </h1>
-
               {!isSubmitted && (
                 <p className="text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed">
                   Join a community of learners and get personalized AI training
@@ -155,7 +159,6 @@ export default function RequestCirclePage() {
             <SuccessCard
               email={formData.email}
               onGoHome={() => router.push("/")}
-              onTakeAssessment={() => router.push("/ai-assessment")}
             />
           ) : (
             <RequestForm
@@ -275,6 +278,7 @@ function RequestForm({
               </SelectContent>
             </Select>
           </div>
+
           {/* Purpose Section */}
           <div className="space-y-3">
             <div className="flex items-center space-x-2">
@@ -299,6 +303,7 @@ function RequestForm({
               className="border-gray-200 focus:border-pink-500 focus:ring-pink-500/20 transition-all duration-200 resize-none"
             />
           </div>
+
           {/* Circle Type Section */}
           <div className="space-y-3">
             <div className="flex items-center space-x-2">
@@ -309,7 +314,7 @@ function RequestForm({
                 htmlFor="whatIsNeeded"
                 className="text-base font-semibold text-gray-900"
               >
-                What type of usecse are you looking to solve?
+                What type of usecase are you looking to solve?
               </Label>
               <span className="text-pink-500">*</span>
             </div>
@@ -357,6 +362,7 @@ function RequestForm({
               </SelectContent>
             </Select>
           </div>
+
           {/* Submit Button */}
           <div className="pt-4">
             <Button
@@ -391,10 +397,10 @@ function RequestForm({
 type SuccessCardProps = {
   email: string;
   onGoHome: () => void;
-  onTakeAssessment: () => void;
 };
 
-function SuccessCard({ email, onGoHome, onTakeAssessment }: SuccessCardProps) {
+function SuccessCard({ email, onGoHome }: SuccessCardProps) {
+  console.log(email);
   return (
     <Card className="border-0 shadow-2xl bg-white/90 backdrop-blur-sm overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-br from-green-50/50 to-emerald-50/50" />
@@ -406,12 +412,9 @@ function SuccessCard({ email, onGoHome, onTakeAssessment }: SuccessCardProps) {
           Request Submitted Successfully!
         </CardTitle>
         <CardDescription className="text-lg text-gray-600 max-w-md mx-auto leading-relaxed">
-          We've received your circle request and will review it shortly. A
-          confirmation has been sent to{" "}
-          <span className="font-semibold text-gray-900">{email}</span>.
+          We've received your circle request and will review it shortly.
         </CardDescription>
       </CardHeader>
-
       <CardContent className="relative pt-2 pb-6">
         <div className="bg-blue-50/50 rounded-xl p-6 mb-6">
           <h3 className="font-semibold text-gray-900 mb-2">
@@ -433,23 +436,26 @@ function SuccessCard({ email, onGoHome, onTakeAssessment }: SuccessCardProps) {
           </ul>
         </div>
       </CardContent>
-
-      <CardFooter className="relative flex flex-col sm:flex-row gap-4 pt-4">
-        <Button
-          onClick={onGoHome}
-          variant="outline"
-          className="w-full sm:w-1/2 h-12 border-gray-200 hover:bg-gray-50 transition-all duration-200 bg-transparent"
-        >
-          <Home className="h-4 w-4 mr-2" />
-          Go to Home
-        </Button>
-        <Button
-          onClick={onTakeAssessment}
-          className="w-full sm:w-1/2 h-12 bg-pink-600 hover:bg-pink-700 text-white shadow-lg hover:shadow-xl transition-all duration-200"
-        >
-          <BrainCircuit className="h-4 w-4 mr-2" />
-          Take AI Assessment
-        </Button>
+      <CardFooter className="pt-4">
+        <div className="flex flex-col sm:flex-row w-full gap-4">
+          <Button
+            onClick={onGoHome}
+            variant="outline"
+            className="flex-1 h-12 border-gray-200 hover:bg-gray-50 transition-all duration-200 bg-transparent"
+          >
+            <Home className="h-4 w-4 mr-2" />
+            Go to Home
+          </Button>
+          <Button
+            asChild
+            className="flex-1 h-12 bg-pink-600 hover:bg-pink-700 text-white shadow-lg hover:shadow-xl transition-all duration-200"
+          >
+            <Link href={CAREER_ASSESSMENT_URL} target="_blank">
+              <BrainCircuit className="h-4 w-4 mr-2" />
+              Take AI Assessment
+            </Link>
+          </Button>
+        </div>
       </CardFooter>
     </Card>
   );
