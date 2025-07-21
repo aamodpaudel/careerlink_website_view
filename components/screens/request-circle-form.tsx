@@ -1,0 +1,458 @@
+"use client";
+
+import { useState } from "react";
+import type React from "react";
+import {
+  Send,
+  ArrowLeft,
+  Home,
+  BrainCircuit,
+  CheckCircle2,
+  Sparkles,
+  Users,
+  Clock,
+  Target,
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+  CardFooter,
+} from "@/components/ui/card";
+import { toast } from "sonner";
+import { useRouter } from "next/navigation";
+import { cn } from "@/lib/utils";
+import { requestCircle } from "@/services/api/postService";
+import { CAREER_ASSESSMENT_URL } from "@/consts";
+import Link from "next/link";
+
+const urgencyOptions = [
+  {
+    value: "low",
+    label: "Low - Can wait a few weeks",
+    color: "text-green-600",
+  },
+  {
+    value: "medium",
+    label: "Medium - Within 1-2 weeks",
+    color: "text-yellow-600",
+  },
+  { value: "high", label: "High - ASAP", color: "text-red-600" },
+];
+
+const roleOptions = [
+  { value: "highschool", label: "High School Student", icon: "🎓" },
+  { value: "academia", label: "Academia - Researcher/Educator", icon: "🔬" },
+  { value: "business", label: "Business - Professional", icon: "💼" },
+  { value: "entrepreneur", label: "Entrepreneur", icon: "🚀" },
+  { value: "Organization-leader", label: "Organization Leader", icon: "👥" },
+  { value: "other", label: "Other", icon: "✨" },
+];
+
+export default function RequestCirclePage() {
+  const router = useRouter();
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSubmitted, setIsSubmitted] = useState(false);
+  const [formData, setFormData] = useState({
+    email: "",
+    whoAreYou: "",
+    whatIsNeeded: "",
+    urgency: "",
+    purpose: "",
+  });
+
+  const handleInputChange = (field: string, value: string) => {
+    setFormData((prev) => ({ ...prev, [field]: value }));
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+
+    requestCircle({
+      email: formData.email,
+      role: formData.whoAreYou,
+      type_of_circle: formData.whatIsNeeded,
+      urgency: formData.urgency,
+      goal: formData.purpose,
+    })
+      .then(() => {
+        toast.success(
+          "Your request has been submitted successfully! We'll review it and get back to you soon."
+        );
+        setIsSubmitted(true);
+      })
+      .catch(() => {
+        toast.error("Failed to submit your request. Please try again later.");
+      })
+      .finally(() => {
+        setIsSubmitting(false);
+      });
+
+    setFormData({
+      email: "",
+      whoAreYou: "",
+      whatIsNeeded: "",
+      urgency: "",
+      purpose: "",
+    });
+  };
+
+  const isFormValid =
+    !!formData.email &&
+    !!formData.whoAreYou &&
+    !!formData.whatIsNeeded &&
+    !!formData.urgency &&
+    !!formData.purpose;
+
+  return (
+    <div className="min-h-screen relative overflow-hidden">
+
+      <div className="relative z-10 py-8 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-3xl mx-auto">
+          {/* Header */}
+          <div className="mb-8">
+            <Button
+              variant="ghost"
+              onClick={() => router.back()}
+              className="mb-6 -ml-2 hover:bg-white/60 backdrop-blur-sm transition-all duration-200 group"
+            >
+              <ArrowLeft className="h-4 w-4 mr-2 group-hover:-translate-x-1 transition-transform duration-200" />
+              Back
+            </Button>
+
+            <div className="text-center space-y-4">
+              <div className="inline-flex items-center justify-center w-16 h-16 bg-pink-600 rounded-2xl mb-4 shadow-lg">
+                <Sparkles className="h-8 w-8 text-white" />
+              </div>
+              <h1 className="text-4xl font-bold bg-gradient-to-r from-gray-900 via-gray-800 to-gray-900 bg-clip-text text-transparent">
+                {isSubmitted ? "Thank You!" : "Request for AI Training"}
+              </h1>
+              {!isSubmitted && (
+                <p className="text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed">
+                  Help us understand your needs better so we can create the
+                  perfect AI training circle for you. Please fill out the form
+                  below with as much detail as possible.
+                </p>
+              )}
+            </div>
+          </div>
+
+          {isSubmitted ? (
+            <SuccessCard
+              email={formData.email}
+              onGoHome={() => router.push("/")}
+            />
+          ) : (
+            <RequestForm
+              formData={formData}
+              handleInputChange={handleInputChange}
+              handleSubmit={handleSubmit}
+              isFormValid={isFormValid}
+              isSubmitting={isSubmitting}
+              urgencyOptions={urgencyOptions}
+              roleOptions={roleOptions}
+            />
+          )}
+
+          {/* Footer */}
+          <div className="mt-12 text-center">
+            <div className="inline-flex items-center space-x-2 text-sm text-gray-500 bg-white/40 backdrop-blur-sm rounded-full px-4 py-2">
+              <span>Questions about the process?</span>
+              <a
+                href="mailto:contact@careerlink.ai"
+                className="text-pink-600 hover:text-pink-700 font-medium transition-colors duration-200"
+              >
+                Contact Support
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+type RequestFormProps = {
+  formData: {
+    email: string;
+    whoAreYou: string;
+    whatIsNeeded: string;
+    urgency: string;
+    purpose: string;
+  };
+  handleInputChange: (field: string, value: string) => void;
+  handleSubmit: (e: React.FormEvent) => void;
+  isFormValid: boolean;
+  isSubmitting: boolean;
+  urgencyOptions: { value: string; label: string; color: string }[];
+  roleOptions: { value: string; label: string; icon: string }[];
+};
+
+function RequestForm({
+  formData,
+  handleInputChange,
+  handleSubmit,
+  isFormValid,
+  isSubmitting,
+  urgencyOptions,
+  roleOptions,
+}: RequestFormProps) {
+  return (
+    <Card className="border-0 shadow-xl bg-white/80 backdrop-blur-sm">
+      <CardContent className="p-8">
+        <form onSubmit={handleSubmit} className="space-y-8">
+          {/* Email Section */}
+          <div className="space-y-3">
+            <div className="flex items-center space-x-2">
+              <div className="w-8 h-8 bg-gradient-to-br from-blue-500 to-blue-600 rounded-lg flex items-center justify-center">
+                <span className="text-white text-sm font-bold">1</span>
+              </div>
+              <Label
+                htmlFor="email"
+                className="text-base font-semibold text-gray-900"
+              >
+                Your Email Address
+              </Label>
+              <span className="text-pink-500">*</span>
+            </div>
+            <Input
+              id="email"
+              type="email"
+              placeholder="your.email@example.com"
+              value={formData.email}
+              onChange={(e) => handleInputChange("email", e.target.value)}
+              required
+              className="h-12 border-gray-200 focus:border-pink-500 focus:ring-pink-500/20 transition-all duration-200"
+            />
+          </div>
+
+          {/* Role Section */}
+          <div className="space-y-3">
+            <div className="flex items-center space-x-2">
+              <div className="w-8 h-8 bg-gradient-to-br from-green-500 to-green-600 rounded-lg flex items-center justify-center">
+                <span className="text-white text-sm font-bold">2</span>
+              </div>
+              <Label className="text-base font-semibold text-gray-900">
+                Your Current Role
+              </Label>
+              <span className="text-pink-500">*</span>
+            </div>
+            <Select
+              value={formData.whoAreYou}
+              onValueChange={(value) => handleInputChange("whoAreYou", value)}
+            >
+              <SelectTrigger className="h-12 border-gray-200 focus:border-pink-500 focus:ring-pink-500/20 w-full">
+                <SelectValue placeholder="Select your role" />
+              </SelectTrigger>
+              <SelectContent>
+                {roleOptions.map((option) => (
+                  <SelectItem
+                    key={option.value}
+                    value={option.value}
+                    className="py-3"
+                  >
+                    <div className="flex items-center space-x-3">
+                      <span className="text-lg">{option.icon}</span>
+                      <span>{option.label}</span>
+                    </div>
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+
+          {/* Purpose Section */}
+          <div className="space-y-3">
+            <div className="flex items-center space-x-2">
+              <div className="w-8 h-8 bg-gradient-to-br from-pink-500 to-pink-600 rounded-lg flex items-center justify-center">
+                <Target className="h-4 w-4 text-white" />
+              </div>
+              <Label
+                htmlFor="purpose"
+                className="text-base font-semibold text-gray-900"
+              >
+                What do you hope to achieve with this training?
+              </Label>
+              <span className="text-pink-500">*</span>
+            </div>
+            <Textarea
+              id="purpose"
+              placeholder=" What are your learning objectives and how will this circle help you reach your goals?"
+              value={formData.purpose}
+              onChange={(e) => handleInputChange("purpose", e.target.value)}
+              rows={4}
+              required
+              className="border-gray-200 focus:border-pink-500 focus:ring-pink-500/20 transition-all duration-200 resize-none"
+            />
+          </div>
+
+          {/* Circle Type Section */}
+          <div className="space-y-3">
+            <div className="flex items-center space-x-2">
+              <div className="w-8 h-8 bg-gradient-to-br from-purple-500 to-purple-600 rounded-lg flex items-center justify-center">
+                <Users className="h-4 w-4 text-white" />
+              </div>
+              <Label
+                htmlFor="whatIsNeeded"
+                className="text-base font-semibold text-gray-900"
+              >
+                What kind of real world problems do you want to solve?
+              </Label>
+              <span className="text-pink-500">*</span>
+            </div>
+            <Textarea
+              id="whatIsNeeded"
+              placeholder="Describe the specific use case or problem you want to address with this circle. What topics, tools, or skills are you interested in exploring?"
+              value={formData.whatIsNeeded}
+              onChange={(e) =>
+                handleInputChange("whatIsNeeded", e.target.value)
+              }
+              rows={4}
+              required
+              className="border-gray-200 focus:border-pink-500 focus:ring-pink-500/20 transition-all duration-200 resize-none"
+            />
+          </div>
+
+          {/* Urgency Section */}
+          <div className="space-y-3">
+            <div className="flex items-center space-x-2">
+              <div className="w-8 h-8 bg-gradient-to-br from-orange-500 to-orange-600 rounded-lg flex items-center justify-center">
+                <Clock className="h-4 w-4 text-white" />
+              </div>
+              <Label className="text-base font-semibold text-gray-900">
+                How urgent is this request?
+              </Label>
+              <span className="text-pink-500">*</span>
+            </div>
+            <Select
+              value={formData.urgency}
+              onValueChange={(value) => handleInputChange("urgency", value)}
+            >
+              <SelectTrigger className="h-12 border-gray-200 focus:border-pink-500 focus:ring-pink-500/20 w-full">
+                <SelectValue placeholder="How urgent is this request?" />
+              </SelectTrigger>
+              <SelectContent>
+                {urgencyOptions.map((option) => (
+                  <SelectItem
+                    key={option.value}
+                    value={option.value}
+                    className="py-3"
+                  >
+                    <span className={option.color}>{option.label}</span>
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+
+          {/* Submit Button */}
+          <div className="pt-4">
+            <Button
+              type="submit"
+              className={cn(
+                "w-full h-14 text-base font-semibold rounded-xl transition-all duration-300 transform",
+                isFormValid
+                  ? "bg-pink-600 hover:bg-pink-700 text-white shadow-lg hover:shadow-xl hover:scale-[1.02] active:scale-[0.98]"
+                  : "bg-gray-200 text-gray-400 cursor-not-allowed"
+              )}
+              disabled={!isFormValid || isSubmitting}
+            >
+              {isSubmitting ? (
+                <div className="flex items-center justify-center space-x-2">
+                  <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                  <span>Submitting Request...</span>
+                </div>
+              ) : (
+                <div className="flex items-center justify-center space-x-2">
+                  <Send className="h-5 w-5" />
+                  <span>Submit Request</span>
+                </div>
+              )}
+            </Button>
+          </div>
+        </form>
+      </CardContent>
+    </Card>
+  );
+}
+
+type SuccessCardProps = {
+  email: string;
+  onGoHome: () => void;
+};
+
+function SuccessCard({ email, onGoHome }: SuccessCardProps) {
+  console.log(email);
+  return (
+    <Card className="border-0 shadow-2xl bg-white/90 backdrop-blur-sm overflow-hidden">
+      <div className="absolute inset-0 bg-gradient-to-br from-green-50/50 to-emerald-50/50" />
+      <CardHeader className="relative text-center pb-4">
+        <div className="mx-auto bg-gradient-to-br from-green-400 to-emerald-500 rounded-full p-4 w-20 h-20 flex items-center justify-center mb-6 shadow-lg">
+          <CheckCircle2 className="h-10 w-10 text-white" />
+        </div>
+        <CardTitle className="text-3xl font-bold text-gray-900 mb-2">
+          Request Submitted Successfully!
+        </CardTitle>
+        <CardDescription className="text-lg text-gray-600 max-w-md mx-auto leading-relaxed">
+          We&apos;ve received your request and will review it shortly.
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="relative pt-2 pb-6">
+        <div className="bg-blue-50/50 rounded-xl p-6 mb-6">
+          <h3 className="font-semibold text-gray-900 mb-2">
+            What happens next?
+          </h3>
+          <ul className="space-y-2 text-gray-600">
+            <li className="flex items-center space-x-2">
+              <div className="w-2 h-2 bg-pink-500 rounded-full" />
+              <span>Our team reviews your request (1-2 business days)</span>
+            </li>
+            <li className="flex items-center space-x-2">
+              <div className="w-2 h-2 bg-pink-500 rounded-full" />
+              <span>We&apos;ll match you with the perfect learning circle</span>
+            </li>
+            <li className="flex items-center space-x-2">
+              <div className="w-2 h-2 bg-pink-500 rounded-full" />
+              <span>You&apos;ll receive an invitation to join your circle</span>
+            </li>
+          </ul>
+        </div>
+        <CardFooter className="pt-4">
+          <div className="flex flex-col sm:flex-row w-full gap-4">
+            <Button
+              onClick={onGoHome}
+              variant="outline"
+              className="flex-1 h-12 border-gray-200 hover:bg-gray-50 transition-all duration-200 bg-transparent"
+            >
+              <Home className="h-4 w-4 mr-2" />
+              Go to Home
+            </Button>
+            <Button
+              asChild
+              className="flex-1 h-12 bg-pink-600 hover:bg-pink-700 text-white shadow-lg hover:shadow-xl transition-all duration-200"
+            >
+              <Link href={CAREER_ASSESSMENT_URL} target="_blank">
+                <BrainCircuit className="h-4 w-4 mr-2" />
+                Take AI Assessment
+              </Link>
+            </Button>
+          </div>
+        </CardFooter>
+      </CardContent>
+    </Card>
+  );
+}

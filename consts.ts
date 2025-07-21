@@ -15,3 +15,5 @@ export const CAREER_GPS_URL = "https://gps.careerlink.ai/careergps";
 export const LINKEDIN_URL = "https://www.linkedin.com/company/careerlink-ai/";
 export const YOUTUBE_URL = "https://www.youtube.com/@careerlink-ai";
 export const CAREER_AGENTS_URL = "https://gps.careerlink.ai/careeragents";
+export const CAREER_ASSESSMENT_URL =
+  "https://gps.careerlink.ai/careergps/ai-career-navigator-30bca01bbe";

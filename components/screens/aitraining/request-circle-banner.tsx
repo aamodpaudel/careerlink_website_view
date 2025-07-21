@@ -1,14 +1,14 @@
-"use client";
 import { Search, Users, Lightbulb, Plus } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import RequestCircleForm from "./request-circle-form";
-import { useState } from "react";
+import Link from "next/link";
 
 export default function RequestCircleBanner() {
-    const [isDialogOpen, setIsDialogOpen] = useState(false);
   return (
-    <section className="bg-pink-50 py-12 rounded-2xl" id="request-circle-banner">
+    <section
+      className="bg-pink-50 py-12 rounded-2xl"
+      id="request-circle-banner"
+    >
       <div className="container mx-auto px-4">
         <Card className="max-w-4xl mx-auto border-pink-200 shadow-lg">
           <CardContent className="p-8">
@@ -44,17 +44,16 @@ export default function RequestCircleBanner() {
         </Card>
       </div>
       <div className="text-center mt-8">
-        <Button
-          size="lg"
-          className="text-white px-10 py-4 text-lg font-semibold shadow-lg hover:shadow-xl transition-all duration-200 bg-pink-600 hover:bg-pink-700"
-          onClick={() => setIsDialogOpen(true)}
-        >
-          <Plus className="h-5 w-5 mr-2" />
-          Request Your Ideal Circle
-        </Button>
+        <Link href="/apply-aitraining">
+          <Button
+            size="lg"
+            className="text-white px-10 py-4 text-lg font-semibold shadow-lg hover:shadow-xl transition-all duration-200 bg-pink-600 hover:bg-pink-700"
+          >
+            <Plus className="h-5 w-5 mr-2" />
+            Request for AI Training
+          </Button>
+        </Link>
       </div>
-
-      <RequestCircleForm isOpen={isDialogOpen} onOpenChange={setIsDialogOpen} />
     </section>
   );
 }
