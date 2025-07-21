@@ -27,7 +27,7 @@ const heroconfig = {
   imageAlt: "AI Circle Interface Preview",
   video_url: CAREERLINK_CIRCLE_VIDEO_URL,
   ctaText2: "Can't Find the Perfect Circle?",
-  ctaUrl2: "#request-circle-banner",
+  ctaUrl2: "/apply-aitraining",
   ctaIcon2: true,
 };
 

@@ -20,13 +20,11 @@ import { motion } from "framer-motion";
 import { useRef, useState } from "react";
 import TextSwapWithPrefix from "@/components/test-swap-with-prefix";
 import Banner from "@/components/banner";
-import RequestCircleForm from "../aitraining/request-circle-form";
 
 export default function HeroSectionUpdated() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [showBanner, setShowBanner] = useState(true);
-  const [isDialogOpen, setIsDialogOpen] = useState(false);
 
   const textVariants = {
     hidden: { opacity: 0, y: 20 },
@@ -125,8 +123,7 @@ export default function HeroSectionUpdated() {
     },
     {
       staticPrefix: "We help Individuals,",
-      dynamicText:
-        "Join network of AI enthusiasts, entrepreneurs, and leaders",
+      dynamicText: "Join network of AI enthusiasts, entrepreneurs, and leaders",
       subtext:
         "Your AI journey starts with peers, projects, and purpose in our vibrant community.",
       highlightWords: ["AI", "entrepreneurs", "leaders", "enthusiasts"],
@@ -198,20 +195,16 @@ export default function HeroSectionUpdated() {
                   </Button>
                 </Link>
 
-                <Button
-                  size="lg"
-                  className="border-2 border-pink-600 text-pink-600 hover:bg-gradient-to-r hover:from-pink-50 hover:to-purple-50 hover:text-pink-700 hover:border-purple-600 h-14 w-full md:w-auto text-lg transition-all duration-300 transform hover:scale-105"
-                  onClick={() => setIsDialogOpen(true)}
-                  variant="outline"
-                >
-                  Request Your Ideal Circle
-                  <ArrowRight className="ml-2 h-5 w-5" />
-                </Button>
-
-                <RequestCircleForm
-                  isOpen={isDialogOpen}
-                  onOpenChange={setIsDialogOpen}
-                />
+                <Link href="/apply-aitraining">
+                  <Button
+                    size="lg"
+                    className="border-2 border-pink-600 text-pink-600 hover:bg-gradient-to-r hover:from-pink-50 hover:to-purple-50 hover:text-pink-700 hover:border-purple-600 h-14 w-full md:w-auto text-lg transition-all duration-300 transform hover:scale-105"
+                    variant="outline"
+                  >
+                    Request Your Ideal Circle
+                    <ArrowRight className="ml-2 h-5 w-5" />
+                  </Button>
+                </Link>
               </motion.div>
             </div>
 
