@@ -12,6 +12,9 @@ import {
   Users,
   Clock,
   Target,
+  Mail,
+  Contact,
+  User,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -68,6 +71,7 @@ export default function RequestCirclePage() {
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [formData, setFormData] = useState({
     email: "",
+    name: "",
     whoAreYou: "",
     whatIsNeeded: "",
     urgency: "",
@@ -84,8 +88,9 @@ export default function RequestCirclePage() {
 
     requestCircle({
       email: formData.email,
+      name: formData.name,
       role: formData.whoAreYou,
-      type_of_circle: formData.whatIsNeeded,
+      real_world_problems_to_solve: formData.whatIsNeeded,
       urgency: formData.urgency,
       goal: formData.purpose,
     })
@@ -104,6 +109,7 @@ export default function RequestCirclePage() {
 
     setFormData({
       email: "",
+      name: "",
       whoAreYou: "",
       whatIsNeeded: "",
       urgency: "",
@@ -120,7 +126,6 @@ export default function RequestCirclePage() {
 
   return (
     <div className="min-h-screen relative overflow-hidden">
-
       <div className="relative z-10 py-8 px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl mx-auto">
           {/* Header */}
@@ -189,6 +194,7 @@ export default function RequestCirclePage() {
 type RequestFormProps = {
   formData: {
     email: string;
+    name: string;
     whoAreYou: string;
     whatIsNeeded: string;
     urgency: string;
@@ -215,11 +221,36 @@ function RequestForm({
     <Card className="border-0 shadow-xl bg-white/80 backdrop-blur-sm">
       <CardContent className="p-8">
         <form onSubmit={handleSubmit} className="space-y-8">
+          {/* Name Section */}
+          <div className="space-y-3">
+            <div className="flex items-center space-x-2">
+              <div className="w-8 h-8 bg-gradient-to-br from-yellow-500 to-yellow-600 rounded-lg flex items-center justify-center">
+                <User className="h-4 w-4 text-white" />
+              </div>
+              <Label
+                htmlFor="name"
+                className="text-base font-semibold text-gray-900"
+              >
+                Your Name
+              </Label>
+              <span className="text-pink-500">*</span>
+            </div>
+            <Input
+              id="name"
+              type="text"
+              placeholder="John Doe"
+              value={formData.name}
+              onChange={(e) => handleInputChange("name", e.target.value)}
+              required
+              className="h-12 border-gray-200 focus:border-pink-500 focus:ring-pink-500/20 transition-all duration-200"
+            />
+          </div>
+
           {/* Email Section */}
           <div className="space-y-3">
             <div className="flex items-center space-x-2">
               <div className="w-8 h-8 bg-gradient-to-br from-blue-500 to-blue-600 rounded-lg flex items-center justify-center">
-                <span className="text-white text-sm font-bold">1</span>
+                <Mail className="h-4 w-4 text-white" />
               </div>
               <Label
                 htmlFor="email"
@@ -244,7 +275,7 @@ function RequestForm({
           <div className="space-y-3">
             <div className="flex items-center space-x-2">
               <div className="w-8 h-8 bg-gradient-to-br from-green-500 to-green-600 rounded-lg flex items-center justify-center">
-                <span className="text-white text-sm font-bold">2</span>
+                <Contact className="h-4 w-4 text-white" />
               </div>
               <Label className="text-base font-semibold text-gray-900">
                 Your Current Role

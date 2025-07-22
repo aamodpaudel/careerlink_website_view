@@ -20,10 +20,11 @@ export const subscribeToNewsletter = (postData: NewsletterDataType) => {
 
 export type RequestCircleDataType = {
   email: string;
+  name: string;
   role: string;
   urgency: string;
   goal: string;
-  type_of_circle: string;
+  real_world_problems_to_solve: string;
 
 };
 
