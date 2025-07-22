@@ -15,6 +15,7 @@ import {
   Mail,
   Contact,
   User,
+  Zap,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -397,7 +398,7 @@ function RequestForm({
               className={cn(
                 "w-full h-14 text-base font-semibold rounded-xl transition-all duration-300 transform",
                 isFormValid
-                  ? "bg-pink-600 hover:bg-pink-700 text-white shadow-lg hover:shadow-xl hover:scale-[1.02] active:scale-[0.98]"
+                  ? "bg-pink-600 hover:bg-pink-700 text-white shadow-lg"
                   : "bg-gray-200 text-gray-400 cursor-not-allowed"
               )}
               disabled={!isFormValid || isSubmitting}
@@ -443,24 +444,57 @@ function SuccessCard({ email, onGoHome }: SuccessCardProps) {
         </CardDescription>
       </CardHeader>
       <CardContent className="relative pt-2 pb-6">
-        <div className="bg-blue-50/50 rounded-xl p-6 mb-6">
-          <h3 className="font-semibold text-gray-900 mb-2">
-            What happens next?
+        <div className="bg-gradient-to-r from-blue-50/80 to-purple-50/80 rounded-2xl p-8 mb-8 border border-blue-100">
+          <h3 className="font-bold text-gray-900 mb-4 text-lg flex items-center">
+            <Zap className="h-5 w-5 mr-2 text-yellow-500" />
+            Here&apos;s what happens next:
           </h3>
-          <ul className="space-y-2 text-gray-600">
-            <li className="flex items-center space-x-2">
-              <div className="w-2 h-2 bg-pink-500 rounded-full" />
-              <span>Our team reviews your request (1-2 business days)</span>
+          <ul className="space-y-4 text-gray-700">
+            <li className="flex items-start space-x-3">
+              <div className="w-6 h-6 bg-pink-500 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                <span className="text-white text-xs font-bold">1</span>
+              </div>
+              <div>
+                <span className="font-medium">Quick Review</span>
+                <p className="text-sm text-gray-600">
+                  Our team will review your request within 1-2 business days
+                </p>
+              </div>
             </li>
-            <li className="flex items-center space-x-2">
-              <div className="w-2 h-2 bg-pink-500 rounded-full" />
-              <span>We&apos;ll match you with the perfect learning circle</span>
+            <li className="flex items-start space-x-3">
+              <div className="w-6 h-6 bg-purple-500 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                <span className="text-white text-xs font-bold">2</span>
+              </div>
+              <div>
+                <span className="font-medium">Perfect Match</span>
+                <p className="text-sm text-gray-600">
+                  We&apos;ll match you with a circle that fits your needs and
+                  goals
+                </p>
+              </div>
             </li>
-            <li className="flex items-center space-x-2">
-              <div className="w-2 h-2 bg-pink-500 rounded-full" />
-              <span>You&apos;ll receive an invitation to join your circle</span>
+            <li className="flex items-start space-x-3">
+              <div className="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                <span className="text-white text-xs font-bold">3</span>
+              </div>
+              <div>
+                <span className="font-medium">Welcome Aboard!</span>
+                <p className="text-sm text-gray-600">
+                  You&apos;ll receive an invitation to join your circle and
+                  start learning
+                </p>
+              </div>
             </li>
           </ul>
+        </div>
+        <div className="text-center bg-yellow-50/80 rounded-xl p-6 border border-yellow-200">
+          <p className="text-gray-700 font-medium mb-2">
+            💡 Pro tip: While you wait, why not take our AI assessment?
+          </p>
+          <p className="text-sm text-gray-600">
+            It&apos;ll help us understand your current level and personalize
+            your experience even better!
+          </p>
         </div>
         <CardFooter className="pt-4">
           <div className="flex flex-col sm:flex-row w-full gap-4">
