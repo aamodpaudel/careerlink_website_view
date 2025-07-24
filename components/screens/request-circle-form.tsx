@@ -239,7 +239,7 @@ function RequestForm({
             <Input
               id="name"
               type="text"
-              placeholder="John Doe"
+              placeholder="Your Name"
               value={formData.name}
               onChange={(e) => handleInputChange("name", e.target.value)}
               required
@@ -466,10 +466,10 @@ function SuccessCard({ email, onGoHome }: SuccessCardProps) {
                 <span className="text-white text-xs font-bold">2</span>
               </div>
               <div>
-                <span className="font-medium">Perfect Match</span>
+                <span className="font-medium">Get Matched</span>
                 <p className="text-sm text-gray-600">
-                  We&apos;ll match you with a circle that fits your needs and
-                  goals
+                  We&apos;ll match you with a training cohort that aligns with
+                  your goals and needs
                 </p>
               </div>
             </li>
@@ -480,8 +480,8 @@ function SuccessCard({ email, onGoHome }: SuccessCardProps) {
               <div>
                 <span className="font-medium">Welcome Aboard!</span>
                 <p className="text-sm text-gray-600">
-                  You&apos;ll receive an invitation to join your circle and
-                  start learning
+                  You&apos;ll receive an invitation to join your training cohort
+                  and start learning
                 </p>
               </div>
             </li>
