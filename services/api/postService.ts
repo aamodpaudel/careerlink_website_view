@@ -25,6 +25,9 @@ export type RequestCircleDataType = {
   urgency: string;
   goal: string;
   real_world_problems_to_solve: string;
+  ai_usage: string;
+  ai_hours: string;
+  learning_modality: string;
 
 };
 
