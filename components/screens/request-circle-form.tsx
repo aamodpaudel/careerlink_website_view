@@ -170,7 +170,7 @@ export default function RequestCirclePage() {
             </Button>
 
             <div className="text-center space-y-4">
-              <div className="inline-flex items-center justify-center w-16 h-16 bg-pink-600 rounded-2xl mb-4 shadow-lg">
+              <div className="inline-flex items-center justify-center w-16 h-16 min-w-16 min-h-16 bg-pink-600 rounded-full mb-4 shadow-lg flex-shrink-0">
                 <Sparkles className="h-8 w-8 text-white" />
               </div>
               <h1 className="text-4xl font-bold bg-gradient-to-r from-gray-900 via-gray-800 to-gray-900 bg-clip-text text-transparent">
@@ -266,7 +266,7 @@ function RequestForm({
           {/* Name Section */}
           <div className="space-y-3">
             <div className="flex items-center space-x-2">
-              <div className="w-8 h-8 bg-gradient-to-br from-yellow-500 to-yellow-600 rounded-lg flex items-center justify-center">
+              <div className="w-8 h-8 min-w-8 min-h-8 bg-gradient-to-br from-yellow-500 to-yellow-600 rounded-full flex items-center justify-center flex-shrink-0">
                 <User className="h-4 w-4 text-white" />
               </div>
               <Label
@@ -291,7 +291,7 @@ function RequestForm({
           {/* Email Section */}
           <div className="space-y-3">
             <div className="flex items-center space-x-2">
-              <div className="w-8 h-8 bg-gradient-to-br from-blue-500 to-blue-600 rounded-lg flex items-center justify-center">
+              <div className="w-8 h-8 min-w-8 min-h-8 bg-gradient-to-br from-blue-500 to-blue-600 rounded-full flex items-center justify-center flex-shrink-0">
                 <Mail className="h-4 w-4 text-white" />
               </div>
               <Label
@@ -316,7 +316,7 @@ function RequestForm({
           {/* Role Section */}
           <div className="space-y-3">
             <div className="flex items-center space-x-2">
-              <div className="w-8 h-8 bg-gradient-to-br from-green-500 to-green-600 rounded-lg flex items-center justify-center">
+              <div className="w-8 h-8 min-w-8 min-h-8 bg-gradient-to-br from-green-500 to-green-600 rounded-full flex items-center justify-center flex-shrink-0">
                 <Contact className="h-4 w-4 text-white" />
               </div>
               <Label className="text-base font-semibold text-gray-900">
@@ -351,7 +351,7 @@ function RequestForm({
           {/* Purpose Section */}
           <div className="space-y-3">
             <div className="flex items-center space-x-2">
-              <div className="w-8 h-8 bg-gradient-to-br from-pink-500 to-pink-600 rounded-lg flex items-center justify-center">
+              <div className="w-8 h-8 min-w-8 min-h-8 bg-gradient-to-br from-pink-500 to-pink-600 rounded-full flex items-center justify-center flex-shrink-0">
                 <Target className="h-4 w-4 text-white" />
               </div>
               <Label
@@ -376,7 +376,7 @@ function RequestForm({
           {/* Circle Type Section */}
           <div className="space-y-3">
             <div className="flex items-center space-x-2">
-              <div className="w-8 h-8 bg-gradient-to-br from-purple-500 to-purple-600 rounded-lg flex items-center justify-center">
+              <div className="w-8 h-8 min-w-8 min-h-8 bg-gradient-to-br from-purple-500 to-purple-600 rounded-full flex items-center justify-center flex-shrink-0">
                 <Users className="h-4 w-4 text-white" />
               </div>
               <Label
@@ -403,7 +403,7 @@ function RequestForm({
           {/* AI Usage Section */}
           <div className="space-y-3">
             <div className="flex items-center space-x-2">
-              <div className="w-8 h-8 bg-gradient-to-br from-indigo-500 to-indigo-600 rounded-lg flex items-center justify-center">
+              <div className="w-8 h-8 min-w-8 min-h-8 bg-gradient-to-br from-indigo-500 to-indigo-600 rounded-full flex items-center justify-center flex-shrink-0">
                 <Wrench className="h-4 w-4 text-white" />
               </div>
               <Label className="text-base font-semibold text-gray-900">
@@ -435,7 +435,7 @@ function RequestForm({
           {/* AI Hours Section */}
           <div className="space-y-3">
             <div className="flex items-center space-x-2">
-              <div className="w-8 h-8 bg-gradient-to-br from-teal-500 to-teal-600 rounded-lg flex items-center justify-center">
+              <div className="w-8 h-8 min-w-8 min-h-8 bg-gradient-to-br from-teal-500 to-teal-600 rounded-full flex items-center justify-center flex-shrink-0">
                 <Clock className="h-4 w-4 text-white" />
               </div>
               <Label className="text-base font-semibold text-gray-900">
@@ -468,7 +468,7 @@ function RequestForm({
           {/* Training Start Section */}
           <div className="space-y-3">
             <div className="flex items-center space-x-2">
-              <div className="w-8 h-8 bg-gradient-to-br from-orange-500 to-orange-600 rounded-lg flex items-center justify-center">
+              <div className="w-8 h-8 min-w-8 min-h-8 bg-gradient-to-br from-orange-500 to-orange-600 rounded-full flex items-center justify-center flex-shrink-0">
                 <Calendar className="h-4 w-4 text-white" />
               </div>
               <Label className="text-base font-semibold text-gray-900">
@@ -505,7 +505,7 @@ function RequestForm({
           {/* Training Preference Section */}
           <div className="space-y-3">
             <div className="flex items-center space-x-2">
-              <div className="w-8 h-8 bg-gradient-to-br from-cyan-500 to-cyan-600 rounded-lg flex items-center justify-center">
+              <div className="w-8 h-8 min-w-8 min-h-8 bg-gradient-to-br from-cyan-500 to-cyan-600 rounded-full flex items-center justify-center flex-shrink-0">
                 <Users className="h-4 w-4 text-white" />
               </div>
               <Label className="text-base font-semibold text-gray-900">
@@ -578,7 +578,7 @@ function SuccessCard({ email, onGoHome }: SuccessCardProps) {
     <Card className="border-0 shadow-2xl bg-white/90 backdrop-blur-sm overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-br from-green-50/50 to-emerald-50/50" />
       <CardHeader className="relative text-center pb-4">
-        <div className="mx-auto bg-gradient-to-br from-green-400 to-emerald-500 rounded-full p-4 w-20 h-20 flex items-center justify-center mb-6 shadow-lg">
+        <div className="mx-auto bg-gradient-to-br from-green-400 to-emerald-500 rounded-full p-4 w-20 h-20 min-w-20 min-h-20 flex items-center justify-center mb-6 shadow-lg flex-shrink-0">
           <CheckCircle2 className="h-10 w-10 text-white" />
         </div>
         <CardTitle className="text-3xl font-bold text-gray-900 mb-2">
@@ -596,7 +596,7 @@ function SuccessCard({ email, onGoHome }: SuccessCardProps) {
           </h3>
           <ul className="space-y-4 text-gray-700">
             <li className="flex items-start space-x-3">
-              <div className="w-6 h-6 bg-pink-500 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+              <div className="w-6 h-6 min-w-6 min-h-6 bg-pink-500 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
                 <span className="text-white text-xs font-bold">1</span>
               </div>
               <div>
@@ -607,7 +607,7 @@ function SuccessCard({ email, onGoHome }: SuccessCardProps) {
               </div>
             </li>
             <li className="flex items-start space-x-3">
-              <div className="w-6 h-6 bg-purple-500 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+              <div className="w-6 h-6 min-w-6 min-h-6 bg-purple-500 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
                 <span className="text-white text-xs font-bold">2</span>
               </div>
               <div>
@@ -619,7 +619,7 @@ function SuccessCard({ email, onGoHome }: SuccessCardProps) {
               </div>
             </li>
             <li className="flex items-start space-x-3">
-              <div className="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+              <div className="w-6 h-6 min-w-6 min-h-6 bg-green-500 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
                 <span className="text-white text-xs font-bold">3</span>
               </div>
               <div>
