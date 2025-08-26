@@ -16,6 +16,8 @@ import {
   Contact,
   User,
   Zap,
+  Calendar,
+  Wrench,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -43,18 +45,33 @@ import { requestCircle } from "@/services/api/postService";
 import { CAREER_ASSESSMENT_URL } from "@/consts";
 import Link from "next/link";
 
-const urgencyOptions = [
-  {
-    value: "low",
-    label: "Low - Can wait a few weeks",
-    color: "text-green-600",
-  },
-  {
-    value: "medium",
-    label: "Medium - Within 1-2 weeks",
-    color: "text-yellow-600",
-  },
-  { value: "high", label: "High - ASAP", color: "text-red-600" },
+const trainingStartOptions = [
+  { value: "september-2025", label: "September 2025" },
+  { value: "october-2025", label: "October 2025" },
+  { value: "november-2025", label: "November 2025" },
+  { value: "december-2025", label: "December 2025" },
+  { value: "january-2026", label: "January 2026" },
+  { value: "february-2026", label: "February 2026" },
+  { value: "march-2026", label: "March 2026" },
+  { value: "april-2026", label: "April 2026" },
+];
+
+const aiUsageOptions = [
+  { value: "build-new", label: "Build new AI tools or applications" },
+  { value: "use-existing", label: "Use existing AI tools and applications" },
+];
+
+const aiHoursOptions = [
+  { value: "less-than-1", label: "Less than 1 hr" },
+  { value: "1-3", label: "1–3 hrs" },
+  { value: "3-5", label: "3–5 hrs" },
+  { value: "5-plus", label: "5+ hrs" },
+];
+
+const trainingPreferenceOptions = [
+  { value: "online", label: "Remote (Online)" },
+  { value: "in_person", label: "On-site (In-person)" },
+  { value: "no_preference", label: "No preference" },
 ];
 
 const roleOptions = [
@@ -75,7 +92,10 @@ export default function RequestCirclePage() {
     name: "",
     whoAreYou: "",
     whatIsNeeded: "",
-    urgency: "",
+    aiUsage: "",
+    aiHours: "",
+    trainingStart: "",
+    trainingPreference: "",
     purpose: "",
   });
 
@@ -92,7 +112,10 @@ export default function RequestCirclePage() {
       name: formData.name,
       role: formData.whoAreYou,
       real_world_problems_to_solve: formData.whatIsNeeded,
-      urgency: formData.urgency,
+      ai_usage: formData.aiUsage,
+      ai_hours: formData.aiHours,
+      urgency: formData.trainingStart,
+      learning_modality: formData.trainingPreference,
       goal: formData.purpose,
     })
       .then(() => {
@@ -113,7 +136,10 @@ export default function RequestCirclePage() {
       name: "",
       whoAreYou: "",
       whatIsNeeded: "",
-      urgency: "",
+      aiUsage: "",
+      aiHours: "",
+      trainingStart: "",
+      trainingPreference: "",
       purpose: "",
     });
   };
@@ -122,7 +148,10 @@ export default function RequestCirclePage() {
     !!formData.email &&
     !!formData.whoAreYou &&
     !!formData.whatIsNeeded &&
-    !!formData.urgency &&
+    !!formData.aiUsage &&
+    !!formData.aiHours &&
+    !!formData.trainingStart &&
+    !!formData.trainingPreference &&
     !!formData.purpose;
 
   return (
@@ -169,8 +198,11 @@ export default function RequestCirclePage() {
               handleSubmit={handleSubmit}
               isFormValid={isFormValid}
               isSubmitting={isSubmitting}
-              urgencyOptions={urgencyOptions}
+              trainingStartOptions={trainingStartOptions}
               roleOptions={roleOptions}
+              aiUsageOptions={aiUsageOptions}
+              aiHoursOptions={aiHoursOptions}
+              trainingPreferenceOptions={trainingPreferenceOptions}
             />
           )}
 
@@ -198,15 +230,21 @@ type RequestFormProps = {
     name: string;
     whoAreYou: string;
     whatIsNeeded: string;
-    urgency: string;
+    aiUsage: string;
+    aiHours: string;
+    trainingStart: string;
+    trainingPreference: string;
     purpose: string;
   };
   handleInputChange: (field: string, value: string) => void;
   handleSubmit: (e: React.FormEvent) => void;
   isFormValid: boolean;
   isSubmitting: boolean;
-  urgencyOptions: { value: string; label: string; color: string }[];
+  trainingStartOptions: { value: string; label: string }[];
   roleOptions: { value: string; label: string; icon: string }[];
+  aiUsageOptions: { value: string; label: string }[];
+  aiHoursOptions: { value: string; label: string }[];
+  trainingPreferenceOptions: { value: string; label: string }[];
 };
 
 function RequestForm({
@@ -215,8 +253,11 @@ function RequestForm({
   handleSubmit,
   isFormValid,
   isSubmitting,
-  urgencyOptions,
+  trainingStartOptions,
   roleOptions,
+  aiUsageOptions,
+  aiHoursOptions,
+  trainingPreferenceOptions,
 }: RequestFormProps) {
   return (
     <Card className="border-0 shadow-xl bg-white/80 backdrop-blur-sm">
@@ -323,7 +364,7 @@ function RequestForm({
             </div>
             <Textarea
               id="purpose"
-              placeholder=" What are your learning objectives and how will this circle help you reach your goals?"
+              placeholder="What are your learning objectives and how will this circle help you reach your goals?"
               value={formData.purpose}
               onChange={(e) => handleInputChange("purpose", e.target.value)}
               rows={4}
@@ -359,32 +400,136 @@ function RequestForm({
             />
           </div>
 
-          {/* Urgency Section */}
+          {/* AI Usage Section */}
           <div className="space-y-3">
             <div className="flex items-center space-x-2">
-              <div className="w-8 h-8 bg-gradient-to-br from-orange-500 to-orange-600 rounded-lg flex items-center justify-center">
-                <Clock className="h-4 w-4 text-white" />
+              <div className="w-8 h-8 bg-gradient-to-br from-indigo-500 to-indigo-600 rounded-lg flex items-center justify-center">
+                <Wrench className="h-4 w-4 text-white" />
               </div>
               <Label className="text-base font-semibold text-gray-900">
-                How urgent is this request?
+                How would you like to use AI in your work?
               </Label>
               <span className="text-pink-500">*</span>
             </div>
             <Select
-              value={formData.urgency}
-              onValueChange={(value) => handleInputChange("urgency", value)}
+              value={formData.aiUsage}
+              onValueChange={(value) => handleInputChange("aiUsage", value)}
             >
               <SelectTrigger className="h-12 border-gray-200 focus:border-pink-500 focus:ring-pink-500/20 w-full">
-                <SelectValue placeholder="How urgent is this request?" />
+                <SelectValue placeholder="Select how you'd like to use AI" />
               </SelectTrigger>
               <SelectContent>
-                {urgencyOptions.map((option) => (
+                {aiUsageOptions.map((option) => (
                   <SelectItem
                     key={option.value}
                     value={option.value}
                     className="py-3"
                   >
-                    <span className={option.color}>{option.label}</span>
+                    <span>{option.label}</span>
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+
+          {/* AI Hours Section */}
+          <div className="space-y-3">
+            <div className="flex items-center space-x-2">
+              <div className="w-8 h-8 bg-gradient-to-br from-teal-500 to-teal-600 rounded-lg flex items-center justify-center">
+                <Clock className="h-4 w-4 text-white" />
+              </div>
+              <Label className="text-base font-semibold text-gray-900">
+                On average, how many hours per week do you use AI tools (e.g.,
+                ChatGPT, Copilot, Midjourney)?
+              </Label>
+              <span className="text-pink-500">*</span>
+            </div>
+            <Select
+              value={formData.aiHours}
+              onValueChange={(value) => handleInputChange("aiHours", value)}
+            >
+              <SelectTrigger className="h-12 border-gray-200 focus:border-pink-500 focus:ring-pink-500/20 w-full">
+                <SelectValue placeholder="Select your weekly AI tool usage" />
+              </SelectTrigger>
+              <SelectContent>
+                {aiHoursOptions.map((option) => (
+                  <SelectItem
+                    key={option.value}
+                    value={option.value}
+                    className="py-3"
+                  >
+                    <span>{option.label}</span>
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+
+          {/* Training Start Section */}
+          <div className="space-y-3">
+            <div className="flex items-center space-x-2">
+              <div className="w-8 h-8 bg-gradient-to-br from-orange-500 to-orange-600 rounded-lg flex items-center justify-center">
+                <Calendar className="h-4 w-4 text-white" />
+              </div>
+              <Label className="text-base font-semibold text-gray-900">
+                When would you like to begin your training?
+              </Label>
+              <span className="text-pink-500">*</span>
+            </div>
+            <p className="text-sm text-gray-600 mb-2">
+              We typically expect a commitment of 2 hrs/week for 4 weeks.
+            </p>
+            <Select
+              value={formData.trainingStart}
+              onValueChange={(value) =>
+                handleInputChange("trainingStart", value)
+              }
+            >
+              <SelectTrigger className="h-12 border-gray-200 focus:border-pink-500 focus:ring-pink-500/20 w-full">
+                <SelectValue placeholder="Select your preferred start month" />
+              </SelectTrigger>
+              <SelectContent>
+                {trainingStartOptions.map((option) => (
+                  <SelectItem
+                    key={option.value}
+                    value={option.value}
+                    className="py-3"
+                  >
+                    <span>{option.label}</span>
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+
+          {/* Training Preference Section */}
+          <div className="space-y-3">
+            <div className="flex items-center space-x-2">
+              <div className="w-8 h-8 bg-gradient-to-br from-cyan-500 to-cyan-600 rounded-lg flex items-center justify-center">
+                <Users className="h-4 w-4 text-white" />
+              </div>
+              <Label className="text-base font-semibold text-gray-900">
+                Do you prefer remote or on-site training?
+              </Label>
+              <span className="text-pink-500">*</span>
+            </div>
+            <Select
+              value={formData.trainingPreference}
+              onValueChange={(value) =>
+                handleInputChange("trainingPreference", value)
+              }
+            >
+              <SelectTrigger className="h-12 border-gray-200 focus:border-pink-500 focus:ring-pink-500/20 w-full">
+                <SelectValue placeholder="Select your training preference" />
+              </SelectTrigger>
+              <SelectContent>
+                {trainingPreferenceOptions.map((option) => (
+                  <SelectItem
+                    key={option.value}
+                    value={option.value}
+                    className="py-3"
+                  >
+                    <span>{option.label}</span>
                   </SelectItem>
                 ))}
               </SelectContent>
