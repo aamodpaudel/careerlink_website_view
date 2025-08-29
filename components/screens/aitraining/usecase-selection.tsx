@@ -111,25 +111,28 @@ export function UseCasesSection() {
 
                   {/* Action Buttons */}
                   <div className="flex flex-col gap-3">
-                    <Link href={useCase.useCaseURL}>
-                      <Button
-                        variant="outline"
-                        size="lg"
-                        className="group/btn hover:bg-gray-50 bg-transparent"
-                      >
+                    <Button
+                      variant="outline"
+                      size="lg"
+                      className="group/btn hover:bg-gray-50 bg-transparent"
+                      asChild
+                    >
+                      <Link href={useCase.useCaseURL}>
                         View Use Case
                         <ArrowRight className="w-5 h-5 ml-2 transition-transform group-hover/btn:translate-x-1" />
-                      </Button>
-                    </Link>
-                    <Link href={useCase.circleURL}>
-                      <Button
-                        size="lg"
-                        className={`${buttonColor} text-white  transition-all duration-300`}
-                      >
+                      </Link>
+                    </Button>
+
+                    <Button
+                      size="lg"
+                      className={`${buttonColor} text-white  transition-all duration-300`}
+                      asChild
+                    >
+                      <Link href={useCase.circleURL}>
                         Join Circle
                         <ArrowRight className="w-5 h-5 ml-2" />
-                      </Button>
-                    </Link>
+                      </Link>
+                    </Button>
                   </div>
                 </div>
               </CardContent>
