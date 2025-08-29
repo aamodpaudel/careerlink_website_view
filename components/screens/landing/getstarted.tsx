@@ -21,7 +21,7 @@ const cardItems: CardItem[] = [
   },
   {
     title: "Find a",
-    highlight: "Circle",
+    highlight: "Training Circle",
     description:
       "Join a small learning cohort guided by experts to solve real use cases.",
   },
