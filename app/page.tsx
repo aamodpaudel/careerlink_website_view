@@ -8,9 +8,9 @@ export default function Home() {
   return (
     <>
       <HeroSectionBanner />
-      <ImpactSection />
       <AISolutions />
       <FeaturedGroups domain_type="community" group_type="circle" />
+      <ImpactSection />
       <CareerChargePromo />
     </>
   );
