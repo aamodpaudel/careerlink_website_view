@@ -109,7 +109,7 @@ export function UseCasesSection() {
                       size="lg"
                       className={`${buttonColor} text-white  transition-all duration-300`}
                     >
-                      Start Circle
+                      Join Circle
                       <ArrowRight className="w-5 h-5 ml-2" />
                     </Button>
                   </div>

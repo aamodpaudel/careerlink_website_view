@@ -55,6 +55,11 @@ import {
   Globe,
   Rocket,
   Edit,
+  Code,
+  Settings,
+  File,
+  DollarSign,
+  Search,
 } from "lucide-react";
 import Image from "next/image";
 import CareerChargePromo from "@/components/screens/careerChargePromo";
@@ -73,6 +78,11 @@ const iconMap = {
   globe: Globe,
   rocket: Rocket,
   edit: Edit,
+  code: Code,
+  settings: Settings,
+  "file-text": File,
+  "dollar-sign": DollarSign,
+  search: Search,
 };
 
 interface PersonaPageProps {
