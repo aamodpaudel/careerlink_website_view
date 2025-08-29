@@ -1,70 +1,71 @@
 import PersonaPage from "@/components/screens/personapage";
-export const highSchoolData = {
+
+export const researchersData = {
   badge: {
-    icon: "graduation-cap",
-    text: "For High School Students",
+    icon: "book-open",
+    text: "For Academic Researchers",
   },
   hero: {
-    title: "Maximize Your",
-    highlightedText: "College & Career",
+    title: "Accelerate Your",
+    highlightedText: "Research, Publication and Grant Process",
     subtitle:
-      "Navigate the complex world of college applications and career planning with AI-powered guidance tailored for your success.",
+      "Transform your academic workflow with AI-powered tools that streamline literature reviews, writing, and data analysis for breakthrough discoveries.",
   },
   image: {
-    src: "/images/hero-highschool.png",
-    alt: "Students collaborating on college applications",
+    src: "/images/hero-businessgps.jpg",
+    alt: "Researcher working in a library surrounded by books",
   },
   challenges: {
-    title: "You Face",
-    highlightedText: "Challenges",
+    title: "Challenges",
+    highlightedText: "Researchers Face",
     subtitle:
-      "Common obstacles that high school students encounter on their path to success.",
+      "Common obstacles that slow down academic progress and research productivity.",
     items: [
       {
-        title: "College Application Stress",
+        title: "Information Overload",
         description:
-          "Overwhelmed by college deadlines, financial aid complexities, major/minor choices, and extracurricular requirements.",
+          "Endless papers, data make it hard to keep up with latest knowledge across your field and related disciplines.",
       },
       {
-        title: "Career Relevance Uncertainty",
+        title: "Writing & Publishing",
         description:
-          "Unsure if your chosen degree will stay relevant as AI and automation transform the job market.",
+          "Drafting the papers, grant applications, & reports is extremely time consuming and often bottlenecks research progress.",
       },
       {
-        title: 'Pressure to "Stand Out"',
+        title: "Data Analysis",
         description:
-          "Confused about which projects and internships matter, with constant fear of missing opportunities.",
+          "Large, complex datasets slow down research progress and delay insights that could drive breakthrough discoveries.",
       },
     ],
   },
   solutions: {
-    title: "Solutions",
-    highlightedText: "AI-Powered",
+    title: "AI-Powered",
+    highlightedText: "Solutions",
     subtitle:
-      "How our platform transforms these challenges into opportunities for growth.",
+      "Revolutionary tools that transform research challenges into accelerated academic success.",
     items: [
       {
-        icon: "graduation-cap",
-        title: "Simplify College Process",
+        icon: "book-open",
+        title: "Smart Literature Reviews",
         description:
-          "Get personalized guidance on applications, deadlines, majors, and financial aid with AI-powered recommendations.",
+          "Summarize and organize massive amounts of research quickly, identifying key trends and gaps in your field.",
       },
       {
-        icon: "target",
-        title: "Future-Proof Your Career",
+        icon: "edit",
+        title: "Effortless Academic Writing",
         description:
-          "Learn AI skills to stay ahead of job market changes and align with future opportunities.",
+          "Use AI to draft, edit, and refine papers and proposals with proper academic tone and structure.",
       },
       {
         icon: "lightbulb",
-        title: "Smart Recommendations",
+        title: "Faster Data Insights",
         description:
-          "AI helps identify the right projects, activities, and experiences to make you stand out.",
+          "Apply AI tools to analyze data & uncover patterns with ease, accelerating your path to publication.",
       },
     ],
   },
   showCareerChargePromo: true,
 };
-export default function HighSchoolersPage() {
-  return <PersonaPage data={highSchoolData} />;
+export default function ResearchersPage() {
+  return <PersonaPage data={researchersData} />;
 }

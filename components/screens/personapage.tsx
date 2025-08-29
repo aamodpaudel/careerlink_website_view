@@ -54,6 +54,7 @@ import {
   Award,
   Globe,
   Rocket,
+  Edit,
 } from "lucide-react";
 import Image from "next/image";
 import CareerChargePromo from "@/components/screens/careerChargePromo";
@@ -71,6 +72,7 @@ const iconMap = {
   award: Award,
   globe: Globe,
   rocket: Rocket,
+  edit: Edit,
 };
 
 interface PersonaPageProps {
