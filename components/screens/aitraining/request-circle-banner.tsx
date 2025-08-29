@@ -6,10 +6,10 @@ import Link from "next/link";
 export default function RequestCircleBanner() {
   return (
     <section
-      className="bg-pink-50 py-12 rounded-2xl"
+      className="bg-pink-50 py-12 rounded-2xl  max-w-7xl mx-auto"
       id="request-circle-banner"
     >
-      <div className="container mx-auto px-4">
+      <div className="container px-4">
         <Card className="max-w-4xl mx-auto border-pink-200 shadow-lg">
           <CardContent className="p-8">
             <div className="text-center">

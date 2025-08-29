@@ -25,7 +25,7 @@ const features = [
 export default function AICircleHelp() {
   return (
     <section
-      className="container py-12 md:py-24 max-w-7xl mx-auto bg bg-pink-50 rounded-2xl"
+      className="container py-12 md:py-24 max-w-7xl mx-auto rounded-2xl"
       id="ai-section"
     >
       <div className="container px-4 ">

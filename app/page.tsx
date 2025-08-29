@@ -1,18 +1,16 @@
 import CareerChargePromo from "@/components/screens/careerChargePromo";
-import Herosection from "@/components/screens/landing/herosection";
+import FeaturedGroups from "@/components/screens/featuredGroup";
+import AISolutions from "@/components/screens/landing/ai-solutions";
 import ImpactSection from "@/components/screens/landing/ImpactSection";
-import NewSolutionSection from "@/components/screens/landing/new-solution-section";
-import PersonaSection from "@/components/screens/landing/persona-section";
-import UniqueValues from "@/components/screens/landing/uniqueSection";
+import HeroSectionBanner from "@/components/screens/landing/new-herosection";
 
 export default function Home() {
   return (
     <>
-      <Herosection />
+      <HeroSectionBanner />
+      <AISolutions />
+      <FeaturedGroups domain_type="community" group_type="circle" />
       <ImpactSection />
-      <NewSolutionSection />
-      <PersonaSection />
-      <UniqueValues />
       <CareerChargePromo />
     </>
   );

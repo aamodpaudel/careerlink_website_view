@@ -4,7 +4,6 @@ import ImpactSection from "@/components/screens/forOrganizations/impact";
 import BusinessPromo from "@/components/screens/businessPromo";
 import React from "react";
 import OrganizationSection from "@/components/screens/forOrganizations/organizationsection";
-import CredentailsSection from "@/components/screens/forOrganizations/credentials";
 
 export default function BusinessGPS() {
   return (
@@ -12,7 +11,6 @@ export default function BusinessGPS() {
       <Herosection />
       <ImpactSection />
       <BusinessGPSHelp />
-      <CredentailsSection />
       <OrganizationSection />
       <BusinessPromo />
     </>
