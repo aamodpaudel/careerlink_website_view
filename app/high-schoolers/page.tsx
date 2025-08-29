@@ -1,5 +1,5 @@
 import PersonaPage from "@/components/screens/personapage";
-export const highSchoolData = {
+const highSchoolData = {
   badge: {
     icon: "graduation-cap",
     text: "For High School Students",

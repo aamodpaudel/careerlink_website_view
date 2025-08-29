@@ -1,7 +1,7 @@
 import PersonaPage from "@/components/screens/personapage";
 
 
-export const techBuildersData = {
+const techBuildersData = {
   badge: {
     icon: "code",
     text: "For Tech Builders",

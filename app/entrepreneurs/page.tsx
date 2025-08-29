@@ -1,6 +1,6 @@
 import PersonaPage from "@/components/screens/personapage";
 
-export const entrepreneursData = {
+const entrepreneursData = {
   badge: {
     icon: "rocket",
     text: "For Entrepreneurs",

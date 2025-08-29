@@ -1,6 +1,6 @@
 import PersonaPage from "@/components/screens/personapage";
 
-export const researchersData = {
+const researchersData = {
   badge: {
     icon: "book-open",
     text: "For Academic Researchers",
