@@ -12,7 +12,7 @@ export const businessProfessionalsData = {
       "Transform your workday with AI-powered tools that automate routine tasks, extract insights from data, and streamline processes for maximum productivity.",
   },
   image: {
-    src: "/images/hero-businessgps.jpg",
+    src: "/images/entrepurener.png",
     alt: "Business team collaborating around a laptop in a professional setting",
   },
   challenges: {

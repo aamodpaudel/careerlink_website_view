@@ -12,7 +12,7 @@ export const entrepreneursData = {
       "Transform your startup journey with AI-powered tools that accelerate validation, reduce costs, and help you spot opportunities in the evolving business landscape.",
   },
   image: {
-    src: "/images/hero-businessgps.jpg",
+    src: "/images/business-professional.png",
     alt: "Two business professionals shaking hands in a modern office setting",
   },
   challenges: {

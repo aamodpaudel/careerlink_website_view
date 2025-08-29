@@ -13,7 +13,7 @@ export const techBuildersData = {
       "Supercharge your development workflow with AI tools that accelerate coding, debugging, and product innovation in the modern tech landscape.",
   },
   image: {
-    src: "/images/hero-businessgps.jpg",
+    src: "/images/tech.png",
     alt: "Developer coding on laptop with advanced development environment",
   },
   challenges: {
