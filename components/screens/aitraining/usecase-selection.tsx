@@ -4,6 +4,17 @@ import { Card, CardContent } from "@/components/ui/card";
 
 const useCases = [
   {
+    id: "productivity",
+    title: "Automate Daily Workflows",
+    description:
+      "Streamline repetitive tasks, optimize schedules, and boost efficiency with intelligent automation tailored to your work style.",
+    category: "AI for Productivity",
+    icon: Zap,
+    gradient: "from-pink-500 to-pink-500",
+    bgColor: "bg-pink-50",
+    iconColor: "text-pink-600",
+  },
+  {
     id: "research",
     title: "Draft a Research Proposal",
     description:
@@ -24,17 +35,6 @@ const useCases = [
     gradient: "from-emerald-500 to-teal-500",
     bgColor: "bg-emerald-50",
     iconColor: "text-emerald-600",
-  },
-  {
-    id: "productivity",
-    title: "Automate Daily Workflows",
-    description:
-      "Streamline repetitive tasks, optimize schedules, and boost efficiency with intelligent automation tailored to your work style.",
-    category: "AI for Productivity",
-    icon: Zap,
-    gradient: "from-pink-500 to-pink-500",
-    bgColor: "bg-pink-50",
-    iconColor: "text-pink-600",
   },
 ];
 
@@ -69,7 +69,7 @@ export function UseCasesSection() {
           return (
             <Card
               key={useCase.id}
-              className="group relative overflow-hidden border border-gray-100 shadow-lg hover:shadow-2xl hover:border-gray-200 transition-all duration-500 hover:-translate-y-2"
+              className="group relative overflow-hidden border border-gray-100 shadow-lg hover:shadow-2xl hover:border-gray-200 transition-all duration-500"
             >
               <CardContent className="p-0">
                 {/* Icon Header */}
