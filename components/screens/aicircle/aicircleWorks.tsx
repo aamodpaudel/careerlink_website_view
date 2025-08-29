@@ -1,19 +1,19 @@
 import React from "react";
-import { Users, BookOpen, UserCheck } from "lucide-react";
+import { BookOpen, UserCheck, Users2, Wrench } from "lucide-react";
 
 const steps = [
   {
-    icon: Users,
+    icon: BookOpen,
     title: "Start With a Usecase",
     description: "Pick a real problem you want to solve",
   },
   {
-    icon: BookOpen,
+    icon: Users2,
     title: "Choose recommended circles",
     description: "Join a small cohort with a certified Circle Leader.",
   },
   {
-    icon: UserCheck,
+    icon: Wrench,
     title: "Learn & Build",
     description: "Apply AI tools to ship outcomes, not just theory.",
   },
