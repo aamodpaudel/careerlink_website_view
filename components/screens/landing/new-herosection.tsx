@@ -127,7 +127,7 @@ export default function HeroSectionBanner() {
                 variants={iconVariants}
                 animate="animate"
                 className={`flex items-center justify-center 
-                   w-10 h-10 md:w-12 md:h-12 rounded-full 
+                   w-10 h-10 md:w-12 md:h-12 rounded-full -z-50
                    ${color.bg} ${color.border} shadow-md`}
               >
                 <Icon className={`w-5 h-5 md:w-6 md:h-6 ${color.text}`} />
@@ -203,7 +203,7 @@ export default function HeroSectionBanner() {
             <Button
               variant="outline"
               size="lg"
-              className="border-2 border-pink-600 text-pink-600 hover:bg-pink-50 px-8 py-6 text-lg font-semibold transition-all duration-200 bg-transparent *:hover:text-pink-700 w-full sm:w-auto"
+              className="border-2 border-pink-600 text-pink-600 hover:bg-pink-50 px-8 py-6 text-lg font-semibold transition-all duration-200 bg-transparent hover:text-pink-700 w-full sm:w-auto"
             >
               Upskill My Organization
               <ArrowRight className="ml-2 h-5 w-5" />

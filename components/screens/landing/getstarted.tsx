@@ -49,7 +49,7 @@ export default function GetStarted() {
             AI proficiency is now a critical necessity for every industry
           </p>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 pt-10 md:pt-0">
             {cardItems.map((item, index) => (
               <Card
                 key={index}
