@@ -18,6 +18,7 @@ import {
 import { motion } from "framer-motion";
 import { useRef, useState } from "react";
 import Banner from "@/components/banner";
+import GetStarted from "./getstarted";
 
 export default function HeroSectionBanner() {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -210,9 +211,9 @@ export default function HeroSectionBanner() {
           </motion.div>
         </div>
       </div>
-
+      <GetStarted />
       {/* Video Section */}
-      <section className="w-full min-h-screen flex items-center justify-center bg-black">
+      <section className="w-full min-h-screen flex items-center justify-center">
         <motion.div
           className="relative w-full h-full aspect-video md:aspect-auto"
           initial="hidden"
@@ -221,7 +222,7 @@ export default function HeroSectionBanner() {
         >
           <video
             ref={videoRef}
-            className="w-full h-full object-cover md:rounded-none"
+            className="w-full h-full object-cover rounded-2xl"
             poster="/images/landing-thumbnail.png"
             controls
             onPlay={() => setIsPlaying(true)}
