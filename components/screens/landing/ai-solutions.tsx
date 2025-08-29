@@ -44,14 +44,14 @@ const personas = [
   },
   {
     id: 4,
-    title: "Business and Non Tech Professional",
+    title: "Business Professional",
     icon: Briefcase,
     description:
       "Simplify workflows, enhance productivity, and leverage AI for everyday tasks.",
     color: "bg-purple-50 border-purple-200",
     iconColor: "text-purple-600",
     badgeColor: "bg-purple-100 text-purple-800",
-    href: "/non-tech-workers",
+    href: "/business-professionals",
   },
   {
     id: 5,
