@@ -136,12 +136,6 @@ export default function HeroSectionBanner() {
           );
         })}
 
-        <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-          <div className="w-96 h-96 md:w-[600px] md:h-[600px] rounded-full border border-pink-100 opacity-30"></div>
-          <div className="absolute w-64 h-64 md:w-96 md:h-96 rounded-full border border-pink-200 opacity-40"></div>
-          <div className="absolute w-32 h-32 md:w-48 md:h-48 rounded-full border border-pink-300 opacity-50"></div>
-        </div>
-
         <div className="absolute inset-0 opacity-5">
           <div
             className="absolute inset-0"

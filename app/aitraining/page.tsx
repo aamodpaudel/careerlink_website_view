@@ -11,9 +11,6 @@ export default function CareerCircle() {
   return (
     <>
       <HeroSection />
-      <FeaturedGroups domain_type="community" group_type="circle" />
-      <RequestCircleBanner/>
-      <BrowseCategories />
       <AICircleHelp />
       <AICircleWork />
       <CareerCirclePromo />
