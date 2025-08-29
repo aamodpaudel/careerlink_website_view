@@ -72,8 +72,7 @@ export default function HeroSectionBanner() {
     {
       bg: "bg-purple-50",
       border: "border-purple-400",
-      text: "text-purple-600",
-    },
+      text: "text-purple-600" },
     {
       bg: "bg-indigo-50",
       border: "border-indigo-400",
@@ -111,31 +110,33 @@ export default function HeroSectionBanner() {
         className="relative px-4 py-20 flex flex-col items-center justify-center sm:min-h-screen 
         bg-white overflow-hidden"
       >
-        {/* Floating Icons */}
-        {floatingIcons.map(({ Icon, delay, x, y }, index) => {
-          const color = ICON_COLORS[index % ICON_COLORS.length];
+        {/* Floating Icons (desktop only) */}
+        <div className="hidden md:block">
+          {floatingIcons.map(({ Icon, delay, x, y }, index) => {
+            const color = ICON_COLORS[index % ICON_COLORS.length];
 
-          return (
-            <motion.div
-              key={index}
-              className="absolute pointer-events-none"
-              style={{ left: x, top: y }}
-              initial={{ opacity: 0, scale: 0 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay, duration: 1 }}
-            >
+            return (
               <motion.div
-                variants={iconVariants}
-                animate="animate"
-                className={`flex items-center justify-center 
+                key={index}
+                className="absolute pointer-events-none"
+                style={{ left: x, top: y }}
+                initial={{ opacity: 0, scale: 0 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay, duration: 1 }}
+              >
+                <motion.div
+                  variants={iconVariants}
+                  animate="animate"
+                  className={`flex items-center justify-center 
                    w-10 h-10 md:w-12 md:h-12 rounded-full -z-50
                    ${color.bg} ${color.border} shadow-md`}
-              >
-                <Icon className={`w-5 h-5 md:w-6 md:h-6 ${color.text}`} />
+                >
+                  <Icon className={`w-5 h-5 md:w-6 md:h-6 ${color.text}`} />
+                </motion.div>
               </motion.div>
-            </motion.div>
-          );
-        })}
+            );
+          })}
+        </div>
 
         <div className="absolute inset-0 opacity-5">
           <div
@@ -159,7 +160,7 @@ export default function HeroSectionBanner() {
               variant="secondary"
               className="bg-pink-50 text-pink-600 hover:bg-pink-50 border-pink-200 shadow-sm"
             >
-              ✨ AI-Powered Career Development
+              ✨ Transform Your Career Trajectory
             </Badge>
           </motion.div>
 
