@@ -1,161 +1,150 @@
 import {
-  ArrowRight,
   GraduationCap,
-  Code,
-  Rocket,
   BookOpen,
-  Heart,
+  Briefcase,
+  Lightbulb,
+  Users,
 } from "lucide-react";
-import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
+import Link from "next/link";
 
-const categories = [
+const personas = [
   {
-    title: "High Schoolers",
+    id: 1,
+    title: "High School Student",
+    icon: GraduationCap,
     description:
       "Navigate college applications, career planning, and future opportunities with AI-powered guidance.",
+    color: "bg-blue-50 border-blue-200",
+    iconColor: "text-blue-600",
+    badgeColor: "bg-blue-100 text-blue-800",
     href: "/high-schoolers",
-    icon: GraduationCap,
-    gradient: "from-emerald-400 via-teal-500 to-cyan-600",
   },
   {
-    title: "Researchers",
+    id: 2,
+    title: "Academia - Researcher/Educator",
+    icon: BookOpen,
     description:
       "Accelerate your research, publication, and grant processes with intelligent AI tools.",
+    color: "bg-green-50 border-green-200",
+    iconColor: "text-green-600",
+    badgeColor: "bg-green-100 text-green-800",
     href: "/researchers",
-    icon: BookOpen,
-    gradient: "from-purple-500 via-violet-600 to-indigo-700",
   },
   {
+    id: 3,
     title: "Tech Builders",
+    icon: Users,
     description:
       "Build, develop, and design products faster with AI as your co-pilot in development.",
+    color: "bg-red-50 border-red-200",
+    iconColor: "text-red-600",
+    badgeColor: "bg-red-100 text-red-800",
     href: "/tech-builders",
-    icon: Code,
-    gradient: "from-blue-500 via-sky-600 to-indigo-700",
   },
   {
-    title: "Non Tech Workers",
+    id: 4,
+    title: "Business and Non Tech Professional",
+    icon: Briefcase,
     description:
       "Simplify workflows, enhance productivity, and leverage AI for everyday tasks.",
+    color: "bg-purple-50 border-purple-200",
+    iconColor: "text-purple-600",
+    badgeColor: "bg-purple-100 text-purple-800",
     href: "/non-tech-workers",
-    icon: Heart,
-    gradient: "from-rose-500 via-pink-600 to-red-700",
   },
   {
-    title: "Entrepreneurs",
+    id: 5,
+    title: "Entrepreneur",
+    icon: Lightbulb,
     description:
       "Launch ideas faster and smarter with AI-powered validation, prototyping, and scaling.",
+    color: "bg-orange-50 border-orange-200",
+    iconColor: "text-orange-600",
+    badgeColor: "bg-orange-100 text-orange-800",
     href: "/entrepreneurs",
-    icon: Rocket,
-    gradient: "from-orange-500 via-red-500 to-pink-600",
   },
 ];
 
-export default function AISolutions() {
+export default function PersonaSection() {
   return (
-    <section className="py-16">
-      <div className="container mx-auto px-4">
+    <section className="w-full py-12 md:py-24 lg:py-32">
+      <div className="container px-4 md:px-6 mx-auto">
         <div className="text-center mb-12">
-          <h2 className="text-left md:text-center text-3xl font-bold tracking-tighter sm:text-4xl xl:text-5xl/none mb-2 md:mb-4">
-            Who We{" "}
-            <span className="text-pink-600 dark:text-pink-400 relative">
-              Help
-            </span>
+          <h2 className="text-4xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none md:p-2">
+            Who we <span className="text-pink-600">Help</span>
           </h2>
-          <p className="max-w-2xl text-left md:text-center text-muted-foreground text-base md:text-lg md:mb-8 mx-auto">
+          <p className="text-gray-600 md:text-xl py-2 md:mb-16 max-w-2xl mx-auto text-lg">
             Discover how our AI-powered platform transforms unique challenges
             into opportunities across different fields and career stages.
           </p>
         </div>
 
-        {/* Triangular Layout */}
-        <div className="flex flex-col items-center space-y-6">
-          {/* First row (3 cards) */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-4xl">
-            {categories.slice(0, 3).map((category) => {
-              const Icon = category.icon;
+        <div className="max-w-6xl mx-auto">
+          <div className="grid gap-6 md:grid-cols-3 mb-6 items-stretch">
+            {personas.slice(0, 3).map((persona) => {
+              const IconComponent = persona.icon;
               return (
-                <Card
-                  key={category.title}
-                  className="group bg-white hover:shadow-lg transition-all duration-300 border border-gray-100 rounded-2xl hover:scale-[1.03] overflow-hidden h-full flex flex-col"
+                <div
+                  key={persona.id}
+                  className={`${persona.color} h-full flex flex-col transition-shadow duration-300 rounded-lg border`}
                 >
-                  <CardContent className="p-6 text-center relative z-10 flex flex-col flex-grow">
-                    {/* Icon */}
-                    <div
-                      className={`w-14 h-14 bg-gradient-to-br ${category.gradient} rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform duration-300 shadow-md`}
-                    >
-                      <Icon className="w-7 h-7 text-white" />
+                  <div className="text-center p-6 flex-grow flex flex-col">
+                    <div className="mx-auto mb-4 p-3 rounded-full bg-white shadow-sm w-fit">
+                      <IconComponent
+                        className={`h-8 w-8 ${persona.iconColor}`}
+                      />
                     </div>
-
-                    {/* Title */}
-                    <h3 className="text-lg font-semibold text-gray-900 mb-3 group-hover:text-pink-600 transition-colors">
-                      {category.title}
-                    </h3>
-
-                    {/* Description */}
-                    <p className="text-gray-600 mb-4 text-sm leading-relaxed flex-grow">
-                      {category.description}
+                    <div
+                      className={`${persona.badgeColor} mb-2 w-fit mx-auto px-3 py-1 rounded-full text-sm font-medium`}
+                    >
+                      Persona {persona.id}
+                    </div>
+                    <h3 className="text-xl font-bold mb-2">{persona.title}</h3>
+                    <p className="text-sm text-gray-600 flex-grow mb-4">
+                      {persona.description}
                     </p>
-
-                    {/* Button */}
-                    <Link href={category.href} className="mt-auto">
-                      <Button
-                        className="w-full font-medium bg-gray-50 hover:bg-pink-600 hover:text-white text-gray-700 border border-gray-200 transition-all text-xs py-2"
-                        variant="outline"
-                        size="sm"
-                      >
-                        Explore
-                        <ArrowRight className="ml-1 h-3 w-3 group-hover:translate-x-1 transition-transform duration-300" />
+                    <Link href={persona.href} className="mx-auto mt-auto">
+                      <Button className="w-full md:w-auto bg-white text-gray-900 border border-gray-200 hover:bg-gray-50 font-medium">
+                        Explore →
                       </Button>
                     </Link>
-                  </CardContent>
-                </Card>
+                  </div>
+                </div>
               );
             })}
           </div>
 
-          {/* Second row (2 cards, centered) */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-xl">
-            {categories.slice(3, 5).map((category) => {
-              const Icon = category.icon;
+          <div className="grid gap-6 md:grid-cols-2 max-w-3xl mx-auto items-stretch">
+            {personas.slice(3, 5).map((persona) => {
+              const IconComponent = persona.icon;
               return (
-                <Card
-                  key={category.title}
-                  className="group bg-white hover:shadow-lg transition-all duration-300 border border-gray-100 rounded-2xl hover:scale-[1.03] overflow-hidden h-full flex flex-col"
+                <div
+                  key={persona.id}
+                  className={`${persona.color} h-full flex flex-col transition-shadow duration-300 rounded-lg border`}
                 >
-                  <CardContent className="p-6 text-center relative z-10 flex flex-col flex-grow">
-                    {/* Icon */}
-                    <div
-                      className={`w-14 h-14 bg-gradient-to-br ${category.gradient} rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform duration-300 shadow-md`}
-                    >
-                      <Icon className="w-7 h-7 text-white" />
+                  <div className="text-center p-6 flex-grow flex flex-col">
+                    <div className="mx-auto mb-4 p-3 rounded-full bg-white shadow-sm w-fit">
+                      <IconComponent
+                        className={`h-8 w-8 ${persona.iconColor}`}
+                      />
                     </div>
-
-                    {/* Title */}
-                    <h3 className="text-lg font-semibold text-gray-900 mb-3 group-hover:text-pink-600 transition-colors">
-                      {category.title}
-                    </h3>
-
-                    {/* Description */}
-                    <p className="text-gray-600 mb-4 text-sm leading-relaxed flex-grow">
-                      {category.description}
+                    <div
+                      className={`${persona.badgeColor} mb-2 w-fit mx-auto px-3 py-1 rounded-full text-sm font-medium`}
+                    >
+                      Persona {persona.id}
+                    </div>
+                    <h3 className="text-xl font-bold mb-2">{persona.title}</h3>
+                    <p className="text-sm text-gray-600 flex-grow mb-4">
+                      {persona.description}
                     </p>
-
-                    {/* Button */}
-                    <Link href={category.href} className="mt-auto">
-                      <Button
-                        className="w-full font-medium bg-gray-50 hover:bg-pink-600 hover:text-white text-gray-700 border border-gray-200 transition-all text-xs py-2"
-                        variant="outline"
-                        size="sm"
-                      >
-                        Explore
-                        <ArrowRight className="ml-1 h-3 w-3 group-hover:translate-x-1 transition-transform duration-300" />
+                    <Link href={persona.href} className="mx-auto mt-auto">
+                      <Button className="w-full md:w-auto bg-white text-gray-900 border border-gray-200 hover:bg-gray-50 font-medium">
+                        Explore →
                       </Button>
                     </Link>
-                  </CardContent>
-                </Card>
+                  </div>
+                </div>
               );
             })}
           </div>
