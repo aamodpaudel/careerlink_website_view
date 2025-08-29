@@ -16,8 +16,8 @@ const researchersData = {
     alt: "Researcher working in a library surrounded by books",
   },
   challenges: {
-    title: "Challenges",
-    highlightedText: "Researchers Face",
+    title: "Researchers Face",
+    highlightedText: "Challenges",
     subtitle:
       "Common obstacles that slow down academic progress and research productivity.",
     items: [
@@ -39,8 +39,8 @@ const researchersData = {
     ],
   },
   solutions: {
-    title: "AI-Powered",
-    highlightedText: "Solutions",
+    title: "Solutions",
+    highlightedText: "AI-Powered",
     subtitle:
       "Revolutionary tools that transform research challenges into accelerated academic success.",
     items: [

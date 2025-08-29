@@ -16,8 +16,8 @@ const businessProfessionalsData = {
     alt: "Business team collaborating around a laptop in a professional setting",
   },
   challenges: {
-    title: "Challenges Business",
-    highlightedText: "Professionals Face",
+    title: "Business Professionals Face ",
+    highlightedText: "Challenges",
     subtitle:
       "Common workplace obstacles that reduce productivity and limit professional growth across all levels.",
     items: [
@@ -39,8 +39,8 @@ const businessProfessionalsData = {
     ],
   },
   solutions: {
-    title: "AI-Powered",
-    highlightedText: "Solutions",
+    title: "Solutions",
+    highlightedText: "AI-Powered",
     subtitle:
       "Revolutionary tools that transform workplace challenges into streamlined processes and enhanced productivity.",
     items: [

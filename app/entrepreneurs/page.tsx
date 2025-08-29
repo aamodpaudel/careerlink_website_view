@@ -16,8 +16,8 @@ const entrepreneursData = {
     alt: "Two business professionals shaking hands in a modern office setting",
   },
   challenges: {
-    title: "Challenges",
-    highlightedText: "Entrepreneurs Face",
+    title: "Entrepreneurs Face",
+    highlightedText: "Challenges",
     subtitle:
       "Common obstacles that slow down startup progress and threaten business success in today's competitive market.",
     items: [
@@ -39,8 +39,8 @@ const entrepreneursData = {
     ],
   },
   solutions: {
-    title: "AI-Powered",
-    highlightedText: "Solutions",
+    title: "Solutions",
+    highlightedText: "AI-Powered",
     subtitle:
       "Revolutionary tools that transform entrepreneurial challenges into competitive advantages and faster growth.",
     items: [

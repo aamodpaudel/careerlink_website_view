@@ -17,8 +17,8 @@ const techBuildersData = {
     alt: "Developer coding on laptop with advanced development environment",
   },
   challenges: {
-    title: "Challenges",
-    highlightedText: "Tech Builders Face",
+    title: "Tech Builders Face",
+    highlightedText: "Challenges",
     subtitle:
       "Common obstacles that slow down development cycles and threaten career growth in the evolving tech industry.",
     items: [
@@ -40,8 +40,8 @@ const techBuildersData = {
     ],
   },
   solutions: {
-    title: "AI-Powered",
-    highlightedText: "Solutions",
+    title: "Solutions",
+    highlightedText: "AI-Powered",
     subtitle:
       "Revolutionary tools that transform development challenges into accelerated product delivery and career growth.",
     items: [
