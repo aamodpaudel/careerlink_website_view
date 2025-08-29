@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button";
+import { COMMUNITY_URL } from "@/consts";
 import {
   ArrowRight,
   Zap,
@@ -9,6 +10,7 @@ import {
   Sparkles,
   Circle,
 } from "lucide-react";
+import Link from "next/link";
 
 export default function HomePage() {
   return (
@@ -58,15 +60,10 @@ export default function HomePage() {
       {/* Main Content */}
       <div className="relative z-10 flex items-center justify-center min-h-screen px-4">
         <div className="text-center max-w-4xl mx-auto">
-
           {/* Main Heading */}
           <h1 className="text-5xl md:text-7xl font-bold text-gray-900 mb-6 leading-tight">
             <span className="text-balance">
-              Circles: Learn{" "}
-              <span className=" text-pink-600">
-                AI
-              </span>{" "}
-              Together
+              Circles: Learn <span className=" text-pink-600">AI</span> Together
             </span>
           </h1>
 
@@ -82,22 +79,25 @@ export default function HomePage() {
 
           {/* CTA Buttons */}
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-            <Button
-              size="lg"
-              className="bg-pink-600 hover:bg-pink-700 text-white px-8 py-4 text-lg font-semibold shadow-lg hover:shadow-xl transition-all duration-200"
-            >
-              Find Your Circles
-              <ArrowRight className="ml-2 h-5 w-5" />
-            </Button>
-
-            <Button
-              variant="outline"
-              size="lg"
-              className="border-2 border-pink-600 text-pink-600 hover:text-pink-600 px-8 py-4 text-lg font-semibold transition-all duration-200 hover:bg-pink-50 "
-            >
-              Become a Circle Leader
-              <ArrowRight className="ml-2 h-5 w-5" />
-            </Button>
+            <Link href={COMMUNITY_URL + "/circles"}>
+              <Button
+                size="lg"
+                className="bg-pink-600 hover:bg-pink-700 text-white px-8 py-6 text-lg font-semibold shadow-lg hover:shadow-xl transition-all duration-200"
+              >
+                Find Your Circles
+                <ArrowRight className="ml-2 h-5 w-5" />
+              </Button>
+            </Link>
+                       <Link href={COMMUNITY_URL + "/circles"}>
+              <Button
+                 variant="outline"
+                 size="lg"
+                 className="border-2 border-pink-600 text-pink-600 hover:text-pink-600 px-8 py-6 text-lg font-semibold transition-all duration-200 hover:bg-pink-50 "
+              >
+                Become a Circle Leader
+                <ArrowRight className="ml-2 h-5 w-5" />
+              </Button>
+            </Link>
           </div>
         </div>
       </div>

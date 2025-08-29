@@ -19,6 +19,7 @@ import { motion } from "framer-motion";
 import { useRef, useState } from "react";
 import Banner from "@/components/banner";
 import GetStarted from "./getstarted";
+import Link from "next/link";
 
 export default function HeroSectionBanner() {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -187,21 +188,25 @@ export default function HeroSectionBanner() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.6 }}
           >
-            <Button
-              size="lg"
-              className="bg-pink-600 hover:bg-pink-700 text-white px-8 py-6 text-lg font-semibold shadow-lg hover:shadow-xl transition-all duration-200 w-full sm:w-auto"
-            >
-              Enroll in a circle
-              <ArrowRight className="ml-2 h-5 w-5" />
-            </Button>
-            <Button
-              variant="outline"
-              size="lg"
-              className="border-2 border-pink-600 text-pink-600 hover:bg-pink-50 px-8 py-6 text-lg font-semibold transition-all duration-200 bg-transparent hover:text-pink-700 w-full sm:w-auto"
-            >
-              Upskill My Organization
-              <ArrowRight className="ml-2 h-5 w-5" />
-            </Button>
+            <Link href="/aitraining">
+              <Button
+                size="lg"
+                className="bg-pink-600 hover:bg-pink-700 text-white px-8 py-6 text-lg font-semibold shadow-lg hover:shadow-xl transition-all duration-200 w-full sm:w-auto"
+              >
+                Enroll in a circle
+                <ArrowRight className="ml-2 h-5 w-5" />
+              </Button>
+            </Link>
+            <Link href="/organizations">
+              <Button
+                variant="outline"
+                size="lg"
+                className="border-2 border-pink-600 text-pink-600 hover:bg-pink-50 px-8 py-6 text-lg font-semibold transition-all duration-200 bg-transparent hover:text-pink-700 w-full sm:w-auto"
+              >
+                Upskill My Organization
+                <ArrowRight className="ml-2 h-5 w-5" />
+              </Button>
+            </Link>
           </motion.div>
         </div>
       </div>
