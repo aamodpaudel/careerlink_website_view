@@ -110,7 +110,7 @@ export default function ImpactSection() {
       </div>
 
       {/* Bottom row (3 cards, centered) */}
-      <div className="flex justify-center gap-4 mt-6">
+      <div className="flex justify-center gap-4 mt-6 flex-wrap">
         {secondRow.map((stat, index) => (
           <div
             key={index}

@@ -1,40 +1,54 @@
 import { ArrowRight, BookOpen, Briefcase, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import Link from "next/link";
+import { COMMUNITY_URL } from "@/consts";
 
 const useCases = [
   {
     id: "productivity",
-    title: "Automate Daily Workflows",
+    title: "Accelerating Software Programming/Coding with Generative AI",
     description:
-      "Streamline repetitive tasks, optimize schedules, and boost efficiency with intelligent automation tailored to your work style.",
-    category: "AI for Productivity",
+      "Enhance your coding skills and productivity with AI-driven code suggestions, debugging assistance, and automated testing.",
+    category: "Science, Technology & Engineering",
     icon: Zap,
     gradient: "from-pink-500 to-pink-500",
     bgColor: "bg-pink-50",
     iconColor: "text-pink-600",
+    circleURL:
+      "https://gps.careerlink.ai/circle/building-full-stack-web-applications-with-windsurf-ide-python-and-reactjs-5051450559",
+    useCaseURL:
+      "https://gps.careerlink.ai/usecase/accelerating-software-development-with-generative-ai-76b5cf5849",
   },
   {
     id: "research",
-    title: "Draft a Research Proposal",
+    title: "AI Prompting Essentials - Communicating Effectively with AI",
     description:
-      "Transform your research ideas into compelling proposals with AI-powered structure, methodology, and citation assistance.",
-    category: "AI for Researchers",
+      "Master the art of prompting AI for better responses, including techniques for clarity, context, and specificity.",
+    category: "Education & Training",
     icon: BookOpen,
     gradient: "from-blue-500 to-cyan-500",
     bgColor: "bg-blue-50",
     iconColor: "text-blue-600",
+    circleURL:
+      "https://gps.careerlink.ai/circle/prompt-engineering-everyday-ai-skills-for-the-modern-workplace-1d3a0f5092",
+    useCaseURL:
+      "https://gps.careerlink.ai/usecase/prompting-for-productivity-communicating-effectively-with-ai-096468c725",
   },
   {
     id: "business",
-    title: "Build a Business Pitch Deck",
+    title: "Agentic AI automation - Streamlining Workflows with AI Agents",
     description:
-      "Create investor-ready presentations with data-driven insights, compelling narratives, and professional design templates.",
-    category: "AI for Entrepreneurs",
+      "Harness the power of AI agents to automate tasks, streamline workflows, and enhance productivity across your organization.",
+    category: "Business, Finance & Management",
     icon: Briefcase,
     gradient: "from-emerald-500 to-teal-500",
     bgColor: "bg-emerald-50",
     iconColor: "text-emerald-600",
+    circleURL:
+      "https://gps.careerlink.ai/circle/mastering-python-for-intelligent-automation-acdb65cf45",
+    useCaseURL:
+      "https://gps.careerlink.ai/usecase/leveraging-collaboration-focused-ai-agents-for-real-world-challenges-0ba430311c",
   },
 ];
 
@@ -97,21 +111,25 @@ export function UseCasesSection() {
 
                   {/* Action Buttons */}
                   <div className="flex flex-col gap-3">
-                    <Button
-                      variant="outline"
-                      size="lg"
-                      className="group/btn hover:bg-gray-50 bg-transparent"
-                    >
-                      View Use Case
-                      <ArrowRight className="w-5 h-5 ml-2 transition-transform group-hover/btn:translate-x-1" />
-                    </Button>
-                    <Button
-                      size="lg"
-                      className={`${buttonColor} text-white  transition-all duration-300`}
-                    >
-                      Join Circle
-                      <ArrowRight className="w-5 h-5 ml-2" />
-                    </Button>
+                    <Link href={useCase.useCaseURL}>
+                      <Button
+                        variant="outline"
+                        size="lg"
+                        className="group/btn hover:bg-gray-50 bg-transparent"
+                      >
+                        View Use Case
+                        <ArrowRight className="w-5 h-5 ml-2 transition-transform group-hover/btn:translate-x-1" />
+                      </Button>
+                    </Link>
+                    <Link href={useCase.circleURL}>
+                      <Button
+                        size="lg"
+                        className={`${buttonColor} text-white  transition-all duration-300`}
+                      >
+                        Join Circle
+                        <ArrowRight className="w-5 h-5 ml-2" />
+                      </Button>
+                    </Link>
                   </div>
                 </div>
               </CardContent>
@@ -126,14 +144,16 @@ export function UseCasesSection() {
           Ready to explore more possibilities? Discover our complete usecase
           collection.
         </p>
-        <Button
-          variant="outline"
-          size="lg"
-          className="group bg-transparent px-8 py-3"
-        >
-          Browse All Use Cases
-          <ArrowRight className="w-5 h-5 ml-2 transition-transform group-hover:translate-x-1" />
-        </Button>
+        <Link href={COMMUNITY_URL + "/usecases"}>
+          <Button
+            variant="outline"
+            size="lg"
+            className="group bg-transparent px-8 py-3"
+          >
+            Browse All Use Cases
+            <ArrowRight className="w-5 h-5 ml-2 transition-transform group-hover:translate-x-1" />
+          </Button>
+        </Link>
       </div>
     </section>
   );
