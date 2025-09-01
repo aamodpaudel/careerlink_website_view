@@ -129,19 +129,16 @@ export default function HomePage() {
           </h1>
 
           <p className="text-xl md:text-2xl text-gray-600 mb-8 max-w-3xl mx-auto leading-relaxed">
-            Your AI Career Compass
-          </p>
-
-          <p className="text-lg text-gray-600 mb-12 max-w-3xl mx-auto leading-relaxed">
-            Map your career path with AI Copilots. Discover Use cases, find your
-            circle and take the next step with confidence.
+            Your AI Career Compass: Map your career path with AI Copilots.
+            Discover Use cases, find your circle and take the next step with
+            confidence.
           </p>
 
           {/* Decorative line */}
           <div className="w-16 h-1 bg-pink-600 mx-auto mb-12 rounded-full"></div>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-            <Link href="/career-gps">
+            <Link href={COMMUNITY_URL + "/careergps"}>
               <Button
                 size="lg"
                 className="bg-pink-600 hover:bg-pink-700 text-white px-8 py-6 text-lg font-semibold shadow-lg hover:shadow-xl transition-all duration-200"
@@ -164,13 +161,14 @@ export default function HomePage() {
         </div>
       </div>
 
-      <div className="relative z-10 py-20 px-4 bg-white">
+      <div className="relative z-10 px-4 bg-white">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-              How CareerGPS Works
-            </h2>
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+            <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none">
+              How <span className="text-pink-600">CareerGPS </span>
+              Works
+            </h1>
+            <p className="text-xl text-slate-600 max-w-xl pt-2 mx-auto">
               A systematic approach to navigate your career with AI guidance
             </p>
           </div>
@@ -247,14 +245,15 @@ export default function HomePage() {
         </div>
       </div>
 
-      <div className="relative z-10 py-20 px-4 bg-gray-50">
+      <div className="relative z-10 py-20 px-4 bg-gray-50 mt-25">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-              What You Get
-            </h2>
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-              Comprehensive career guidance tailored to your unique path
+            <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none">
+              What <span className="text-pink-600">You </span>
+              Get
+            </h1>
+            <p className="text-xl text-slate-600 max-w-xl pt-2 mx-auto">
+              Comprehensive career guidance tailored to your unique path{" "}
             </p>
           </div>
 
@@ -310,10 +309,11 @@ export default function HomePage() {
       <div className="relative z-10 py-20 px-4 bg-white">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-              Our CareerGPS Types
-            </h2>
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+            <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none">
+              Our <span className="text-pink-600">CareerGPS </span>
+              Types
+            </h1>
+            <p className="text-xl text-slate-600 max-w-md pt-2 mx-auto">
               Choose the right AI agents for your career stage and goals
             </p>
           </div>
@@ -372,10 +372,11 @@ export default function HomePage() {
       <div className="relative z-10 py-20 px-4 bg-gray-50">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-              Sample CareerGPS Plan/Output
-            </h2>
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+            <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none">
+              Sample CareerGPS{" "}
+              <span className="text-pink-600">Plan/Output</span>
+            </h1>
+            <p className="text-xl text-slate-600 max-w-md pt-2 mx-auto">
               See what a personalized career plan looks like in action
             </p>
           </div>
