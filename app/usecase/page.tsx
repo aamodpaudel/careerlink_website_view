@@ -145,7 +145,7 @@ export default function HomePage() {
               size="lg"
               className="border-2 border-pink-600 text-pink-600 hover:text-pink-600 px-8 py-6 text-lg font-semibold transition-all duration-200 hover:bg-pink-50 bg-transparent w-full md:w-auto"
             >
-              <Link href="/use-cases">
+              <Link href={COMMUNITY_URL + "/usecases"}>
                 View Use Cases
                 <Eye className="ml-2 h-5 w-5" />
               </Link>

@@ -35,7 +35,7 @@ const cardItems: CardItem[] = [
     highlight: "Resources/Tools",
     description:
       "Enhance your tasks progress with curated prompt books & AI tools.",
-    link: "/resources",
+    link: "#",
   },
 ];
 
