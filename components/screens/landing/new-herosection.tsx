@@ -4,7 +4,6 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { CAREERLINK_VIDEO_URL } from "@/consts";
 import {
-  ArrowRight,
   Play,
   Brain,
   Zap,
