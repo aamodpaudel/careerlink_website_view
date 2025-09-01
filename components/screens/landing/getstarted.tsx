@@ -1,9 +1,11 @@
 import { Card, CardContent } from "@/components/ui/card";
+import Link from "next/link";
 
 type CardItem = {
   title: string;
   highlight: string;
   description: string;
+  link: string;
 };
 
 const cardItems: CardItem[] = [
@@ -12,24 +14,28 @@ const cardItems: CardItem[] = [
     highlight: "CareerGPS",
     description:
       "Assessments and tailored reports to guide your ideal career path.",
+    link: "/careergps",
   },
   {
     title: "Explore",
     highlight: "Use Cases",
     description:
       "Explore and solve real-world problems through AI applications.",
+    link: "/usecase",
   },
   {
     title: "Find a",
     highlight: "Training Circle",
     description:
       "Join a small learning cohort guided by experts to solve real use cases.",
+    link: "/aitraining",
   },
   {
     title: "Browse",
     highlight: "Resources/Tools",
     description:
       "Enhance your tasks progress with curated prompt books & AI tools.",
+    link: "/resources",
   },
 ];
 
@@ -55,15 +61,17 @@ export default function GetStarted() {
                 key={index}
                 className="bg-white shadow-sm hover:shadow-md transition-shadow"
               >
-                <CardContent className="p-6">
-                  <h3 className="text-xl font-semibold mb-3">
-                    {item.title}{" "}
-                    <span className="text-pink-600">{item.highlight}</span>
-                  </h3>
-                  <p className="text-gray-600 text-sm leading-relaxed">
-                    {item.description}
-                  </p>
-                </CardContent>
+                <Link href={item.link}>
+                  <CardContent className="p-6">
+                    <h3 className="text-xl font-semibold mb-3">
+                      {item.title}{" "}
+                      <span className="text-pink-600">{item.highlight}</span>
+                    </h3>
+                    <p className="text-gray-600 text-sm leading-relaxed">
+                      {item.description}
+                    </p>
+                  </CardContent>
+                </Link>
               </Card>
             ))}
           </div>

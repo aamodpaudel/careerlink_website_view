@@ -95,11 +95,11 @@ export default function PersonaSection() {
                         className={`h-8 w-8 ${persona.iconColor}`}
                       />
                     </div>
-                    <div
+                    {/* <div
                       className={`${persona.badgeColor} mb-2 w-fit mx-auto px-3 py-1 rounded-full text-sm font-medium`}
                     >
                       Persona {persona.id}
-                    </div>
+                    </div> */}
                     <h3 className="text-xl font-bold mb-2">{persona.title}</h3>
                     <p className="text-sm text-gray-600 flex-grow mb-4">
                       {persona.description}

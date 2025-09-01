@@ -198,13 +198,13 @@ export default function HeroSectionBanner() {
                 <ArrowRight className="ml-2 h-5 w-5" />
               </Button>
             </Link>
-            <Link href="/organizations">
+            <Link href="/apply-aitraining">
               <Button
                 variant="outline"
                 size="lg"
                 className="border-2 border-pink-600 text-pink-600 hover:bg-pink-50 px-8 py-6 text-lg font-semibold transition-all duration-200 bg-transparent hover:text-pink-700 w-full sm:w-auto"
               >
-                Upskill My Organization
+                Apply for Training
                 <ArrowRight className="ml-2 h-5 w-5" />
               </Button>
             </Link>
