@@ -1,3 +1,4 @@
+import CareerChargePromo from "@/components/screens/careerChargePromo";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -23,40 +24,46 @@ import Link from "next/link";
 export default function HomePage() {
   const futureUseCases = [
     {
-      name: "Smart Email Assistant",
+      name: "Accelerating Software Programming (Vibe Coding) with Generative AI",
       description:
-        "Automatically draft, prioritize, and respond to emails based on context and urgency.",
-      category: "Productivity",
+        "AI-driven coding assistant that enhances developer productivity by suggesting code snippets, automating repetitive tasks, and providing real-time feedback.",
+      category: "Science, Technology & Engineering",
+      link: "https://gps.careerlink.ai/usecase/accelerating-software-development-with-generative-ai-76b5cf5849",
     },
     {
-      name: "Code Review Automation",
+      name: "Animals/Pets Welfare & Sentiment Analysis using AI",
       description:
-        "AI-powered code analysis that identifies bugs, suggests improvements, and ensures best practices.",
-      category: "Development",
+        "AI-powered analysis that understands and interprets animal behavior and sentiment.",
+      category: "Health & Life Sciences",
+      link: "https://gps.careerlink.ai/usecase/understanding-pet-sentiments-instincts-and-emotional-states-in-real-time-just-from-look-115daaa67d",
     },
     {
-      name: "Customer Support Chatbot",
+      name: "AI Chatbots for Effective Communication & Creativity",
       description:
-        "Intelligent chatbot that handles customer inquiries with natural language understanding.",
-      category: "Customer Service",
+        "AI chatbots that facilitate communication, enhance creativity, and provide personalized experiences.",
+      category: "Arts, Media & Communication",
+      link: "https://gps.careerlink.ai/usecase/ai-for-effective-communication-creativity-fa313e5a52",
     },
     {
-      name: "Content Strategy Optimizer",
+      name: "Handling Outreach with AI: Customers & Partners",
       description:
-        "Analyze market trends and audience data to create optimized content strategies.",
-      category: "Marketing",
+        "AI-driven solutions for managing outreach efforts, improving engagement, and nurturing relationships with customers and partners.",
+      category: "Arts, Media & Communication",
+      link: "https://gps.careerlink.ai/usecase/handling-outreach-with-ai-customers-partners-35a0f86790",
     },
     {
-      name: "Financial Risk Analyzer",
+      name: "Customer Support via AI: Automating Tickets & CSR Experience",
       description:
-        "Predict and assess financial risks using machine learning algorithms and market data.",
-      category: "Finance",
+        "AI solutions for automating customer support tickets and enhancing the customer service representative experience.",
+      category: "Law, Government & Public Service",
+      link: "https://gps.careerlink.ai/usecase/personalized-customer-support-using-ai-ee73c8c942",
     },
     {
-      name: "Personalized Learning Path",
+      name: "AI powered Environment, Soil & Agriculture Sustainability",
       description:
-        "Create customized learning experiences based on individual progress and learning style.",
-      category: "Education",
+        "AI solutions for promoting environmental sustainability, optimizing soil health, and advancing agricultural practices.",
+      category: "Environment, Agriculture & Sustainability",
+      link: "https://gps.careerlink.ai/usecase/ai-based-soil-sample-analysis-tool-1380988774",
     },
   ];
 
@@ -148,11 +155,11 @@ export default function HomePage() {
       <div className="relative z-10 py-20 px-4 bg-gray-50">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-              Future Use Cases
-            </h2>
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-              Explore upcoming AI applications that will transform how we work
+            <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none">
+              Featured <span className="text-pink-600">Use Cases</span>
+            </h1>
+            <p className="text-xl text-slate-600 max-w-md mx-auto my-2">
+              Explore upcoming AI applications that will transform how we work.
             </p>
           </div>
 
@@ -163,26 +170,30 @@ export default function HomePage() {
                 className="hover:shadow-lg transition-shadow duration-200 flex flex-col h-full"
               >
                 <CardHeader className="flex-grow">
-                  <div className="flex justify-between items-start mb-2">
-                    <CardTitle className="text-xl font-semibold text-gray-900 text-balance">
-                      {useCase.name}
-                    </CardTitle>
-                    <span className="text-xs font-medium px-2 py-1 bg-pink-100 text-pink-600 rounded-full whitespace-nowrap ml-2">
-                      {useCase.category}
-                    </span>
-                  </div>
-                  <CardDescription className="text-gray-600 leading-relaxed text-pretty">
+                  <CardTitle className="text-xl font-semibold text-gray-900 break-words">
+                    {useCase.name}
+                  </CardTitle>
+                  <CardDescription className="text-gray-600 leading-relaxed mt-2 break-words">
                     {useCase.description}
                   </CardDescription>
                 </CardHeader>
-                <CardContent className="pt-0 mt-auto">
+
+                <CardContent className="mt-auto flex flex-col gap-3">
+                  {/* Category badge moved here */}
+                  <span className="self-start text-xs font-medium px-2 py-1 bg-pink-100 text-pink-600 rounded-full whitespace-nowrap">
+                    {useCase.category}
+                  </span>
+
                   <Button
+                    asChild
                     variant="outline"
                     size="sm"
-                    className="w-full border-pink-600 text-pink-600 hover:bg-pink-50 bg-transparent"
+                    className="hover:text-pink-600 w-full border-pink-600 text-pink-600 hover:bg-pink-50 bg-transparent"
                   >
-                    View Details
-                    <ArrowRight className="ml-2 h-4 w-4" />
+                    <Link href={useCase.link}>
+                      View Details
+                      <ArrowRight className="ml-2 h-4 w-4" />
+                    </Link>
                   </Button>
                 </CardContent>
               </Card>
@@ -190,6 +201,7 @@ export default function HomePage() {
           </div>
         </div>
       </div>
+      <CareerChargePromo />
     </div>
   );
 }
