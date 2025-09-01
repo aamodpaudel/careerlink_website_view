@@ -22,6 +22,56 @@ import {
 import Link from "next/link";
 
 export default function HomePage() {
+  const tools = [
+    {
+      name: "Notion AI",
+      category: "Productivity",
+      categoryColor: "bg-blue-100 text-blue-800",
+      description:
+        "AI-powered workspace that helps you write, plan, and organize with intelligent assistance for notes, docs, and project management.",
+      link: "https://notion.so",
+    },
+    {
+      name: "Zapier",
+      category: "Automation",
+      categoryColor: "bg-green-100 text-green-800",
+      description:
+        "Connect your apps and automate workflows with AI-powered automation that saves time and reduces manual tasks.",
+      link: "https://zapier.com",
+    },
+    {
+      name: "Calendly",
+      category: "Scheduling",
+      categoryColor: "bg-purple-100 text-purple-800",
+      description:
+        "AI-enhanced scheduling tool that automatically finds the best meeting times and manages your calendar efficiently.",
+      link: "https://calendly.com",
+    },
+    {
+      name: "Grammarly",
+      category: "Writing",
+      categoryColor: "bg-orange-100 text-orange-800",
+      description:
+        "AI writing assistant that helps improve your writing with grammar checks, tone suggestions, and clarity improvements.",
+      link: "https://grammarly.com",
+    },
+    {
+      name: "Otter.ai",
+      category: "Transcription",
+      categoryColor: "bg-teal-100 text-teal-800",
+      description:
+        "AI-powered meeting transcription and note-taking that captures, transcribes, and summarizes your conversations.",
+      link: "https://otter.ai",
+    },
+    {
+      name: "Todoist",
+      category: "Task Management",
+      categoryColor: "bg-red-100 text-red-800",
+      description:
+        "Smart task management with AI-powered project templates, natural language processing, and intelligent scheduling.",
+      link: "https://todoist.com",
+    },
+  ];
   const futureUseCases = [
     {
       name: "Accelerating Software Programming (Vibe Coding) with Generative AI",
