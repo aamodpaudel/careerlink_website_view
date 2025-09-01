@@ -4,7 +4,6 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { CAREERLINK_VIDEO_URL } from "@/consts";
 import {
-  ArrowRight,
   Play,
   Brain,
   Zap,
@@ -72,7 +71,8 @@ export default function HeroSectionBanner() {
     {
       bg: "bg-purple-50",
       border: "border-purple-400",
-      text: "text-purple-600" },
+      text: "text-purple-600",
+    },
     {
       bg: "bg-indigo-50",
       border: "border-indigo-400",
@@ -189,31 +189,25 @@ export default function HeroSectionBanner() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.6 }}
           >
-            <Link href="/aitraining">
-              <Button
-                size="lg"
-                className="bg-pink-600 hover:bg-pink-700 text-white px-8 py-6 text-lg font-semibold shadow-lg hover:shadow-xl transition-all duration-200 w-full sm:w-auto"
-              >
-                Enroll in a circle
-                <ArrowRight className="ml-2 h-5 w-5" />
-              </Button>
-            </Link>
-            <Link href="/organizations">
-              <Button
-                variant="outline"
-                size="lg"
-                className="border-2 border-pink-600 text-pink-600 hover:bg-pink-50 px-8 py-6 text-lg font-semibold transition-all duration-200 bg-transparent hover:text-pink-700 w-full sm:w-auto"
-              >
-                Upskill My Organization
-                <ArrowRight className="ml-2 h-5 w-5" />
-              </Button>
-            </Link>
+            <Button
+              size="lg"
+              className="bg-pink-600 hover:bg-pink-700 text-white px-8 py-6 text-lg font-semibold shadow-lg hover:shadow-xl transition-all duration-200 w-full md:w-auto"
+            >
+              <Link href="/aitraining">Enroll in a circle</Link>
+            </Button>
+            <Button
+              variant="outline"
+              size="lg"
+              className="border-2 border-pink-600 text-pink-600 hover:bg-pink-50 px-8 py-6 text-lg font-semibold transition-all duration-200 bg-transparent hover:text-pink-700 w-full md:w-auto"
+            >
+              <Link href="/apply-aitraining">Apply for Training</Link>
+            </Button>
           </motion.div>
         </div>
       </div>
       <GetStarted />
       {/* Video Section */}
-      <section className="w-full min-h-screen flex items-center justify-center">
+      <section className="w-full md:min-h-screen flex items-center justify-center">
         <motion.div
           className="relative w-full h-full aspect-video md:aspect-auto"
           initial="hidden"

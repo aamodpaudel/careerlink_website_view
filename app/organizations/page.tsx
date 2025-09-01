@@ -4,6 +4,7 @@ import ImpactSection from "@/components/screens/forOrganizations/impact";
 import BusinessPromo from "@/components/screens/businessPromo";
 import React from "react";
 import OrganizationSection from "@/components/screens/forOrganizations/organizationsection";
+import ToolsSection from "@/components/screens/forOrganizations/toolssection";
 
 export default function BusinessGPS() {
   return (
@@ -12,6 +13,7 @@ export default function BusinessGPS() {
       <ImpactSection />
       <BusinessGPSHelp />
       <OrganizationSection />
+      <ToolsSection />
       <BusinessPromo />
     </>
   );

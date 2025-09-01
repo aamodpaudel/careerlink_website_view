@@ -16,7 +16,7 @@ export default function HomePage() {
   return (
     <div className="min-h-screen relative overflow-hidden">
       {/* Decorative Icons */}
-      <div className="absolute inset-0 pointer-events-none">
+      <div className="absolute inset-0 pointer-events-none hidden lg:block">
         {/* Lightning bolt - top right */}
         <div className="absolute top-16 right-20 w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
           <Zap className="w-6 h-6 text-blue-600" />
@@ -79,25 +79,27 @@ export default function HomePage() {
 
           {/* CTA Buttons */}
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-            <Link href={COMMUNITY_URL + "/circles"}>
-              <Button
-                size="lg"
-                className="bg-pink-600 hover:bg-pink-700 text-white px-8 py-6 text-lg font-semibold shadow-lg hover:shadow-xl transition-all duration-200"
-              >
+            <Button
+              asChild
+              size="lg"
+              className="bg-pink-600 hover:bg-pink-700 text-white px-8 py-6 text-lg font-semibold shadow-lg hover:shadow-xl transition-all duration-200 w-full md:w-auto"
+            >
+              <Link href={COMMUNITY_URL + "/circles"}>
                 Find Your Circles
                 <ArrowRight className="ml-2 h-5 w-5" />
-              </Button>
-            </Link>
-                       <Link href={COMMUNITY_URL + "/circles"}>
-              <Button
-                 variant="outline"
-                 size="lg"
-                 className="border-2 border-pink-600 text-pink-600 hover:text-pink-600 px-8 py-6 text-lg font-semibold transition-all duration-200 hover:bg-pink-50 "
-              >
-                Become a Circle Leader
+              </Link>
+            </Button>
+            <Button
+              asChild
+              variant="outline"
+              size="lg"
+              className="border-2 border-pink-600 text-pink-600 hover:text-pink-600 px-8 py-6 text-lg font-semibold transition-all duration-200 hover:bg-pink-50 w-full md:w-auto"
+            >
+              <Link href="/apply-aitraining">
+               Apply for Training
                 <ArrowRight className="ml-2 h-5 w-5" />
-              </Button>
-            </Link>
+              </Link>
+            </Button>
           </div>
         </div>
       </div>

@@ -11,7 +11,7 @@ import Link from "next/link";
 const personas = [
   {
     id: 1,
-    title: "High School Student",
+    title: "High School Students",
     icon: GraduationCap,
     description:
       "Navigate college applications, career planning, and future opportunities with AI-powered guidance.",
@@ -22,7 +22,7 @@ const personas = [
   },
   {
     id: 2,
-    title: "Academia - Researcher/Educator",
+    title: "Academia - Researchers/Educators",
     icon: BookOpen,
     description:
       "Accelerate your research, publication, and grant processes with intelligent AI tools.",
@@ -44,7 +44,7 @@ const personas = [
   },
   {
     id: 4,
-    title: "Business Professional",
+    title: "Non-Tech Professionals",
     icon: Briefcase,
     description:
       "Simplify workflows, enhance productivity, and leverage AI for everyday tasks.",
@@ -55,7 +55,7 @@ const personas = [
   },
   {
     id: 5,
-    title: "Entrepreneur",
+    title: "Entrepreneurs",
     icon: Lightbulb,
     description:
       "Launch ideas faster and smarter with AI-powered validation, prototyping, and scaling.",
@@ -95,11 +95,11 @@ export default function PersonaSection() {
                         className={`h-8 w-8 ${persona.iconColor}`}
                       />
                     </div>
-                    <div
+                    {/* <div
                       className={`${persona.badgeColor} mb-2 w-fit mx-auto px-3 py-1 rounded-full text-sm font-medium`}
                     >
                       Persona {persona.id}
-                    </div>
+                    </div> */}
                     <h3 className="text-xl font-bold mb-2">{persona.title}</h3>
                     <p className="text-sm text-gray-600 flex-grow mb-4">
                       {persona.description}
@@ -129,20 +129,20 @@ export default function PersonaSection() {
                         className={`h-8 w-8 ${persona.iconColor}`}
                       />
                     </div>
-                    <div
+                    {/* <div
                       className={`${persona.badgeColor} mb-2 w-fit mx-auto px-3 py-1 rounded-full text-sm font-medium`}
                     >
                       Persona {persona.id}
-                    </div>
+                    </div> */}
                     <h3 className="text-xl font-bold mb-2">{persona.title}</h3>
                     <p className="text-sm text-gray-600 flex-grow mb-4">
                       {persona.description}
                     </p>
-                    <Link href={persona.href} className="mx-auto mt-auto">
-                      <Button className="w-full md:w-auto bg-white text-gray-900 border border-gray-200 hover:bg-gray-50 font-medium">
+                    <Button asChild className=" bg-white text-gray-900 border border-gray-200 hover:bg-gray-50 font-medium">
+                      <Link href={persona.href} className="mx-auto mt-auto ">
                         Explore →
-                      </Button>
-                    </Link>
+                      </Link>
+                    </Button>
                   </div>
                 </div>
               );
