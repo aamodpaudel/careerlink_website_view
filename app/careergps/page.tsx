@@ -1,3 +1,4 @@
+import CareerChargePromo from "@/components/screens/careerChargePromo";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -34,16 +35,16 @@ export default function HomePage() {
         "Get initial direction for your career path and discover your strengths",
       agents: [
         {
-          name: "InterestExplorer",
+          name: "Interests Exploration Mentor (INSPIRE)",
           description:
-            "Discover your passions and align them with career opportunities in emerging fields",
-          link: "/agents/interest-explorer",
+            "Match your unique career destinations based on passions & strengths.",
+          link: "https://gps.careerlink.ai/careergps/interest-explorer-3139cddc3a",
         },
         {
-          name: "CLAIRA",
+          name: "AI Readiness Assistant (CLAIRA)",
           description:
-            "Career Learning AI that provides personalized guidance based on your background and goals",
-          link: "/agents/claira",
+            "Future-proof your career against AI disruption assessing current AI level!",
+          link: "https://gps.careerlink.ai/careergps/ai-career-navigator-30bca01bbe",
         },
       ],
     },
@@ -53,10 +54,10 @@ export default function HomePage() {
         "After initial direction, now navigate your career path with strategic guidance and actionable steps",
       agents: [
         {
-          name: "PathFinder",
+          name: "Map Individual Routes to Advancement (MIRA)",
           description:
-            "Strategic career planning with milestone mapping and skill gap analysis",
-          link: "/agents/pathfinder",
+            "Plan your next steps towards career enhancement, transitions & decisions.",
+          link: "https://gps.careerlink.ai/careergps/career-navigator-6d727c198e",
         },
       ],
     },
@@ -66,10 +67,16 @@ export default function HomePage() {
         "All the agents tailored to your specific role and industry requirements",
       agents: [
         {
-          name: "RoleSpecialist",
+          name: "Startup Ideas and Team Finder",
           description:
-            "Customized guidance for your exact position with industry-specific insights",
-          link: "/agents/role-specialist",
+            "Find the right co-founders, advisors, and board members to launch and grow startup.",
+          link: "https://gps.careerlink.ai/careergps/startup-team-builder-7ac6927200",
+        },
+        {
+          name: "Jobs & Internships Finder",
+          description:
+            "Get a personalized list of applications to decide on your next employment.",
+          link: "https://gps.careerlink.ai/careergps/jobs-internships-finder-35a22c6e76",
         },
       ],
     },
@@ -352,7 +359,7 @@ export default function HomePage() {
                             <Button
                               variant="outline"
                               size="sm"
-                              className="border-pink-600 text-pink-600 hover:bg-pink-50 bg-transparent"
+                              className="border-pink-600 text-pink-600 hover:bg-pink-50 bg-transparent hover:text-pink-600"
                             >
                               Learn More
                               <ArrowRight className="ml-2 h-4 w-4" />
@@ -446,6 +453,7 @@ export default function HomePage() {
           </Card>
         </div>
       </div>
+      <CareerChargePromo />
     </div>
   );
 }
