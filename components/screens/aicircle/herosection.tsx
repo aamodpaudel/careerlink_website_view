@@ -95,8 +95,8 @@ export default function HomePage() {
               size="lg"
               className="border-2 border-pink-600 text-pink-600 hover:text-pink-600 px-8 py-6 text-lg font-semibold transition-all duration-200 hover:bg-pink-50 w-full md:w-auto"
             >
-              <Link href={COMMUNITY_URL + "/circles"}>
-                Become a Circle Leader
+              <Link href="/apply-aitraining">
+               Apply for Training
                 <ArrowRight className="ml-2 h-5 w-5" />
               </Link>
             </Button>
