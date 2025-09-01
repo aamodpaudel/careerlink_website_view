@@ -11,10 +11,10 @@ export default function CareerCircle() {
   return (
     <>
       <HeroSection />
-      <AICircleHelp />
+      <AICircleWork />
       <UseCasesSection />
       <RequestCircleBanner />
-      <AICircleWork />
+      <AICircleHelp />
       <CareerCirclePromo />
     </>
   );
