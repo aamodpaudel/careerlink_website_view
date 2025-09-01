@@ -53,7 +53,7 @@ export default function Navbar() {
         <Link href="/" className="flex items-center">
           <Image
             src="/svg/careerlink.svg"
-            alt="CareerLink Logo"
+            alt="Careerlink Logo"
             width={130}
             height={32}
             className="h-12 w-auto"
