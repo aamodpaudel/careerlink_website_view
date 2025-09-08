@@ -75,7 +75,7 @@ export default function FeaturedGroups({
         <div className="container mx-auto px-4">
           {show_title && (
             <div className="mb-12 text-center">
-              <h2 className="mb-4 text-4xl font-bold tracking-tight text-gray-900 md:text-5xl">
+              <h2 className="mb-4 text-4xl font-bold tracking-tight text-gray-900 md:text-6xl">
                 Featured{" "}
                 <span className="text-pink-600">{titleCase(group_type)}s</span>
               </h2>

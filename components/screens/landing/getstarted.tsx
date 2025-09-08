@@ -1,4 +1,5 @@
 import { Card, CardContent } from "@/components/ui/card";
+import { COMMUNITY_URL } from "@/consts";
 import Link from "next/link";
 
 type CardItem = {
@@ -14,14 +15,14 @@ const cardItems: CardItem[] = [
     highlight: "CareerGPS",
     description:
       "Assessments and tailored reports to guide your ideal career path.",
-    link: "/careergps",
+    link: COMMUNITY_URL + "/careergps",
   },
   {
     title: "Explore",
     highlight: "Use Cases",
     description:
       "Explore and solve real-world problems through AI applications.",
-    link: "/usecase",
+    link: COMMUNITY_URL + "/usecases",
   },
   {
     title: "Find a",
@@ -35,7 +36,7 @@ const cardItems: CardItem[] = [
     highlight: "Resources/Tools",
     description:
       "Enhance your tasks progress with curated prompt books & AI tools.",
-    link: "#",
+    link: COMMUNITY_URL + "/resourcehub",
   },
 ];
 
