@@ -47,14 +47,6 @@ export default function FeaturedGroups({
   show_title?: boolean;
 }) {
 
-  const ROLE_MAP: { [key: number]: string } = {
-    1: "High School Student",
-    2: "Academia - Researcher/Educator",
-    3: "Business - Professional",
-    4: "Entrepreneur",
-    5: "Organization Leader",
-    6: "Other",
-  };
 
   const [FeaturedGroups, setFeaturedGroups] = useState<groupCardProps[]>([]);
   const [isLoading, setIsLoading] = useState(true);
