@@ -3,16 +3,36 @@
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Calendar, MapPin, Users, Clock } from "lucide-react";
+import {
+  ArrowRight,
+  Calendar,
+  MapPin,
+  Users,
+  Clock,
+  Briefcase,
+} from "lucide-react";
 
 import { COMMUNITY_URL } from "@/consts";
 import { cn, titleCase } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
-import { groupCardProps } from "./screens/featuredGroup";
+import type { groupCardProps } from "./screens/featuredGroup";
 import { AI_REMOTE_URL } from "@/services/api";
+
 function stripHtmlTags(html: string) {
   return html.replace(/<[^>]*>?/gm, "");
 }
+
+const getRoleName = (roleId: number): string => {
+  const roleMap: { [key: number]: string } = {
+    1: "High School Student",
+    2: "Academia - Researcher/Educator",
+    3: "Business - Professional",
+    4: "Entrepreneur",
+    5: "Organization Leader",
+    6: "Other",
+  };
+  return roleMap[roleId] || `Role ${roleId}`;
+};
 
 export default function GroupCard({
   circle,
@@ -82,7 +102,7 @@ export default function GroupCard({
           {circle.cover_image ? (
             <>
               <Image
-                src={circle.cover_image}
+                src={circle.cover_image || "/placeholder.svg"}
                 alt={circle.name || circle.title || ""}
                 fill
                 className={cn(
@@ -135,19 +155,51 @@ export default function GroupCard({
             {circle.name || circle.title}
           </h3>
 
-          {circle.topics_detailed && circle.topics_detailed.length > 0 && (
-            <div className="mb-3 flex flex-wrap gap-1.5">
-              {circle.topics_detailed?.slice(0, 2).map((topic) => (
-                <Badge
-                  key={topic.id}
-                  variant="outline"
-                  className="rounded-full border-slate-200 bg-slate-50/50 px-2.5 py-0.5 text-xs font-medium text-slate-500"
-                >
-                  {topic.name}
-                </Badge>
-              ))}
-            </div>
-          )}
+          <div className="mb-3 space-y-2">
+            {circle.topics_detailed && circle.topics_detailed.length > 0 && (
+              <div className="flex flex-wrap gap-1.5">
+                {circle.topics_detailed?.slice(0, 2).map((topic) => (
+                  <Badge
+                    key={topic.id}
+                    variant="outline"
+                    className="rounded-full border-slate-200 bg-slate-50/50 px-2.5 py-0.5 text-xs font-medium text-slate-500"
+                  >
+                    {topic.name}
+                  </Badge>
+                ))}
+              </div>
+            )}
+
+            {circle.roles && circle.roles.length > 0 && (
+              <div className="space-y-1.5">
+                <div className="flex items-center gap-1.5">
+                  <span className="text-xs font-semibold text-purple-700 uppercase tracking-wide">
+                    Personas
+                  </span>
+                </div>
+                <div className="flex flex-wrap gap-1.5 p-2 bg-gradient-to-r from-purple-50 to-indigo-50 rounded-lg border border-purple-100">
+                  {circle.roles.slice(0, 3).map((roleId) => (
+                    <Badge
+                      key={roleId}
+                      variant="outline"
+                      className="rounded-full border-purple-200 bg-white/80 px-3 py-1 text-xs font-semibold text-purple-700 shadow-sm hover:shadow-md transition-shadow duration-200 flex items-center gap-1.5"
+                    >
+                      <Briefcase className="h-3 w-3" />
+                      {getRoleName(roleId)}
+                    </Badge>
+                  ))}
+                  {circle.roles.length > 3 && (
+                    <Badge
+                      variant="outline"
+                      className="rounded-full border-purple-200 bg-white/80 px-3 py-1 text-xs font-semibold text-purple-700 shadow-sm"
+                    >
+                      +{circle.roles.length - 3} more
+                    </Badge>
+                  )}
+                </div>
+              </div>
+            )}
+          </div>
 
           <p className="mb-5 text-sm text-gray-600 line-clamp-2">
             {stripHtmlTags(circle.description)}
@@ -214,7 +266,8 @@ export default function GroupCard({
                   <Image
                     src={
                       circle.leader.avatar ||
-                      "/placeholder.svg?height=40&width=40"
+                      "/placeholder.svg?height=40&width=40" ||
+                      "/placeholder.svg"
                     }
                     alt={circle.leader.name}
                     fill

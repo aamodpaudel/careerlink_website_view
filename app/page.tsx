@@ -10,7 +10,6 @@ export default function Home() {
       <HeroSectionBanner />
       <AISolutions />
       <FeaturedGroups domain_type="community" group_type="circle" />
-      <ImpactSection />
       <CareerChargePromo />
     </>
   );
