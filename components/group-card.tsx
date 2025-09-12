@@ -85,7 +85,7 @@ export default function GroupCard({
     <Link
       href={
         (domain === "ai" ? AI_REMOTE_URL : COMMUNITY_URL) +
-        `/${group_type}/${circle.name_slug}`
+        `/${group_type}/${circle.name_slug}?join=true`
       }
     >
       <div
