@@ -3,13 +3,7 @@
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { CAREERLINK_VIDEO_URL, COMMUNITY_URL } from "@/consts";
-import {
-  Play,
-  Target,
-  Search,
-  Users,
-  Briefcase,
-} from "lucide-react";
+import { Play, TrendingUp, Users, Zap } from "lucide-react";
 import { motion } from "framer-motion";
 import { useRef, useState } from "react";
 import GetStarted from "./getstarted";
@@ -26,7 +20,6 @@ export default function HeroSectionBanner() {
     }
   };
 
- 
   const videoVariants = {
     hidden: { opacity: 0, y: 50 },
     visible: {
@@ -39,14 +32,33 @@ export default function HeroSectionBanner() {
       },
     },
   };
-
-
+  const statsData = [
+    {
+      icon: Users,
+      value: "40K+",
+      label: "Already assessed their proficiency",
+      color: "bg-pink-600/10 text-pink-600",
+    },
+    {
+      icon: Zap,
+      value: "30+",
+      label: "Real-world AI use cases",
+      color: "bg-green-600/10 text-green-600",
+    },
+    {
+      icon: TrendingUp,
+      value: "100+",
+      label: "Career Circles completed",
+      color: "bg-blue-600/10 text-blue-600",
+    },
+  ];
   return (
     <>
       {/* Hero Section */}
       <section className="pt-16 pb-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
+            {/* Left side */}
             <div className="space-y-8">
               <div className="space-y-6">
                 <h1 className="text-5xl lg:text-6xl font-bold text-gray-900 leading-tight text-balance">
@@ -92,69 +104,48 @@ export default function HeroSectionBanner() {
               </div>
             </div>
 
+            {/* Right side box */}
             <div className="relative">
-              <div className="relative bg-gray-50 rounded-2xl p-8 border border-gray-200">
+              <div className="relative bg-gray-50 rounded-3xl p-8  border border-gray-20 transition-all duration-500">
+                <div className="absolute inset-0 bg-gradient-to-r from-pink-600/20 via-green-600/20 to-blue-600/20 rounded-3xl blur-xl -z-10" />
+
                 <div className="space-y-6">
                   <div className="flex items-center justify-between">
-                    <div className="flex items-center space-x-3">
-                      <div className="w-10 h-10 bg-pink-100 rounded-full flex items-center justify-center">
-                        <Search className="h-5 w-5 text-pink-600" />
-                      </div>
-                      <div>
-                        <p className="font-semibold text-gray-900">
-                          Unlock Your Career Potential with AI
-                        </p>
-                        <p className="text-sm text-gray-500">
-                          Master AI skills and accelerate your professional
-                          growth.
-                        </p>
-                      </div>
+                    <div>
+                      <p className="font-semibold text-foreground text-lg">
+                        Accelerate Your Career with AI
+                      </p>
+                      <p className="text-sm text-muted-foreground">
+                        Learn. Apply. Grow. Join thousands advancing their
+                        future.
+                      </p>
                     </div>
-                    <Badge className="bg-pink-100 text-pink-800">Active</Badge>
+                    <Badge className="bg-pink-600/10 text-pink-600 border-pink-600/20 px-3 py-1">
+                      Active
+                    </Badge>
                   </div>
 
-                  <div className="space-y-3">
-                    <div className="flex items-center space-x-3 p-3 bg-white rounded-lg border border-gray-100">
-                      <div className="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
-                        <Users className="h-4 w-4 text-blue-600" />
+                  <div className="space-y-4">
+                    {statsData.map((stat, index) => (
+                      <div
+                        key={index}
+                        className="flex items-center space-x-4 p-4 bg-background/60 rounded-2xl border border-border/30 transition-all duration-300 group"
+                      >
+                        <div
+                          className={`w-8 h-8 flex items-center justify-center rounded-2xl ${stat.color} group-hover:scale-110 transition-transform duration-300`}
+                        >
+                          <stat.icon className="w-4 h-4" />
+                        </div>
+                        <div className="flex-1">
+                          <p className="text-md font-bold text-foreground">
+                            {stat.value}
+                          </p>
+                          <p className="text-sm font-medium text-muted-foreground">
+                            {stat.label}
+                          </p>
+                        </div>
                       </div>
-                      <div className="flex-1">
-                        <p className="text-sm font-medium text-gray-900">
-                          Try AI Readiness Assessment
-                        </p>
-                        <p className="text-xs text-gray-500">
-                          40000+ already assessed their proficiency
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="flex items-center space-x-3 p-3 bg-white rounded-lg border border-gray-100">
-                      <div className="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center">
-                        <Target className="h-4 w-4 text-purple-600" />
-                      </div>
-                      <div className="flex-1">
-                        <p className="text-sm font-medium text-gray-900">
-                          Select AI Use Cases
-                        </p>
-                        <p className="text-xs text-gray-500">
-                          30+ real-world scenarios to choose from
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="flex items-center space-x-3 p-3 bg-white rounded-lg border border-gray-100">
-                      <div className="w-8 h-8 bg-pink-100 rounded-full flex items-center justify-center">
-                        <Briefcase className="h-4 w-4 text-pink-600" />
-                      </div>
-                      <div className="flex-1">
-                        <p className="text-sm font-medium text-gray-900">
-                          Enroll in Career Circles
-                        </p>
-                        <p className="text-xs text-gray-500">
-                          100+ cohorts completed so far
-                        </p>
-                      </div>
-                    </div>
+                    ))}
                   </div>
                 </div>
               </div>
@@ -162,7 +153,9 @@ export default function HeroSectionBanner() {
           </div>
         </div>
       </section>
+
       <GetStarted />
+
       {/* Video Section */}
       <section className="w-full md:min-h-screen flex items-center justify-center">
         <motion.div
