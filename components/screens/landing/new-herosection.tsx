@@ -95,8 +95,6 @@ export default function HeroSectionBanner() {
                 >
                   <Link
                     href="/apply-aitraining"
-                    target="_blank"
-                    rel="noopener noreferrer"
                   >
                     Apply for AI Training
                   </Link>
