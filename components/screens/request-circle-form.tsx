@@ -162,7 +162,7 @@ export default function RequestCirclePage() {
           <div className="mb-8">
             <Button
               variant="ghost"
-              onClick={() => router.back()}
+              onClick={() => router.push("/")}
               className="mb-6 -ml-2 hover:bg-white/60 backdrop-blur-sm transition-all duration-200 group"
             >
               <ArrowLeft className="h-4 w-4 mr-2 group-hover:-translate-x-1 transition-transform duration-200" />

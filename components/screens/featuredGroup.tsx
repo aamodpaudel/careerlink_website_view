@@ -31,7 +31,9 @@ export type groupCardProps = {
   is_featured?: boolean;
   skills_detailed?: Array<{ id: number; name: string }>;
   topics_detailed?: Array<{ id: number; name: string }>;
+  roles: number[];
 };
+
 
 export default function FeaturedGroups({
   domain_type = "community",
@@ -44,6 +46,8 @@ export default function FeaturedGroups({
   search?: string;
   show_title?: boolean;
 }) {
+
+
   const [FeaturedGroups, setFeaturedGroups] = useState<groupCardProps[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
@@ -53,7 +57,7 @@ export default function FeaturedGroups({
       .then((response) => {
         if (response.data && Array.isArray(response.data.data || [])) {
           setFeaturedGroups(response.data.data || []);
-        } else if (response.data && response.data.data || []) {
+        } else if ((response.data && response.data.data) || []) {
           setFeaturedGroups([response.data.data || []]);
         } else {
           console.error("Unexpected response format:", response.data);

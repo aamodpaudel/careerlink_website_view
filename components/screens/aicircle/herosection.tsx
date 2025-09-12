@@ -60,7 +60,7 @@ export default function HomePage() {
             <div className="relative bg-gray-50 rounded-2xl p-8 border border-gray-200">
               <div className="space-y-6">
                 <div className="flex items-center justify-between">
-                  <h3 className="font-semibold text-gray-900">
+                  <h3 className="font-semibold text-gray-900 text-lg">
                     Current Circle
                   </h3>
                   <Badge className="bg-pink-100 text-pink-800">
@@ -74,10 +74,10 @@ export default function HomePage() {
                       <Brain className="h-4 w-4 text-blue-600" />
                     </div>
                     <div className="flex-1">
-                      <p className="text-sm font-medium text-gray-900">
+                      <p className="text-md font-semibold text-gray-900">
                         AI Fundamentals
                       </p>
-                      <p className="text-xs text-gray-500">
+                      <p className="text-sm text-gray-500">
                         Week 1-2 • Completed
                       </p>
                     </div>
@@ -89,10 +89,10 @@ export default function HomePage() {
                       <Lightbulb className="h-4 w-4 text-purple-600" />
                     </div>
                     <div className="flex-1">
-                      <p className="text-sm font-medium text-gray-900">
+                      <p className="text-md font-semibold text-gray-900">
                         Practical Applications
                       </p>
-                      <p className="text-xs text-gray-500">
+                      <p className="text-sm text-gray-500">
                         Week 3-4 • Current
                       </p>
                     </div>
@@ -104,10 +104,10 @@ export default function HomePage() {
                       <Target className="h-4 w-4 text-gray-400" />
                     </div>
                     <div className="flex-1">
-                      <p className="text-sm font-medium text-gray-500">
+                      <p className="text-md font-semibold text-gray-500">
                         Career Integration
                       </p>
-                      <p className="text-xs text-gray-400">
+                      <p className="text-sm text-gray-400">
                         Week 5-6 • Upcoming
                       </p>
                     </div>
