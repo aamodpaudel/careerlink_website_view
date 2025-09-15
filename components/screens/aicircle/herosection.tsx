@@ -11,7 +11,7 @@ export default function HomePage() {
   const stats = [
     {
       icon: Users,
-      value: 120,
+      value: 10,
       suffix: "+",
       label: "Circles in Progress",
       bg: "bg-pink-100",
@@ -19,7 +19,7 @@ export default function HomePage() {
     },
     {
       icon: Calendar,
-      value: 80,
+      value: 20,
       suffix: "+",
       label: "Upcoming Circles",
       bg: "bg-blue-100",
@@ -35,7 +35,7 @@ export default function HomePage() {
     },
     {
       icon: Rocket,
-      value: 15000,
+      value: 1500,
       suffix: "+",
       label: "Learners Impacted",
       bg: "bg-purple-100",

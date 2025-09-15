@@ -32,8 +32,8 @@ export default function Navbar() {
       hasSubmenu: true,
       submenu: [
         { href: "/high-schoolers", label: "High Schoolers" },
-        { href: "/business-professionals", label: "Business Professionals" },
         { href: "/tech-builders", label: "Tech Builders" },
+        { href: "/business-professionals", label: "Non-Tech Professionals" },
         { href: "/entrepreneurs", label: "Entrepreneurs" },
         { href: "/researchers", label: "Researchers" },
       ],

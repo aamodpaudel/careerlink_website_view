@@ -1,3 +1,6 @@
+import CircleIcon from "@/components/icons/circle";
+import CompassIcon from "@/components/icons/compass-gps";
+import NewspaperIcon from "@/components/icons/newspaper";
 import PersonaPage from "@/components/screens/personapage";
 import { Briefcase, Target, Users } from "lucide-react";
 
@@ -67,27 +70,27 @@ const techBuildersData = {
     ],
   },
   stats: {
-    title: "Learn. Apply. Grow.",
+    title: "Boost Your Tech Career with AI",
     subtitle:
-      "Join thousands of professionals advancing their careers with AI.",
+      "Join thousands of tech professionals advancing their careers with AI.",
     items: [
       {
-        icon: Briefcase,
-        value: "600+",
+        icon: CompassIcon,
+        value: "75+",
         label: "assessed their AI proficiency",
         color: "bg-blue-100 text-blue-600",
         iconsize: "w-4 h-4",
       },
       {
-        icon: Target,
-        value: "60+",
+        icon: NewspaperIcon,
+        value: "9+",
         label: "real world use cases",
         color: "bg-green-100 text-green-600",
         iconsize: "w-4 h-4",
       },
       {
-        icon: Users,
-        value: "600+",
+        icon: CircleIcon,
+        value: "5+",
         label: "circles completed",
         color: "bg-purple-100 text-purple-600",
         iconsize: "w-4 h-4",
