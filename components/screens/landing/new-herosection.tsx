@@ -10,6 +10,7 @@ import GetStarted from "./getstarted";
 import Link from "next/link";
 import NewspaperIcon from "@/components/icons/newspaper";
 import CircleIcon from "@/components/icons/circle";
+import CompassIcon from "@/components/icons/compass-gps";
 
 
 
@@ -38,11 +39,11 @@ export default function HeroSectionBanner() {
   };
   const statsData = [
     {
-      icon: UsersIcon,
+      icon: CompassIcon,
       value: "1500+",
       label: "Already assessed their proficiency",
       color: "bg-pink-600/10 text-pink-600",
-      iconsize: "h-4 w-4",
+      iconsize: "h-5 w-5",
     },
     {
       icon: NewspaperIcon,
@@ -123,7 +124,7 @@ export default function HeroSectionBanner() {
                     </div>
                   </div>
 
-                  <div className="space-y-4">
+                  <div className="">
                     {statsData.map((stat, index) => (
                       <div
                         key={index}

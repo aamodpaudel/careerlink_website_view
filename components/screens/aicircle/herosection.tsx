@@ -99,7 +99,7 @@ export default function HomePage() {
                   </h3>
                 </div>
 
-                <div className="grid grid-cols-1 gap-4">
+                <div className="grid grid-cols-1">
                   {stats.map((stat, index) => {
                     const Icon = stat.icon;
                     return (
