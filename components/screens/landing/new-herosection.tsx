@@ -1,13 +1,18 @@
 "use client";
 
-import { Badge } from "@/components/ui/badge";
+
 import { Button } from "@/components/ui/button";
 import { CAREERLINK_VIDEO_URL, COMMUNITY_URL } from "@/consts";
-import { Play, TrendingUp, Users, Zap } from "lucide-react";
+import { Play } from "lucide-react";
 import { motion } from "framer-motion";
 import { useRef, useState } from "react";
 import GetStarted from "./getstarted";
 import Link from "next/link";
+import NewspaperIcon from "@/components/icons/newspaper";
+import CircleIcon from "@/components/icons/circle";
+import CompassIcon from "@/components/icons/compass-gps";
+
+
 
 export default function HeroSectionBanner() {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -34,22 +39,26 @@ export default function HeroSectionBanner() {
   };
   const statsData = [
     {
-      icon: Users,
-      value: "40K+",
+      icon: CompassIcon,
+      value: "1500+",
       label: "Already assessed their proficiency",
       color: "bg-pink-600/10 text-pink-600",
+      iconsize: "h-5 w-5",
     },
     {
-      icon: Zap,
+      icon: NewspaperIcon,
       value: "30+",
-      label: "Real-world AI use cases",
+      label:
+        "Real-world AI use cases across industries, career stages and roles",
       color: "bg-green-600/10 text-green-600",
+      iconsize: "h-5 w-5",
     },
     {
-      icon: TrendingUp,
+      icon: CircleIcon,
       value: "100+",
       label: "Career Circles completed",
       color: "bg-blue-600/10 text-blue-600",
+      iconsize: "h-5 w-5",
     },
   ];
   return (
@@ -93,11 +102,7 @@ export default function HeroSectionBanner() {
                   variant="outline"
                   className="border-gray-300 text-gray-700 hover:bg-gray-50 px-8 py-3 font-medium bg-transparent"
                 >
-                  <Link
-                    href="/apply-aitraining"
-                  >
-                    Apply for AI Training
-                  </Link>
+                  <Link href="/apply-aitraining">Apply for AI Training</Link>
                 </Button>
               </div>
             </div>
@@ -111,19 +116,15 @@ export default function HeroSectionBanner() {
                   <div className="flex items-center justify-between">
                     <div>
                       <p className="font-semibold text-foreground text-lg">
-                        Accelerate Your Career with AI
+                        Learn. Apply. Grow.
                       </p>
                       <p className="text-sm text-muted-foreground">
-                        Learn. Apply. Grow. Join thousands advancing their
-                        future.
+                        Join thousands advancing their future with AI.
                       </p>
                     </div>
-                    <Badge className="bg-pink-600/10 text-pink-600 border-pink-600/20 px-3 py-1">
-                      Active
-                    </Badge>
                   </div>
 
-                  <div className="space-y-4">
+                  <div className="">
                     {statsData.map((stat, index) => (
                       <div
                         key={index}
@@ -132,7 +133,7 @@ export default function HeroSectionBanner() {
                         <div
                           className={`w-8 h-8 flex items-center justify-center rounded-2xl ${stat.color} group-hover:scale-110 transition-transform duration-300`}
                         >
-                          <stat.icon className="w-4 h-4" />
+                          <stat.icon className={stat.iconsize} />
                         </div>
                         <div className="flex-1">
                           <p className="text-md font-bold text-foreground">

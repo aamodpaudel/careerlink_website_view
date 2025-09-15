@@ -1,3 +1,6 @@
+import CircleIcon from "@/components/icons/circle";
+import CompassIcon from "@/components/icons/compass-gps";
+import NewspaperIcon from "@/components/icons/newspaper";
 import PersonaPage from "@/components/screens/personapage";
 
 const researchersData = {
@@ -61,6 +64,34 @@ const researchersData = {
         title: "Faster Data Insights",
         description:
           "Apply AI tools to analyze data & uncover patterns with ease, accelerating your path to publication.",
+      },
+    ],
+  },
+  stats: {
+    title: "Research. Publish. Impact.",
+    subtitle:
+      "Join thousands of researchers advancing their academic careers with AI.",
+    items: [
+      {
+        icon: CompassIcon,
+        value: "750+",
+        label: "assessed their AI proficiency",
+        color: "bg-blue-100 text-blue-600",
+        iconsize: "w-4 h-4",
+      },
+      {
+        icon: NewspaperIcon,
+        value: "14+",
+        label: "real world use cases",
+        color: "bg-green-100 text-green-600",
+        iconsize: "w-4 h-4",
+      },
+      {
+        icon: CircleIcon,
+        value: "14+",
+        label: "circles completed",
+        color: "bg-purple-100 text-purple-600",
+        iconsize: "w-4 h-4",
       },
     ],
   },

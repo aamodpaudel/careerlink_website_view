@@ -1,4 +1,8 @@
+import CircleIcon from "@/components/icons/circle";
+import CompassIcon from "@/components/icons/compass-gps";
+import NewspaperIcon from "@/components/icons/newspaper";
 import PersonaPage from "@/components/screens/personapage";
+
 const highSchoolData = {
   badge: {
     icon: "graduation-cap",
@@ -63,8 +67,36 @@ const highSchoolData = {
       },
     ],
   },
+  stats: {
+    title: "Achieve More with AI",
+    subtitle: "Join thousands of students advancing their future with AI.",
+    items: [
+      {
+        icon: CompassIcon,
+        value: "150+",
+        label: "assessed their AI proficiency",
+        color: "bg-blue-100 text-blue-600",
+        iconsize: "w-5 h-5",
+      },
+      {
+        icon: NewspaperIcon,
+        value: "10+",
+        label: "real world use cases",
+        color: "bg-green-100 text-green-600",
+        iconsize: "w-5 h-5",
+      },
+      {
+        icon: CircleIcon,
+        value: "14+",
+        label: "circles completed",
+        color: "bg-purple-100 text-purple-600",
+        iconsize: "w-4 h-4",
+      },
+    ],
+  },
   showCareerChargePromo: true,
 };
+
 export default function HighSchoolersPage() {
   return <PersonaPage data={highSchoolData} />;
 }

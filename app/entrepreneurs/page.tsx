@@ -1,3 +1,6 @@
+import CircleIcon from "@/components/icons/circle";
+import CompassIcon from "@/components/icons/compass-gps";
+import NewspaperIcon from "@/components/icons/newspaper";
 import PersonaPage from "@/components/screens/personapage";
 
 const entrepreneursData = {
@@ -61,6 +64,34 @@ const entrepreneursData = {
         title: "Spot New Opportunities",
         description:
           "Understand how AI transforms industries and position your startup to win in the changing landscape.",
+      },
+    ],
+  },
+  stats: {
+    title: "Launch. Learn. Scale.",
+    subtitle:
+      "Join thousands of entrepreneurs accelerating their startups with AI.",
+    items: [
+      {
+        icon: CompassIcon,
+        value: "75+",
+        label: "assessed their AI proficiency",
+        color: "bg-blue-100 text-blue-600",
+        iconsize: "w-4 h-4",
+      },
+      {
+        icon: NewspaperIcon,
+        value: "12+",
+        label: "real world use cases",
+        color: "bg-green-100 text-green-600",
+        iconsize: "w-4 h-4",
+      },
+      {
+        icon: CircleIcon,
+        value: "9+",
+        label: "circles completed",
+        color: "bg-purple-100 text-purple-600",
+        iconsize: "w-4 h-4",
       },
     ],
   },

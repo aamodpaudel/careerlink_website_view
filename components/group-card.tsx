@@ -174,7 +174,7 @@ export default function GroupCard({
               <div className="space-y-1.5">
                 <div className="flex items-center gap-1.5">
                   <span className="text-xs font-semibold text-purple-700 uppercase tracking-wide">
-                    Personas
+                    For:
                   </span>
                 </div>
                 <div className="flex flex-wrap gap-1.5 p-2 bg-gradient-to-r from-purple-50 to-indigo-50 rounded-lg border border-purple-100">
