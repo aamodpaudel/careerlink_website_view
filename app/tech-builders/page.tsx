@@ -2,7 +2,6 @@ import CircleIcon from "@/components/icons/circle";
 import CompassIcon from "@/components/icons/compass-gps";
 import NewspaperIcon from "@/components/icons/newspaper";
 import PersonaPage from "@/components/screens/personapage";
-import { Briefcase, Target, Users } from "lucide-react";
 
 
 const techBuildersData = {

@@ -59,7 +59,7 @@ export function UseCasesSection() {
 
       {/* Use Cases Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
-        {useCases.map((useCase, index) => {
+        {useCases.map((useCase) => {
           return (
             <Card
               key={useCase.id}

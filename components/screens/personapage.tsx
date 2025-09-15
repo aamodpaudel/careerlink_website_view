@@ -10,7 +10,7 @@ export interface Solution {
 }
 
 export interface Stat {
-  icon: any; // React component
+  icon: React.ElementType; // React component
   value: string;
   label: string;
   color: string;
