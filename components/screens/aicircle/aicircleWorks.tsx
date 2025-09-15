@@ -4,17 +4,17 @@ import { BookOpen, UserCheck, Users2, Wrench } from "lucide-react";
 const steps = [
   {
     icon: BookOpen,
-    title: "Start With a Usecase",
+    title: "Start With a Use Case",
     description: "Pick a real problem you want to solve",
   },
   {
     icon: Users2,
-    title: "Choose recommended circles",
+    title: "Choose Recommended Circles",
     description: "Join a small cohort with a certified Circle Leader.",
   },
   {
     icon: Wrench,
-    title: "Learn & Build",
+    title: "Learn and Build",
     description: "Apply AI tools to ship outcomes, not just theory.",
   },
   {

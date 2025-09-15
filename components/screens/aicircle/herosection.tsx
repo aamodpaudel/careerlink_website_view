@@ -63,9 +63,6 @@ export default function HomePage() {
                   <h3 className="font-semibold text-gray-900 text-lg">
                     Current Circle
                   </h3>
-                  <Badge className="bg-pink-100 text-pink-800">
-                    In Progress
-                  </Badge>
                 </div>
 
                 <div className="space-y-4">
