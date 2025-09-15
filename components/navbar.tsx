@@ -12,21 +12,13 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { useState } from "react";
 import { COMMUNITY_URL } from "@/consts";
+import { DropdownMenuItem } from "@radix-ui/react-dropdown-menu";
 
 export default function Navbar() {
   const pathname = usePathname();
   const [careerGpsOpen, setCareerGpsOpen] = useState(false);
   const [isSheetOpen, setIsSheetOpen] = useState(false);
 
-  //  {   For  CareerGPS submenu
-  //     href: "/careergps",
-  //     label: "CareerGPS",
-  //     hasSubmenu: true,
-  //     submenu: [
-  //       { href: "/careergps/individual", label: "Individual" },
-  //       { href: "/careergps/organization", label: "Organization" },
-  //     ],
-  //   },
   const navLinks = [
     // {
     //   href: "/aihub",
@@ -34,6 +26,18 @@ export default function Navbar() {
     //   hasSubmenu: false,
     // },
     { href: "/aitraining", label: "AI Training", hasSubmenu: false },
+    {
+      href: "#",
+      label: "For Individuals",
+      hasSubmenu: true,
+      submenu: [
+        { href: "/high-schoolers", label: "High Schoolers" },
+        { href: "/business-professionals", label: "Business Professionals" },
+        { href: "/tech-builders", label: "Tech Builders" },
+        { href: "/entrepreneurs", label: "Entrepreneurs" },
+        { href: "/researchers", label: "Researchers" },
+      ],
+    },
     { href: "/organizations", label: "For Organizations", hasSubmenu: false },
     { href: "/about", label: "About Us", hasSubmenu: false },
   ];
@@ -72,21 +76,21 @@ export default function Navbar() {
                   >
                     {link.label} <ChevronDown className="ml-1 h-4 w-4" />
                   </DropdownMenuTrigger>
-                  <DropdownMenuContent align="center">
-                    {/* {link.submenu?.map((subItem) => (
+                  <DropdownMenuContent
+                    align="center"
+                    className="flex flex-col space-y-1"
+                  >
+                    {link.submenu?.map((subItem) => (
                       <DropdownMenuItem key={subItem.href} asChild>
                         <Link
                           href={subItem.href}
-                          className={`w-full px-4 py-2 transition-colors duration-200 hover:text-pink-600${
-                            pathname === subItem.href
-                              ? " text-pink-600 font-medium"
-                              : ""
-                          }`}
+                          className={`block w-full px-4 py-2 text-left transition-colors duration-200 hover:text-pink-600
+          ${pathname === subItem.href ? "text-pink-600 font-medium" : ""}`}
                         >
                           {subItem.label}
                         </Link>
                       </DropdownMenuItem>
-                    ))} */}
+                    ))}
                   </DropdownMenuContent>
                 </DropdownMenu>
               ) : (
@@ -157,7 +161,7 @@ export default function Navbar() {
 
                       {careerGpsOpen && (
                         <div className="ml-4 mt-1 flex flex-col space-y-1">
-                          {/* {link.submenu?.map((subItem) => (
+                          {link.submenu?.map((subItem) => (
                             <Link
                               key={subItem.href}
                               href={subItem.href}
@@ -175,7 +179,7 @@ export default function Navbar() {
                                 </div>
                               )}
                             </Link>
-                          ))} */}
+                          ))}
                         </div>
                       )}
                     </div>
