@@ -3,7 +3,7 @@
 
 import { Button } from "@/components/ui/button";
 import { CAREERLINK_VIDEO_URL, COMMUNITY_URL } from "@/consts";
-import { icons, Play, UsersIcon } from "lucide-react";
+import { Play, UsersIcon } from "lucide-react";
 import { motion } from "framer-motion";
 import { useRef, useState } from "react";
 import GetStarted from "./getstarted";
