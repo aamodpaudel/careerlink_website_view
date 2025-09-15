@@ -51,6 +51,7 @@ export interface PersonaPageData {
   showCareerChargePromo?: boolean;
 }
 
+
 import { Card, CardContent } from "@/components/ui/card";
 import {
   GraduationCap,
@@ -106,28 +107,30 @@ export default function PersonaPage({ data }: PersonaPageProps) {
 
   return (
     <div className="min-h-screen">
-      <section className="py-16">
+      {/* Hero Section */}
+      <section className="py-12 md:py-16 lg:py-20">
         <div className="container mx-auto px-4">
           <div className="max-w-7xl mx-auto text-center">
+            {/* Badge */}
             <div className="inline-flex items-center px-4 py-2 bg-pink-100 rounded-full text-pink-700 text-sm font-medium mb-8">
               <BadgeIcon className="w-4 h-4 mr-2" />
               {data.badge.text}
             </div>
 
-            <div className="grid grid-cols-1 xl:grid-cols-2 gap-16 xl:gap-24 items-start mb-12">
-              {/* Left Side - Quote */}
+            <div className="grid grid-cols-1 xl:grid-cols-2 gap-12 xl:gap-20 items-start mb-12">
+              {/* Left Side - Quote + Hero */}
               <div className="text-left order-2 xl:order-1 max-w-2xl mx-auto xl:mx-0">
                 <div className="relative inline-block">
-                  <Quote className="absolute -top-4 -left-4 w-8 h-8 text-pink-300" />
-                  <h1 className="text-3xl md:text-4xl xl:text-5xl font-bold text-gray-900 mb-6 text-balance">
+                  <Quote className="absolute -top-3 -left-3 w-6 h-6 text-pink-300 md:w-8 md:h-8" />
+                  <h1 className="text-3xl md:text-5xl font-bold text-gray-900 mb-6 leading-tight">
                     {data.hero.title}{" "}
                     <span className="text-pink-600">
                       {data.hero.highlightedText}
                     </span>
                   </h1>
-                  <Quote className="absolute -bottom-4 -right-4 w-8 h-8 text-pink-300 rotate-180" />
+                  <Quote className="absolute -bottom-3 -right-3 w-6 h-6 text-pink-300 rotate-180 md:w-8 md:h-8" />
                 </div>
-                <p className="text-lg text-gray-600 text-pretty">
+                <p className="text-base md:text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed">
                   {data.hero.subtitle}
                 </p>
               </div>
@@ -135,11 +138,11 @@ export default function PersonaPage({ data }: PersonaPageProps) {
               {/* Right Side - Stats */}
               {data.stats && (
                 <div className="relative order-1 xl:order-2 max-w-lg mx-auto xl:mx-0">
-                  <div className="relative bg-gray-50 rounded-3xl p-8 border border-gray-200 transition-all duration-500">
-                    <div className="absolute inset-0 bg-gradient-to-r from-pink-600/20 via-green-600/20 to-blue-600/20 rounded-3xl blur-xl -z-10" />
+                  <div className="relative bg-gray-50 rounded-3xl p-6 md:p-8 border border-gray-200 transition-all duration-500">
+                    <div className="rounded-3xl blur-xl -z-10" />
 
                     <div className="space-y-6">
-                      <div className="text-center">
+                      <div className="text-left">
                         <p className="font-semibold text-gray-900 text-lg">
                           {data.stats.title}
                         </p>
@@ -148,14 +151,14 @@ export default function PersonaPage({ data }: PersonaPageProps) {
                         </p>
                       </div>
 
-                      <div className="space-y-4">
+                      <div className="grid grid-cols-1">
                         {data.stats.items.map((stat, index) => (
                           <div
                             key={index}
-                            className="flex items-center space-x-4 p-4 bg-white/60 rounded-2xl border border-gray-200/30 transition-all duration-300 group hover:bg-white/80"
+                            className="flex items-center space-x-4 p-2 bg-white/60 rounded-2xl border border-gray-200/30 transition-all duration-300 group hover:bg-white/80"
                           >
                             <div
-                              className={`w-10 h-10 flex items-center justify-center rounded-2xl ${stat.color} group-hover:scale-110 transition-transform duration-300`}
+                              className={`w-8 h-8 flex items-center justify-center rounded-2xl ${stat.color} group-hover:scale-110 transition-transform duration-300`}
                             >
                               <stat.icon className={stat.iconsize} />
                             </div>
@@ -180,7 +183,7 @@ export default function PersonaPage({ data }: PersonaPageProps) {
       </section>
 
       {/* Main Content */}
-      <section className="py-20">
+      <section className="py-12 md:py-16 lg:py-20">
         <div className="container mx-auto px-4 max-w-7xl">
           <div className="grid lg:grid-cols-2 gap-16 items-start">
             {/* Left Side - Challenges */}
@@ -195,17 +198,19 @@ export default function PersonaPage({ data }: PersonaPageProps) {
                 />
               </div>
               <div className="text-center lg:text-left">
-                <h2 className="text-4xl font-bold text-gray-900 mb-4">
+                <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4 leading-tight">
                   <span className="text-pink-600">
                     {data.challenges.highlightedText}{" "}
                   </span>
                   {data.challenges.title}
                 </h2>
-                <p className="text-gray-600">{data.challenges.subtitle}</p>
+                <p className="text-gray-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                  {data.challenges.subtitle}
+                </p>
               </div>
 
               <Card className="bg-white border border-pink-200 shadow-sm">
-                <CardContent className="p-8">
+                <CardContent className="p-6 md:p-8">
                   <div className="space-y-6">
                     {data.challenges.items.map((challenge, index) => (
                       <div
@@ -228,13 +233,15 @@ export default function PersonaPage({ data }: PersonaPageProps) {
             {/* Right Side - Solutions */}
             <div className="space-y-8">
               <div className="text-center lg:text-left">
-                <h2 className="text-4xl font-bold text-gray-900 mb-4">
+                <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4 leading-tight">
                   <span className="text-pink-600">
                     {data.solutions.highlightedText}{" "}
                   </span>
                   {data.solutions.title}
                 </h2>
-                <p className="text-gray-600">{data.solutions.subtitle}</p>
+                <p className="text-gray-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                  {data.solutions.subtitle}
+                </p>
               </div>
 
               <div className="space-y-6">
@@ -247,12 +254,12 @@ export default function PersonaPage({ data }: PersonaPageProps) {
                       key={index}
                       className="bg-white border border-pink-200 shadow-sm hover:shadow-md transition-shadow"
                     >
-                      <CardContent className="p-8">
+                      <CardContent className="p-6 md:p-8">
                         <div className="flex items-center space-x-4 mb-4">
                           <div className="w-12 h-12 bg-pink-100 rounded-lg flex items-center justify-center">
                             <SolutionIcon className="h-6 w-6 text-pink-600" />
                           </div>
-                          <h3 className="text-xl font-bold text-gray-900">
+                          <h3 className="text-lg md:text-xl font-bold text-gray-900">
                             {solution.title}
                           </h3>
                         </div>
