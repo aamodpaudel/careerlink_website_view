@@ -1,4 +1,4 @@
-import { ArrowRight, BookOpen, Briefcase, Zap } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import Link from "next/link";
@@ -11,10 +11,6 @@ const useCases = [
     description:
       "Enhance your coding skills and productivity with AI-driven code suggestions, debugging assistance, and automated testing.",
     category: "Science, Technology & Engineering",
-    icon: Zap,
-    gradient: "from-pink-500 to-pink-500",
-    bgColor: "bg-pink-50",
-    iconColor: "text-pink-600",
     circleURL:
       "https://gps.careerlink.ai/circle/building-full-stack-web-applications-with-windsurf-ide-python-and-reactjs-5051450559",
     useCaseURL:
@@ -26,10 +22,6 @@ const useCases = [
     description:
       "Master the art of prompting AI for better responses, including techniques for clarity, context, and specificity.",
     category: "Education & Training",
-    icon: BookOpen,
-    gradient: "from-blue-500 to-cyan-500",
-    bgColor: "bg-blue-50",
-    iconColor: "text-blue-600",
     circleURL:
       "https://gps.careerlink.ai/circle/prompt-engineering-everyday-ai-skills-for-the-modern-workplace-1d3a0f5092",
     useCaseURL:
@@ -41,10 +33,6 @@ const useCases = [
     description:
       "Harness the power of AI agents to automate tasks, streamline workflows, and enhance productivity across your organization.",
     category: "Business, Finance & Management",
-    icon: Briefcase,
-    gradient: "from-emerald-500 to-teal-500",
-    bgColor: "bg-emerald-50",
-    iconColor: "text-emerald-600",
     circleURL:
       "https://gps.careerlink.ai/circle/mastering-python-for-intelligent-automation-acdb65cf45",
     useCaseURL:
@@ -71,69 +59,58 @@ export function UseCasesSection() {
 
       {/* Use Cases Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
-        {useCases.map((useCase) => {
-          const IconComponent = useCase.icon;
-          const buttonColor =
-            useCase.id === "research"
-              ? "bg-blue-600 hover:bg-blue-700"
-              : useCase.id === "business"
-              ? "bg-emerald-600 hover:bg-emerald-700"
-              : "bg-pink-600 hover:bg-pink-700";
-
+        {useCases.map((useCase, index) => {
           return (
             <Card
               key={useCase.id}
-              className="group relative overflow-hidden border border-gray-100 shadow-lg hover:shadow-2xl hover:border-gray-200 transition-all duration-500"
+              className="group relative overflow-hidden border border-gray-200 shadow-sm hover:shadow-md hover:border-pink-200 transition-all duration-300 flex flex-col h-full"
             >
-              <CardContent className="p-0">
-                {/* Icon Header */}
-                <div className={`${useCase.bgColor} p-6 relative`}>
-                  <div className="flex items-center justify-between">
-                    <div
-                      className={`p-3 rounded-2xl bg-white shadow-lg ${useCase.iconColor}`}
-                    >
-                      <IconComponent className="w-7 h-7" />
-                    </div>
-                    <div className="text-sm font-semibold text-gray-700 bg-white/90 px-3 py-1.5 rounded-full shadow-sm">
-                      {useCase.category}
-                    </div>
+              <CardContent className="p-6 flex flex-col h-full">
+                {/* Content */}
+                <div className="flex-1 space-y-4">
+                  <h3 className="text-xl font-bold text-gray-900 text-balance leading-tight">
+                    {useCase.title}
+                  </h3>
+                  <p className="text-gray-600 text-pretty leading-relaxed">
+                    {useCase.description}
+                  </p>
+                </div>
+
+                <div className="mt-6 pt-4 border-t border-gray-100">
+                  <div className="flex items-center justify-between mb-4">
+                    <span className="text-xs font-medium text-gray-500 uppercase tracking-wide">
+                      Professional Field
+                    </span>
+                    <div className="h-px bg-gradient-to-r from-pink-200 to-transparent flex-1 ml-3"></div>
+                  </div>
+                  <div className="text-sm font-medium text-pink-600 mb-4">
+                    {useCase.category}
                   </div>
                 </div>
 
-                {/* Content */}
-                <div className="p-6">
-                  <h3 className="text-xl lg:text-xl font-bold text-gray-900 mb-3 text-balance">
-                    {useCase.title}
-                  </h3>
-                  <p className="text-gray-600 mb-6 text-pretty leading-relaxed">
-                    {useCase.description}
-                  </p>
+                <div className="flex flex-col gap-3">
+                  <Button
+                    variant="outline"
+                    size="lg"
+                    className="group/btn hover:bg-gray-50 bg-transparent border-gray-200 text-gray-700 hover:text-gray-900"
+                    asChild
+                  >
+                    <Link href={useCase.useCaseURL}>
+                      View Use Case
+                      <ArrowRight className="w-5 h-5 ml-2 transition-transform group-hover/btn:translate-x-1" />
+                    </Link>
+                  </Button>
 
-                  {/* Action Buttons */}
-                  <div className="flex flex-col gap-3">
-                    <Button
-                      variant="outline"
-                      size="lg"
-                      className="group/btn hover:bg-gray-50 bg-transparent"
-                      asChild
-                    >
-                      <Link href={useCase.useCaseURL}>
-                        View Use Case
-                        <ArrowRight className="w-5 h-5 ml-2 transition-transform group-hover/btn:translate-x-1" />
-                      </Link>
-                    </Button>
-
-                    <Button
-                      size="lg"
-                      className={`${buttonColor} text-white  transition-all duration-300`}
-                      asChild
-                    >
-                      <Link href={useCase.circleURL}>
-                        Join Circle
-                        <ArrowRight className="w-5 h-5 ml-2" />
-                      </Link>
-                    </Button>
-                  </div>
+                  <Button
+                    size="lg"
+                    className="bg-pink-600 hover:bg-pink-700 text-white transition-all duration-300"
+                    asChild
+                  >
+                    <Link href={useCase.circleURL}>
+                      View Circles
+                      <ArrowRight className="w-5 h-5 ml-2" />
+                    </Link>
+                  </Button>
                 </div>
               </CardContent>
             </Card>
@@ -151,7 +128,7 @@ export function UseCasesSection() {
           <Button
             variant="outline"
             size="lg"
-            className="group bg-transparent px-8 py-3"
+            className="group bg-transparent px-8 py-3 border-gray-200 text-gray-700 hover:bg-gray-50 hover:text-gray-900"
           >
             Browse All Use Cases
             <ArrowRight className="w-5 h-5 ml-2 transition-transform group-hover:translate-x-1" />
