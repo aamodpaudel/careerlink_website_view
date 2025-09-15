@@ -1,4 +1,3 @@
-// types/personaPage.ts
 export interface Challenge {
   title: string;
   description: string;
@@ -8,6 +7,14 @@ export interface Solution {
   icon: string; // Icon name from lucide-react
   title: string;
   description: string;
+}
+
+export interface Stat {
+  icon: any; // React component
+  value: string;
+  label: string;
+  color: string;
+  iconsize: string;
 }
 
 export interface PersonaPageData {
@@ -36,10 +43,14 @@ export interface PersonaPageData {
     subtitle: string;
     items: Solution[];
   };
+  stats?: {
+    title: string;
+    subtitle: string;
+    items: Stat[];
+  };
   showCareerChargePromo?: boolean;
 }
 
-// components/PersonaPage.tsx
 import { Card, CardContent } from "@/components/ui/card";
 import {
   GraduationCap,
@@ -97,24 +108,73 @@ export default function PersonaPage({ data }: PersonaPageProps) {
     <div className="min-h-screen">
       <section className="py-16">
         <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto text-center">
+          <div className="max-w-7xl mx-auto text-center">
             <div className="inline-flex items-center px-4 py-2 bg-pink-100 rounded-full text-pink-700 text-sm font-medium mb-8">
               <BadgeIcon className="w-4 h-4 mr-2" />
               {data.badge.text}
             </div>
-            <div className="relative inline-block">
-              <Quote className="absolute -top-4 -left-4 w-8 h-8 text-pink-300" />
-              <h1 className="text-4xl md:text-6xl font-bold text-gray-900 mb-8 text-balance">
-                {data.hero.title}{" "}
-                <span className="text-pink-600">
-                  {data.hero.highlightedText}
-                </span>
-              </h1>
-              <Quote className="absolute -bottom-4 -right-4 w-8 h-8 text-pink-300 rotate-180" />
+
+            <div className="grid grid-cols-1 xl:grid-cols-2 gap-16 xl:gap-24 items-start mb-12">
+              {/* Left Side - Quote */}
+              <div className="text-left order-2 xl:order-1 max-w-2xl mx-auto xl:mx-0">
+                <div className="relative inline-block">
+                  <Quote className="absolute -top-4 -left-4 w-8 h-8 text-pink-300" />
+                  <h1 className="text-3xl md:text-4xl xl:text-5xl font-bold text-gray-900 mb-6 text-balance">
+                    {data.hero.title}{" "}
+                    <span className="text-pink-600">
+                      {data.hero.highlightedText}
+                    </span>
+                  </h1>
+                  <Quote className="absolute -bottom-4 -right-4 w-8 h-8 text-pink-300 rotate-180" />
+                </div>
+                <p className="text-lg text-gray-600 text-pretty">
+                  {data.hero.subtitle}
+                </p>
+              </div>
+
+              {/* Right Side - Stats */}
+              {data.stats && (
+                <div className="relative order-1 xl:order-2 max-w-lg mx-auto xl:mx-0">
+                  <div className="relative bg-gray-50 rounded-3xl p-8 border border-gray-200 transition-all duration-500">
+                    <div className="absolute inset-0 bg-gradient-to-r from-pink-600/20 via-green-600/20 to-blue-600/20 rounded-3xl blur-xl -z-10" />
+
+                    <div className="space-y-6">
+                      <div className="text-center">
+                        <p className="font-semibold text-gray-900 text-lg">
+                          {data.stats.title}
+                        </p>
+                        <p className="text-sm text-gray-600">
+                          {data.stats.subtitle}
+                        </p>
+                      </div>
+
+                      <div className="space-y-4">
+                        {data.stats.items.map((stat, index) => (
+                          <div
+                            key={index}
+                            className="flex items-center space-x-4 p-4 bg-white/60 rounded-2xl border border-gray-200/30 transition-all duration-300 group hover:bg-white/80"
+                          >
+                            <div
+                              className={`w-10 h-10 flex items-center justify-center rounded-2xl ${stat.color} group-hover:scale-110 transition-transform duration-300`}
+                            >
+                              <stat.icon className={stat.iconsize} />
+                            </div>
+                            <div className="flex-1 text-left">
+                              <p className="text-lg font-bold text-gray-900">
+                                {stat.value}
+                              </p>
+                              <p className="text-sm font-medium text-gray-600">
+                                {stat.label}
+                              </p>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
             </div>
-            <p className="text-xl text-gray-600 mb-12 max-w-2xl mx-auto text-pretty">
-              {data.hero.subtitle}
-            </p>
           </div>
         </div>
       </section>
@@ -127,7 +187,7 @@ export default function PersonaPage({ data }: PersonaPageProps) {
             <div className="space-y-8">
               <div className="relative">
                 <Image
-                  src={data.image.src}
+                  src={data.image.src || "/placeholder.svg"}
                   alt={data.image.alt}
                   width={600}
                   height={400}

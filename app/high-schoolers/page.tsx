@@ -1,4 +1,6 @@
 import PersonaPage from "@/components/screens/personapage";
+import { GraduationCap, Target, Users } from "lucide-react";
+
 const highSchoolData = {
   badge: {
     icon: "graduation-cap",
@@ -63,8 +65,36 @@ const highSchoolData = {
       },
     ],
   },
+  stats: {
+    title: "Learn. Apply. Grow.",
+    subtitle: "Join thousands of students advancing their future with AI.",
+    items: [
+      {
+        icon: GraduationCap,
+        value: "150+",
+        label: "assessed their AI proficiency",
+        color: "bg-blue-100 text-blue-600",
+        iconsize: "w-4 h-4",
+      },
+      {
+        icon: Target,
+        value: "25+",
+        label: "real world use cases",
+        color: "bg-green-100 text-green-600",
+        iconsize: "w-4 h-4",
+      },
+      {
+        icon: Users,
+        value: "150+",
+        label: "circles completed",
+        color: "bg-purple-100 text-purple-600",
+        iconsize: "w-4 h-4",
+      },
+    ],
+  },
   showCareerChargePromo: true,
 };
+
 export default function HighSchoolersPage() {
   return <PersonaPage data={highSchoolData} />;
 }
