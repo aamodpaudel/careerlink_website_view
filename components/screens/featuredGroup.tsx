@@ -74,7 +74,7 @@ export default function FeaturedGroups({
   }, [domain_type, group_type, search]);
 
   return (
-    <div className="min-h-screen pt-12">
+    <div className="min-h-screen">
       <section className="py-16">
         <div className="container mx-auto px-4">
           {show_title && (
