@@ -116,7 +116,7 @@ export default function PersonaPage({ data }: PersonaPageProps) {
               {data.badge.text}
             </div>
 
-            <div className="grid grid-cols-1 xl:grid-cols-2 gap-12 xl:gap-20 items-start mb-12">
+            <div className="grid grid-cols-1 xl:grid-cols-2 gap-12 xl:gap-20 items-start md:mb-12">
               {/* Left Side - Quote + Hero */}
               <div className="text-left order-2 xl:order-1 max-w-2xl mx-auto xl:mx-0">
                 <div className="relative inline-block">
@@ -180,10 +180,10 @@ export default function PersonaPage({ data }: PersonaPageProps) {
       </section>
 
       {/* Main Content */}
-      <section className="py-12 md:py-16 lg:py-20">
+      <section className="md:py-16 lg:py-20">
         <div className="container mx-auto px-4 max-w-7xl">
           <div className="grid lg:grid-cols-2 gap-16 items-start">
-            {/* Left Side - Challenges */}
+            {/* Left Side - Challenges */}  
             <div className="space-y-8">
               <div className="relative">
                 <Image
