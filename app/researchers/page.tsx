@@ -2,6 +2,36 @@ import CircleIcon from "@/components/icons/circle";
 import CompassIcon from "@/components/icons/compass-gps";
 import NewspaperIcon from "@/components/icons/newspaper";
 import PersonaPage from "@/components/screens/personapage";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Academic Researchers - Careerlink | AI Research Assistant",
+  description: "Accelerate your research with AI-powered tools. Streamline literature reviews, writing, and data analysis for breakthrough discoveries with Careerlink.",
+  keywords: ["Careerlink", "Academic Research", "AI Research", "Literature Review", "Data Analysis", "Academic AI", "AI Community", "AI Hub", "AI Circle", "TSC"],
+  openGraph: {
+    title: "Academic Researchers - Careerlink | AI Research Assistant",
+    description: "Accelerate your research with AI-powered tools. Streamline literature reviews, writing, and data analysis for breakthrough discoveries with Careerlink.",
+    url: "https://careerlink.ai/researchers",
+    type: "website",
+    images: [
+      {
+        url: "https://starleaders-dev.s3.amazonaws.com/media/group_cover_images/careerlink-banner_r4cW46Q.png",
+        width: 1200,
+        height: 630,
+        alt: "Careerlink for Academic Researchers"
+      }
+    ]
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Academic Researchers - Careerlink | AI Research Assistant",
+    description: "Accelerate your research with AI-powered tools. Streamline literature reviews, writing, and data analysis for breakthrough discoveries with Careerlink.",
+    images: ["https://starleaders-dev.s3.amazonaws.com/media/group_cover_images/careerlink-banner_r4cW46Q.png"]
+  },
+  alternates: {
+    canonical: "https://careerlink.ai/researchers"
+  }
+};
 
 const researchersData = {
   badge: {

@@ -2,6 +2,36 @@ import CircleIcon from "@/components/icons/circle";
 import CompassIcon from "@/components/icons/compass-gps";
 import NewspaperIcon from "@/components/icons/newspaper";
 import PersonaPage from "@/components/screens/personapage";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "High School Students - Careerlink | College & Career Planning",
+  description: "Navigate college applications and career planning with AI-powered guidance tailored for high school students. Start your career journey with Careerlink.",
+  keywords: ["Careerlink", "High School", "College Planning", "Career Planning", "AI Guidance", "Students", "AI Community", "AI Hub", "AI Circle", "TSC"],
+  openGraph: {
+    title: "High School Students - Careerlink | College & Career Planning",
+    description: "Navigate college applications and career planning with AI-powered guidance tailored for high school students. Start your career journey with Careerlink.",
+    url: "https://careerlink.ai/high-schoolers",
+    type: "website",
+    images: [
+      {
+        url: "https://starleaders-dev.s3.amazonaws.com/media/group_cover_images/careerlink-banner_r4cW46Q.png",
+        width: 1200,
+        height: 630,
+        alt: "Careerlink for High School Students"
+      }
+    ]
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "High School Students - Careerlink | College & Career Planning",
+    description: "Navigate college applications and career planning with AI-powered guidance tailored for high school students. Start your career journey with Careerlink.",
+    images: ["https://starleaders-dev.s3.amazonaws.com/media/group_cover_images/careerlink-banner_r4cW46Q.png"]
+  },
+  alternates: {
+    canonical: "https://careerlink.ai/high-schoolers"
+  }
+};
 
 const highSchoolData = {
   badge: {

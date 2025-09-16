@@ -2,6 +2,36 @@ import CircleIcon from "@/components/icons/circle";
 import CompassIcon from "@/components/icons/compass-gps";
 import NewspaperIcon from "@/components/icons/newspaper";
 import PersonaPage from "@/components/screens/personapage";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Business Professionals - Careerlink | AI for Workplace Efficiency",
+  description: "Transform your workday with AI-powered tools. Automate tasks, extract insights, and streamline processes for maximum productivity with Careerlink.",
+  keywords: ["Careerlink", "Business Professionals", "AI Tools", "Workplace Efficiency", "AI Automation", "Business AI", "AI Community", "AI Hub", "AI Circle", "TSC"],
+  openGraph: {
+    title: "Business Professionals - Careerlink | AI for Workplace Efficiency",
+    description: "Transform your workday with AI-powered tools. Automate tasks, extract insights, and streamline processes for maximum productivity with Careerlink.",
+    url: "https://careerlink.ai/business-professionals",
+    type: "website",
+    images: [
+      {
+        url: "https://starleaders-dev.s3.amazonaws.com/media/group_cover_images/careerlink-banner_r4cW46Q.png",
+        width: 1200,
+        height: 630,
+        alt: "Careerlink for Business Professionals"
+      }
+    ]
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Business Professionals - Careerlink | AI for Workplace Efficiency",
+    description: "Transform your workday with AI-powered tools. Automate tasks, extract insights, and streamline processes for maximum productivity with Careerlink.",
+    images: ["https://starleaders-dev.s3.amazonaws.com/media/group_cover_images/careerlink-banner_r4cW46Q.png"]
+  },
+  alternates: {
+    canonical: "https://careerlink.ai/business-professionals"
+  }
+};
 
 const businessProfessionalsData = {
   badge: {

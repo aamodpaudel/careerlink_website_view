@@ -1,4 +1,12 @@
 import Link from "next/link";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Terms of Service - Careerlink AI",
+  description: "Read the terms of service for Careerlink AI, your trusted platform for AI careers, jobs, and training.",
+  keywords: ["Careerlink", "AI", "Jobs", "Career", "AI Training", "AI Careers", "AI Community", "AI Hub", "AI Circle", "TSC", "Terms of Service"],
+  alternates: { canonical: "https://careerlink.ai/terms" }
+};
 
 export default function TermsPage() {
   return (
