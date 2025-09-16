@@ -11,14 +11,25 @@ const manRope = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "Careerlink - Learn essential AI skills to build your career with clarity and confidence",
-  description: "Connect with the community, tools, and support you need for a better way to build your career. If the traditional path doesn't fit who you are, it's time to meet your people.",
+  title: "Careerlink - Future-proof your Career with AI",
+  description:
+    "Learn in Circles. Build practical solutions. Apply AI for everyday tasks. Join the next generation of AI-powered professionals.",
   keywords: [
-    "Careerlink", "AI", "Jobs", "Career", "AI Training", "AI Careers", "AI Community", "AI Hub", "AI Summer Camp", "AI Resources"
+    "Careerlink",
+    "AI",
+    "Jobs",
+    "Career",
+    "AI Training",
+    "AI Careers",
+    "AI Community",
+    "AI Hub",
+    "AI Summer Camp",
+    "AI Resources",
   ],
   openGraph: {
-    title: "Careerlink - Learn essential AI skills to build your career with clarity and confidence",
-    description: "Connect with the community, tools, and support you need for a better way to build your career. If the traditional path doesn't fit who you are, it's time to meet your people.",
+    title: "Careerlink - Future-proof your Career with AI",
+    description:
+      "Learn in Circles. Build practical solutions. Apply AI for everyday tasks. Join the next generation of AI-powered professionals.",
     url: "https://careerlink.ai/",
     type: "website",
     images: [
@@ -26,37 +37,41 @@ export const metadata: Metadata = {
         url: "https://starleaders-dev.s3.amazonaws.com/media/group_cover_images/careerlink-banner_r4cW46Q.png",
         width: 1200,
         height: 630,
-        alt: "Careerlink banner"
-      }
+        alt: "Careerlink banner",
+      },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Careerlink - Learn essential AI skills to build your career with clarity and confidence",
-    description: "Connect with the community, tools, and support you need for a better way to build your career. If the traditional path doesn't fit who you are, it's time to meet your people.",
-    images: ["https://starleaders-dev.s3.amazonaws.com/media/group_cover_images/careerlink-banner_r4cW46Q.png"],
-    site: "@careerlinkai"
+    title: "Careerlink - Future-proof your Career with AI",
+    description:
+      "Learn in Circles. Build practical solutions. Apply AI for everyday tasks. Join the next generation of AI-powered professionals.",
+    images: [
+      "https://starleaders-dev.s3.amazonaws.com/media/group_cover_images/careerlink-banner_r4cW46Q.png",
+    ],
+    site: "@careerlinkai",
   },
   icons: {
     icon: "images/favicon.ico",
   },
   alternates: {
-    canonical: "https://careerlink.ai/"
+    canonical: "https://careerlink.ai/",
   },
   other: {
-    "structuredData": JSON.stringify({
+    structuredData: JSON.stringify({
       "@context": "https://schema.org",
       "@type": "Organization",
-      "name": "Careerlink",
-      "url": "https://careerlink.ai/",
-      "logo": "https://starleaders-dev.s3.amazonaws.com/media/group_cover_images/careerlink-banner_r4cW46Q.png",
-      "sameAs": [
+      name: "Careerlink",
+      url: "https://careerlink.ai/",
+      logo: "https://starleaders-dev.s3.amazonaws.com/media/group_cover_images/careerlink-banner_r4cW46Q.png",
+      sameAs: [
         "https://www.instagram.com/careerlink_ai/",
-        "https://www.linkedin.com/in/careerlink-ai-868322356/"
+        "https://www.linkedin.com/in/careerlink-ai-868322356/",
       ],
-      "description": "Connect with the community, tools, and support you need for a better way to build your career. If the traditional path doesn't fit who you are, it's time to meet your people."
-    })
-  }
+      description:
+        "Learn in Circles. Build practical solutions. Apply AI for everyday tasks. Join the next generation of AI-powered professionals.",
+    }),
+  },
 };
 
 export default function RootLayout({
