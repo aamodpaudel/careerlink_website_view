@@ -10,7 +10,7 @@ const techBuildersData = {
     text: "For Tech Builders",
   },
   hero: {
-    title: "AI: Your",
+    title: "Your",
     highlightedText: "Co-pilot to Build, Develop & Design Products Faster",
     subtitle:
       "Supercharge your development workflow with AI tools that accelerate coding, debugging, and product innovation in the modern tech landscape.",

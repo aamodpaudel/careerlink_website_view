@@ -57,7 +57,6 @@ import {
   GraduationCap,
   Target,
   Lightbulb,
-  Quote,
   Users,
   Briefcase,
   TrendingUp,
@@ -121,16 +120,14 @@ export default function PersonaPage({ data }: PersonaPageProps) {
               {/* Left Side - Quote + Hero */}
               <div className="text-left order-2 xl:order-1 max-w-2xl mx-auto xl:mx-0">
                 <div className="relative inline-block">
-                  <Quote className="absolute -top-3 -left-3 w-6 h-6 text-pink-300 md:w-8 md:h-8" />
-                  <h1 className="text-3xl md:text-5xl font-bold text-gray-900 mb-6 leading-tight">
+                  <h1 className="text-5xl lg:text-6xl font-bold text-gray-900 leading-tight text-balance mb-8">
                     {data.hero.title}{" "}
                     <span className="text-pink-600">
                       {data.hero.highlightedText}
                     </span>
                   </h1>
-                  <Quote className="absolute -bottom-3 -right-3 w-6 h-6 text-pink-300 rotate-180 md:w-8 md:h-8" />
                 </div>
-                <p className="text-base md:text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed">
+                <p className="text-xl text-gray-600 leading-relaxed">
                   {data.hero.subtitle}
                 </p>
               </div>
