@@ -174,11 +174,6 @@ export default function Navbar() {
                               }`}
                             >
                               {subItem.label}
-                              {pathname === subItem.href && (
-                                <div className="ml-auto">
-                                  <div className="h-2 w-2 rounded-full bg-pink-600" />
-                                </div>
-                              )}
                             </Link>
                           ))}
                         </div>
@@ -197,11 +192,6 @@ export default function Navbar() {
                       }`}
                     >
                       {link.label}
-                      {pathname === link.href && (
-                        <div className="ml-auto">
-                          <div className="h-2 w-2 rounded-full bg-pink-600" />
-                        </div>
-                      )}
                     </Link>
                   )
                 )}

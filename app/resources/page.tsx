@@ -2,10 +2,6 @@ import CareerChargePromo from "@/components/screens/careerChargePromo";
 import Herosection from "@/components/screens/resources/Herosection";
 import React from "react";
 
-import CareerChargePromo from "@/components/screens/careerChargePromo";
-import Herosection from "@/components/screens/resources/Herosection";
-import React from "react";
-
 export const metadata = {
   title: "Resources - Careerlink AI",
   description: "Access AI resources, guides, and tools to advance your career with Careerlink.",
