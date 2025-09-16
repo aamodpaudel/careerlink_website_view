@@ -1,0 +1,28 @@
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://careerlink.ai/sitemap.xml
+
+# Block indexing of admin/private areas (if any)
+Disallow: /api/
+Disallow: /admin/
+Disallow: /_next/
+
+# Allow all other content
+Allow: /
+Allow: /about
+Allow: /aihub
+Allow: /jobs
+Allow: /careergps
+Allow: /high-schoolers
+Allow: /business-professionals
+Allow: /entrepreneurs
+Allow: /tech-builders
+Allow: /researchers
+Allow: /organizations
+Allow: /events
+Allow: /resources
+Allow: /privacy
+Allow: /terms
+Allow: /careeragents

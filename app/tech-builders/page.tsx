@@ -2,7 +2,36 @@ import CircleIcon from "@/components/icons/circle";
 import CompassIcon from "@/components/icons/compass-gps";
 import NewspaperIcon from "@/components/icons/newspaper";
 import PersonaPage from "@/components/screens/personapage";
+import type { Metadata } from "next";
 
+export const metadata: Metadata = {
+  title: "Tech Builders - Careerlink | AI Co-pilot for Development",
+  description: "Accelerate your development process with AI-powered tools. Build, develop, and design products faster with your AI co-pilot on Careerlink.",
+  keywords: ["Careerlink", "Tech Builders", "AI Development", "Code Generation", "AI Co-pilot", "Software Development", "AI Community", "AI Hub", "AI Circle", "TSC"],
+  openGraph: {
+    title: "Tech Builders - Careerlink | AI Co-pilot for Development",
+    description: "Accelerate your development process with AI-powered tools. Build, develop, and design products faster with your AI co-pilot on Careerlink.",
+    url: "https://careerlink.ai/tech-builders",
+    type: "website",
+    images: [
+      {
+        url: "https://starleaders-dev.s3.amazonaws.com/media/group_cover_images/careerlink-banner_r4cW46Q.png",
+        width: 1200,
+        height: 630,
+        alt: "Careerlink for Tech Builders"
+      }
+    ]
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Tech Builders - Careerlink | AI Co-pilot for Development",
+    description: "Accelerate your development process with AI-powered tools. Build, develop, and design products faster with your AI co-pilot on Careerlink.",
+    images: ["https://starleaders-dev.s3.amazonaws.com/media/group_cover_images/careerlink-banner_r4cW46Q.png"]
+  },
+  alternates: {
+    canonical: "https://careerlink.ai/tech-builders"
+  }
+};
 
 const techBuildersData = {
   badge: {
@@ -10,7 +39,7 @@ const techBuildersData = {
     text: "For Tech Builders",
   },
   hero: {
-    title: "AI: Your",
+    title: "Your",
     highlightedText: "Co-pilot to Build, Develop & Design Products Faster",
     subtitle:
       "Supercharge your development workflow with AI tools that accelerate coding, debugging, and product innovation in the modern tech landscape.",

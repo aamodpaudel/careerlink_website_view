@@ -26,6 +26,36 @@ import {
   Navigation,
 } from "lucide-react";
 import Link from "next/link";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Career GPS - Careerlink | AI-Powered Career Navigation",
+  description: "Navigate your career with AI-powered guidance. Get personalized career recommendations and build your path to success with Careerlink Career GPS.",
+  keywords: ["Careerlink", "Career GPS", "AI Career Navigation", "Career Guidance", "AI Careers", "AI Community", "AI Hub", "AI Circle", "TSC"],
+  openGraph: {
+    title: "Career GPS - Careerlink | AI-Powered Career Navigation",
+    description: "Navigate your career with AI-powered guidance. Get personalized career recommendations and build your path to success with Careerlink Career GPS.",
+    url: "https://careerlink.ai/careergps",
+    type: "website",
+    images: [
+      {
+        url: "https://starleaders-dev.s3.amazonaws.com/media/group_cover_images/careerlink-banner_r4cW46Q.png",
+        width: 1200,
+        height: 630,
+        alt: "Careerlink Career GPS Platform"
+      }
+    ]
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Career GPS - Careerlink | AI-Powered Career Navigation",
+    description: "Navigate your career with AI-powered guidance. Get personalized career recommendations and build your path to success with Careerlink Career GPS.",
+    images: ["https://starleaders-dev.s3.amazonaws.com/media/group_cover_images/careerlink-banner_r4cW46Q.png"]
+  },
+  alternates: {
+    canonical: "https://careerlink.ai/careergps"
+  }
+};
 
 export default function HomePage() {
   const careerGPSTypes = [

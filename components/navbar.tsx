@@ -165,6 +165,7 @@ export default function Navbar() {
                             <Link
                               key={subItem.href}
                               href={subItem.href}
+                              onClick={handleNavigationClick}
                               className={`rounded-lg px-4 py-2 text-lg transition-all duration-200
                               ${
                                 pathname === subItem.href

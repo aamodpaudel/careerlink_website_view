@@ -8,6 +8,37 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { COMMUNITY_URL } from "@/consts";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Use Cases - Careerlink | AI Applications & Examples",
+  description: "Explore real-world AI use cases and applications. Discover how AI transforms careers and industries with practical examples on Careerlink.",
+  keywords: ["Careerlink", "AI Use Cases", "AI Applications", "AI Examples", "Real-world AI", "AI Solutions", "AI Community", "AI Hub", "AI Circle", "TSC"],
+  openGraph: {
+    title: "Use Cases - Careerlink | AI Applications & Examples",
+    description: "Explore real-world AI use cases and applications. Discover how AI transforms careers and industries with practical examples on Careerlink.",
+    url: "https://careerlink.ai/usecase",
+    type: "website",
+    images: [
+      {
+        url: "https://starleaders-dev.s3.amazonaws.com/media/group_cover_images/careerlink-banner_r4cW46Q.png",
+        width: 1200,
+        height: 630,
+        alt: "Careerlink AI Use Cases"
+      }
+    ]
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Use Cases - Careerlink | AI Applications & Examples",
+    description: "Explore real-world AI use cases and applications. Discover how AI transforms careers and industries with practical examples on Careerlink.",
+    images: ["https://starleaders-dev.s3.amazonaws.com/media/group_cover_images/careerlink-banner_r4cW46Q.png"]
+  },
+  alternates: {
+    canonical: "https://careerlink.ai/usecase"
+  }
+};
+
 import {
   ArrowRight,
   Zap,

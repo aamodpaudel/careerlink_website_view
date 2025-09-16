@@ -30,10 +30,45 @@ const pageData = {
       href: CAREER_GPS_URL,
       className:
         "inline-flex items-center px-6 py-3 text-base font-medium text-white bg-emerald-600 hover:bg-emerald-700 rounded-lg shadow-md transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-pink-500 focus:ring-offset-2",
+    import Head from "next/head";
     },
     description:
       "Discover your AI career path with intelligent agents that provide personalized guidance, skill assessments, and career roadmaps tailored to your goals.",
     cards: [
+          <Head>
+            <title>AI Hub - Careerlink | AI Jobs, Training & Community</title>
+            <meta name="description" content="Explore AI jobs, training, and community resources at Careerlink AI Hub." />
+            <meta name="keywords" content="Careerlink, AI Hub, AI Jobs, AI Training, AI Community, AI Careers" />
+            <meta property="og:title" content="AI Hub - Careerlink | AI Jobs, Training & Community" />
+            <meta property="og:description" content="Explore AI jobs, training, and community resources at Careerlink AI Hub." />
+            <meta property="og:image" content="https://starleaders-dev.s3.amazonaws.com/media/group_cover_images/careerlink-banner_r4cW46Q.png" />
+            <meta property="og:url" content="https://careerlink.ai/aihub" />
+            <meta property="og:type" content="website" />
+            <meta name="twitter:card" content="summary_large_image" />
+            <meta name="twitter:title" content="AI Hub - Careerlink | AI Jobs, Training & Community" />
+            <meta name="twitter:description" content="Explore AI jobs, training, and community resources at Careerlink AI Hub." />
+            <meta name="twitter:image" content="https://starleaders-dev.s3.amazonaws.com/media/group_cover_images/careerlink-banner_r4cW46Q.png" />
+            <link rel="canonical" href="https://careerlink.ai/aihub" />
+            {/* Structured Data: Organization */}
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Organization",
+              "name": "Careerlink",
+              "url": "https://careerlink.ai/",
+              "logo": "https://starleaders-dev.s3.amazonaws.com/media/group_cover_images/careerlink-banner_r4cW46Q.png",
+              "sameAs": [
+                "https://www.instagram.com/careerlink_ai/",
+                "https://www.linkedin.com/in/careerlink-ai-868322356/"
+              ],
+              "description": "Explore AI jobs, training, and community resources at Careerlink AI Hub."
+            }) }} />
+          </Head>
+        export const metadata = {
+          title: "AI Hub - Careerlink | AI Jobs, Training & Community",
+          description: "Explore AI jobs, training, and community resources at Careerlink AI Hub.",
+          keywords: ["Careerlink", "AI", "Jobs", "Career", "AI Training", "AI Careers", "AI Community", "AI Hub", "AI Circle", "TSC", "AI Practitioners"],
+          alternates: { canonical: "https://careerlink.ai/aihub" }
+        };
       {
         icon: Bot,
         title: "Skill Gap Analysis",

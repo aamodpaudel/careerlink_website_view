@@ -40,6 +40,12 @@ export default function PrivacyPage() {
         </section>
 
         <section className="space-y-4">
+            export const metadata = {
+              title: "Privacy Policy - Careerlink AI",
+              description: "Read the privacy policy for Careerlink AI, your trusted platform for AI careers, jobs, and training.",
+              keywords: ["Careerlink", "AI", "Jobs", "Career", "AI Training", "AI Careers", "AI Community", "AI Hub", "AI Circle", "TSC", "Privacy Policy"],
+              alternates: { canonical: "https://careerlink.ai/privacy" }
+            };
           <h2 className="text-2xl font-semibold">Information We Collect</h2>
           <p>
             We may collect, use, store and transfer different kinds of personal

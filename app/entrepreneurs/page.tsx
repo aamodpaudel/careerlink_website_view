@@ -2,6 +2,36 @@ import CircleIcon from "@/components/icons/circle";
 import CompassIcon from "@/components/icons/compass-gps";
 import NewspaperIcon from "@/components/icons/newspaper";
 import PersonaPage from "@/components/screens/personapage";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Entrepreneurs - Careerlink | AI Co-founder for Startups",
+  description: "Transform your startup journey with AI-powered tools. Accelerate validation, reduce costs, and spot opportunities with your AI co-founder on Careerlink.",
+  keywords: ["Careerlink", "Entrepreneurs", "AI Co-founder", "Startup AI", "Business Validation", "AI Tools", "AI Community", "AI Hub", "AI Circle", "TSC"],
+  openGraph: {
+    title: "Entrepreneurs - Careerlink | AI Co-founder for Startups",
+    description: "Transform your startup journey with AI-powered tools. Accelerate validation, reduce costs, and spot opportunities with your AI co-founder on Careerlink.",
+    url: "https://careerlink.ai/entrepreneurs",
+    type: "website",
+    images: [
+      {
+        url: "https://starleaders-dev.s3.amazonaws.com/media/group_cover_images/careerlink-banner_r4cW46Q.png",
+        width: 1200,
+        height: 630,
+        alt: "Careerlink for Entrepreneurs"
+      }
+    ]
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Entrepreneurs - Careerlink | AI Co-founder for Startups",
+    description: "Transform your startup journey with AI-powered tools. Accelerate validation, reduce costs, and spot opportunities with your AI co-founder on Careerlink.",
+    images: ["https://starleaders-dev.s3.amazonaws.com/media/group_cover_images/careerlink-banner_r4cW46Q.png"]
+  },
+  alternates: {
+    canonical: "https://careerlink.ai/entrepreneurs"
+  }
+};
 
 const entrepreneursData = {
   badge: {
