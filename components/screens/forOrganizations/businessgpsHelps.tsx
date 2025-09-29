@@ -11,15 +11,15 @@ const features = [
   },
   {
     icon: Lightbulb,
-    title: "AI Solution Development & Deployment",
+    title: "AI Solution Dev & Deployment",
     description:
-      "Design and implement scalable AI solutions. Deploy them in production, measure adoption and ROI, and stay ahead with architecture built for the Agentic AI era.",
+      "Design & deploy scalable AI solutions in production. Measure adoption & ROI, stay ahead with Agentic AI architecture.",
   },
   {
     icon: BarChart2,
     title: "AI Strategy & Investment",
     description:
-      "Identify capability gaps, uncover high-impact opportunities, and prioritize investments that deliver results.",
+      "Identify capability gaps, uncover high-impact opportunities, and prioritize investments that deliver results in rapid pace.",
   },
 ];
 export default function BusinessGPSHelp() {
@@ -29,14 +29,12 @@ export default function BusinessGPSHelp() {
       id="ai-section"
     >
       <div className="container mx-auto px-6 max-w-7xl">
-        <h2 className="md:text-center text-4xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none mb-4 max-w-5xl mx-auto">
-          How <span className="text-pink-600 dark:text-pink-400">We</span> Help
-          Organizations Stay Ahead with{" "}
-          <span className="text-pink-600 dark:text-pink-400">AI</span>
+        <h2 className="text-left md:text-center text-3xl font-bold tracking-tighter sm:text-4xl xl:text-5xl/none mb-2 md:mb-6 max-w-5xl mx-auto">
+          Our <span className="text-pink-600 dark:text-pink-400">Strategic</span> Areas Focus
         </h2>
-        <p className="md:text-center text-muted-foreground md:text-xl mb-16 max-w-4xl mx-auto">
-          We support organizations in three strategic areas—so they don&apos;t
-          just survive AI disruption, but lead through it
+        <p className="max-w-4xl text-left md:text-center text-muted-foreground text-lg md:text-xl md:mb-16 mx-auto">
+          We support organizations, not just to
+          survive AI disruption, but lead through it
         </p>
         <div className="mb-1">
           <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3 max-w-8xl mx-auto">

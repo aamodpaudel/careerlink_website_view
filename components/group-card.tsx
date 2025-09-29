@@ -18,9 +18,7 @@ import { Badge } from "@/components/ui/badge";
 import type { groupCardProps } from "./screens/featuredGroup";
 import { AI_REMOTE_URL } from "@/services/api";
 
-function stripHtmlTags(html: string) {
-  return html.replace(/<[^>]*>?/gm, "");
-}
+// stripHtmlTags removed because descriptions are no longer rendered in group cards
 
 const getRoleName = (roleId: number): string => {
   const roleMap: { [key: number]: string } = {
@@ -201,9 +199,7 @@ export default function GroupCard({
             )}
           </div>
 
-          <p className="mb-5 text-sm text-gray-600 line-clamp-2">
-            {stripHtmlTags(circle.description)}
-          </p>
+          {/* Description intentionally removed per design request */}
 
           <div className="mb-5 grid grid-cols-2 gap-4">
             {circle.start_date && (

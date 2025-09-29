@@ -9,20 +9,16 @@ const heroconfig = {
     ],
   },
   description:
-    "Empower your organization, enhance recruitment, and develop strategic AI capabilities with careerlink.ai",
+    "Empower your organization, enhance recruitment, and develop strategic capabilities with the use of AI workforce & agents through our platform",
   avatars: [
-    "/images/hero-avatar-2.png",
-    "/images/hero-avatar-1.png",
-    "/images/hero-avatar-3.png",
-    "/images/hero-avatar-4.png",
+    // avatars removed per request
   ],
-  statsText: "professionals are using careerlink",
-  statsHighlight: "20000+",
+  // stats/avatars removed as requested
   ctaText: "Try Careerlink for Free",
   ctaUrl: "/portal/organization",
   ctaIcon: true,
-  imageSrc: "/images/hero-businessgps.jpg",
-  imageAlt: "CareerGPS Interface Preview",
+  imageSrc: "/organizational_background.png",
+  imageAlt: "Organizational background",
 };
 
 export default function HeroSection() {

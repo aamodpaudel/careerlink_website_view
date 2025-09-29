@@ -10,7 +10,6 @@ import {
   Briefcase,
   CheckCircle,
   Lightbulb,
-  Play,
   Sparkles,
   Users,
 } from "lucide-react";
@@ -23,7 +22,6 @@ import Banner from "@/components/banner";
 
 export default function HeroSectionUpdated() {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [isPlaying, setIsPlaying] = useState(false);
   const [showBanner, setShowBanner] = useState(true);
 
   const textVariants = {
@@ -35,12 +33,7 @@ export default function HeroSectionUpdated() {
     },
   };
 
-  const handlePlayClick = () => {
-    if (videoRef.current) {
-      videoRef.current.play();
-      setIsPlaying(true);
-    }
-  };
+  // play handler intentionally removed (video uses native controls)
 
   const handleBannerClick = () => {
     window.open("https://careerlink.ai/aisummercamp", "_blank");
@@ -367,36 +360,50 @@ export default function HeroSectionUpdated() {
 
       <section className="lg:min-h-screen mt-12 lg:-mt-23">
         <motion.div
-          className="aspect-video w-full relative"
+          className="w-full relative"
           initial="hidden"
           animate="visible"
           variants={videoVariants}
         >
-          <video
-            ref={videoRef}
-            className="object-cover w-full h-full rounded-3xl drop-shadow-3xl border-2 border-gradient-to-r from-pink-200 to-purple-200"
-            poster="/images/landing-thumbnail.png"
-            controls
-            onPlay={() => setIsPlaying(true)}
-            onPause={() => setIsPlaying(false)}
-            onEnded={() => setIsPlaying(false)}
-          >
-            <source src={CAREERLINK_VIDEO_URL} type="video/mp4" />
-          </video>
-
-          {!isPlaying && (
-            <div className="absolute inset-0 flex items-center justify-center rounded-3xl pointer-events-none">
-              <Button
-                onClick={handlePlayClick}
-                className="lg:w-26 lg:h-26 rounded-full bg-black/50 hover:bg-black/70 hover:scale-105 transition-all duration-300 flex items-center justify-center group hover:cursor-pointer pointer-events-auto shadow-2xl"
-              >
-                <Play
-                  size={48}
-                  className="text-white fill-white group-hover:text-white md:scale-200"
-                />
-              </Button>
+          <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-stretch gap-6">
+            {/* Left: Why use Careerlink? */}
+            <div className="flex-1 bg-white/80 rounded-2xl p-4 md:p-6 shadow-lg">
+              <h3 className="text-xl font-semibold text-gray-900 mb-4">Why use Careerlink?</h3>
+              <div className="relative w-full aspect-video rounded-xl overflow-hidden">
+                <video
+                  ref={videoRef}
+                  className="w-full h-full object-cover rounded-xl"
+                  poster="/images/landing-thumbnail.png"
+                  controls
+                  onPlay={() => {}}
+                  onPause={() => {}}
+                  onEnded={() => {}}
+                >
+                  <source src={CAREERLINK_VIDEO_URL} type="video/mp4" />
+                </video>
+              </div>
             </div>
-          )}
+
+            {/* Divider for medium+ screens */}
+            <div className="hidden sm:flex items-center">
+              <div className="h-full border-l border-gray-200" />
+            </div>
+
+            {/* Right: How to use it? */}
+            <div className="flex-1 bg-white/80 rounded-2xl p-4 md:p-6 shadow-lg">
+              <h3 className="text-xl font-semibold text-gray-900 mb-4">How to use it?</h3>
+              <div className="relative w-full aspect-video rounded-xl overflow-hidden">
+                <video
+                  className="w-full h-full object-cover rounded-xl"
+                  poster="/images/landing-thumbnail.png"
+                  controls
+                >
+                  <source src="/explainer_video.mov" type="video/mp4" />
+                  Your browser does not support the video tag.
+                </video>
+              </div>
+            </div>
+          </div>
         </motion.div>
       </section>
     </>

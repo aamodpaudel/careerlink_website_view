@@ -3,27 +3,17 @@
 
 import { Button } from "@/components/ui/button";
 import { CAREERLINK_VIDEO_URL, COMMUNITY_URL } from "@/consts";
-import { Play } from "lucide-react";
+
 import { motion } from "framer-motion";
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import GetStarted from "./getstarted";
 import Link from "next/link";
-import NewspaperIcon from "@/components/icons/newspaper";
-import CircleIcon from "@/components/icons/circle";
-import CompassIcon from "@/components/icons/compass-gps";
+// Removed icon imports for Learn.Apply.Grow stats; using numeric text instead
 
 
 
 export default function HeroSectionBanner() {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [isPlaying, setIsPlaying] = useState(false);
-
-  const handlePlayClick = () => {
-    if (videoRef.current) {
-      videoRef.current.play();
-      setIsPlaying(true);
-    }
-  };
 
   const videoVariants = {
     hidden: { opacity: 0, y: 50 },
@@ -39,26 +29,20 @@ export default function HeroSectionBanner() {
   };
   const statsData = [
     {
-      icon: CompassIcon,
       value: "1500+",
-      label: "Already assessed their proficiency",
-      color: "bg-pink-600/10 text-pink-600",
-      iconsize: "h-5 w-5",
+      label: "Users already assessed their AI proficiency",
+      color: "bg-pink-600 text-white",
     },
     {
-      icon: NewspaperIcon,
       value: "30+",
       label:
-        "Real-world AI use cases across industries, career stages and roles",
-      color: "bg-green-600/10 text-green-600",
-      iconsize: "h-5 w-5",
+        "Real-world AI use cases across career stages",
+      color: "bg-pink-600 text-white",
     },
     {
-      icon: CircleIcon,
       value: "100+",
-      label: "Career Circles completed",
-      color: "bg-blue-600/10 text-blue-600",
-      iconsize: "h-5 w-5",
+      label: "Different AI-driven career circles completed",
+      color: "bg-pink-600 text-white",
     },
   ];
   return (
@@ -76,9 +60,7 @@ export default function HeroSectionBanner() {
                   <span className=" text-pink-600"> AI</span>
                 </h1>
                 <p className="text-xl text-gray-600 leading-relaxed">
-                  Learn in Circles. Build practical solutions. Apply AI for
-                  everyday tasks. Join the next generation of AI-powered
-                  professionals.
+                 Learn in expert-led circles, apply AI to everyday tasks, & join the next generation of AI-powered professionals today.
                 </p>
               </div>
 
@@ -86,7 +68,7 @@ export default function HeroSectionBanner() {
                 <Button
                   asChild
                   size="lg"
-                  className="bg-pink-600 hover:bg-pink-700 text-white px-8 py-3 font-medium"
+                  className="bg-[#db2777] hover:bg-[#be185d] text-white px-8 py-3 font-medium"
                 >
                   <Link
                     href={COMMUNITY_URL + "/circles"}
@@ -100,7 +82,7 @@ export default function HeroSectionBanner() {
                   asChild
                   size="lg"
                   variant="outline"
-                  className="border-gray-300 text-gray-700 hover:bg-gray-50 px-8 py-3 font-medium bg-transparent"
+                  className="bg-white border border-pink-600 text-pink-600 hover:bg-pink-50 px-8 py-3 font-medium"
                 >
                   <Link href="/apply-aitraining">Apply for AI Training</Link>
                 </Button>
@@ -116,10 +98,7 @@ export default function HeroSectionBanner() {
                   <div className="flex items-center justify-between">
                     <div>
                       <p className="font-semibold text-foreground text-lg">
-                        Learn. Apply. Grow.
-                      </p>
-                      <p className="text-sm text-muted-foreground">
-                        Join thousands advancing their future with AI.
+                        Our Impact in Numbers
                       </p>
                     </div>
                   </div>
@@ -131,14 +110,12 @@ export default function HeroSectionBanner() {
                         className="flex items-center space-x-4 p-4 bg-background/60 rounded-2xl border border-border/30 transition-all duration-300 group"
                       >
                         <div
-                          className={`w-8 h-8 flex items-center justify-center rounded-2xl ${stat.color} group-hover:scale-110 transition-transform duration-300`}
+                          className={`inline-flex items-center justify-center rounded-2xl bg-white border border-pink-600 text-pink-600 px-3 py-1.5 min-w-[64px] font-semibold transition-colors duration-300 group-hover:bg-pink-50`}
                         >
-                          <stat.icon className={stat.iconsize} />
+                          <span className="text-sm">{stat.value}</span>
                         </div>
                         <div className="flex-1">
-                          <p className="text-md font-bold text-foreground">
-                            {stat.value}
-                          </p>
+                          
                           <p className="text-sm font-medium text-muted-foreground">
                             {stat.label}
                           </p>
@@ -155,39 +132,50 @@ export default function HeroSectionBanner() {
 
       <GetStarted />
 
-      {/* Video Section */}
-      <section className="w-full md:min-h-screen flex items-center justify-center">
+    {/* Video Section - two videos side-by-side */}
+  <section className="w-full mt-2 mb-20 md:mb-24">
         <motion.div
-          className="relative w-full h-full aspect-video md:aspect-auto"
+          className="w-full relative"
           initial="hidden"
           animate="visible"
           variants={videoVariants}
         >
-          <video
-            ref={videoRef}
-            className="w-full h-full object-cover rounded-2xl"
-            poster="/images/landing-thumbnail.png"
-            controls
-            onPlay={() => setIsPlaying(true)}
-            onPause={() => setIsPlaying(false)}
-            onEnded={() => setIsPlaying(false)}
-          >
-            <source src={CAREERLINK_VIDEO_URL} type="video/mp4" />
-          </video>
-
-          {!isPlaying && (
-            <div className="absolute inset-0 flex items-center justify-center rounded-3xl pointer-events-none">
-              <Button
-                onClick={handlePlayClick}
-                className="lg:w-26 lg:h-26 rounded-full bg-black/50 hover:bg-black/70 hover:scale-105 transition-all duration-300 flex items-center justify-center group hover:cursor-pointer pointer-events-auto shadow-2xl"
-              >
-                <Play
-                  size={48}
-                  className="text-white fill-white group-hover:text-white md:scale-200"
-                />
-              </Button>
+          <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-stretch gap-6 px-4">
+            <div className="flex-1 bg-white/80 rounded-2xl p-4 sm:p-6 shadow-lg">
+              <h3 className="text-2xl font-bold tracking-tighter sm:text-3xl xl:text-4xl/none mb-6 text-center"><span className="text-pink-600">Why </span> <span className="text-black">use Careerlink?</span></h3>
+              <div className="relative w-full aspect-video rounded-xl overflow-hidden mt-8">
+                <video
+                  ref={videoRef}
+                  className="w-full h-full object-cover rounded-xl"
+                  poster="/thumbnail1.png"
+                  controls
+                  onPlay={() => {}}
+                  onPause={() => {}}
+                  onEnded={() => {}}
+                >
+                  <source src={CAREERLINK_VIDEO_URL} type="video/mp4" />
+                </video>
+              </div>
             </div>
-          )}
+
+            <div className="hidden sm:flex items-center">
+              <div className="h-full border-l border-gray-200" />
+            </div>
+
+            <div className="flex-1 bg-white/80 rounded-2xl p-4 sm:p-6 shadow-lg">
+              <h3 className="text-2xl font-bold tracking-tighter sm:text-3xl xl:text-4xl/none mb-6 text-center"><span className="text-pink-600">How </span> <span className="text-black">to use it?</span></h3>
+              <div className="relative w-full aspect-video rounded-xl overflow-hidden mt-8">
+                <video
+                  className="w-full h-full object-cover rounded-xl"
+                  poster="/thumbnail2.png"
+                  controls
+                >
+                  <source src="/explainer_video.mov" type="video/mp4" />
+                  Your browser does not support the video tag.
+                </video>
+              </div>
+            </div>
+          </div>
         </motion.div>
       </section>
     </>

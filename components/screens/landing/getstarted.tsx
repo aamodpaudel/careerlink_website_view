@@ -33,7 +33,7 @@ const cardItems: CardItem[] = [
   },
   {
     title: "Browse",
-    highlight: "Resources/Tools",
+    highlight: "AI Tools",
     description:
       "Enhance your tasks progress with curated prompt books & AI tools.",
     link: COMMUNITY_URL + "/resourcehub",
@@ -45,7 +45,7 @@ export default function GetStarted() {
     <main className="py-16 px-4 bg-gray-50 rounded-2xl">
       <div className="max-w-7xl mx-auto">
         <section className="text-center mb-16">
-          <h2 className="text-left md:text-center text-4xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none mb-2 md:mb-6">
+          <h2 className="text-left md:text-center text-3xl font-bold tracking-tighter sm:text-4xl xl:text-5xl/none mb-2 md:mb-6">
             Get{" "}
             <span className="text-pink-600 dark:text-pink-400 relative">
               Started

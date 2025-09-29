@@ -45,15 +45,14 @@ export function UseCasesSection() {
     <section className="w-full max-w-7xl mx-auto px-4 mb-16">
       {/* Header */}
       <div className="text-center mb-8 max-w-2xl mx-auto">
-        <h2 className="md:text-center text-4xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none mb-4 ">
-          Each Circle Starts with a{" "}
+  <h2 className="md:text-center text-4xl font-bold tracking-tighter sm:text-4xl xl:text-5xl/none mb-4">
+          Use Case Focused {" "}
           <span className="text-pink-600 dark:text-pink-400">
-            Real Use Case
+            Circles
           </span>
         </h2>
         <p className="md:text-center text-muted-foreground md:text-xl mb-16 max-w-2xl mx-auto">
-          Jump into AI-powered workflows designed by experts for real-world
-          challenges
+          Explore AI-powered circle modules designed by industry experts
         </p>
       </div>
 

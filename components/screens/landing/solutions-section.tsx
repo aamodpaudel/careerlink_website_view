@@ -147,9 +147,7 @@ export function SolutionsSection() {
                   <h3 className="text-xl font-bold text-slate-900 mb-2">
                     {solution.title}
                   </h3>
-                  <p className="text-pink-600 text-sm font-medium mb-3">
-                    {solution.subtitle}
-                  </p>
+                  {/* Removed subtitle/persona type from Featured Circles cards */}
                   <p className="text-slate-600 text-sm leading-relaxed">
                     {solution.description}
                   </p>

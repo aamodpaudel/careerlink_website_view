@@ -4,6 +4,7 @@ import {
   Briefcase,
   Lightbulb,
   Users,
+  Code,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
@@ -15,9 +16,9 @@ const personas = [
     icon: GraduationCap,
     description:
       "Navigate college applications, career planning, and future opportunities with AI-powered guidance.",
-    color: "bg-blue-50 border-blue-200",
-    iconColor: "text-blue-600",
-    badgeColor: "bg-blue-100 text-blue-800",
+    color: "bg-pink-50 border-pink-200",
+    iconColor: "text-pink-600",
+    badgeColor: "bg-pink-100 text-pink-800",
     href: "/high-schoolers",
   },
   {
@@ -26,21 +27,32 @@ const personas = [
     icon: BookOpen,
     description:
       "Accelerate your research, publication, and grant processes with intelligent AI tools.",
-    color: "bg-green-50 border-green-200",
-    iconColor: "text-green-600",
-    badgeColor: "bg-green-100 text-green-800",
+    color: "bg-pink-50 border-pink-200",
+    iconColor: "text-pink-600",
+    badgeColor: "bg-pink-100 text-pink-800",
     href: "/researchers",
   },
   {
     id: 3,
     title: "Tech Builders",
-    icon: Users,
+    icon: Code,
     description:
       "Build, develop, and design products faster with AI as your co-pilot in development.",
-    color: "bg-red-50 border-red-200",
-    iconColor: "text-red-600",
-    badgeColor: "bg-red-100 text-red-800",
+    color: "bg-pink-50 border-pink-200",
+    iconColor: "text-pink-600",
+    badgeColor: "bg-pink-100 text-pink-800",
     href: "/tech-builders",
+  },
+  {
+    id: 6,
+    title: "Organizational Leader",
+    icon: Users,
+    description:
+      "Drive strategic decisions and optimize organizational growth with AI-powered insights.",
+    color: "bg-pink-50 border-pink-200",
+    iconColor: "text-pink-600",
+    badgeColor: "bg-pink-100 text-pink-800",
+    href: "/organizations",
   },
   {
     id: 4,
@@ -48,9 +60,9 @@ const personas = [
     icon: Briefcase,
     description:
       "Simplify workflows, enhance productivity, and leverage AI for everyday tasks.",
-    color: "bg-purple-50 border-purple-200",
-    iconColor: "text-purple-600",
-    badgeColor: "bg-purple-100 text-purple-800",
+    color: "bg-pink-50 border-pink-200",
+    iconColor: "text-pink-600",
+    badgeColor: "bg-pink-100 text-pink-800",
     href: "/business-professionals",
   },
   {
@@ -59,28 +71,27 @@ const personas = [
     icon: Lightbulb,
     description:
       "Launch ideas faster and smarter with AI-powered validation, prototyping, and scaling.",
-    color: "bg-orange-50 border-orange-200",
-    iconColor: "text-orange-600",
-    badgeColor: "bg-orange-100 text-orange-800",
+    color: "bg-pink-50 border-pink-200",
+    iconColor: "text-pink-600",
+    badgeColor: "bg-pink-100 text-pink-800",
     href: "/entrepreneurs",
   },
 ];
 
 export default function PersonaSection() {
   return (
-    <section className="w-full py-24 lg:py-32">
+  <section className="w-full py-8 lg:py-6">
       <div className="container px-4 md:px-6 mx-auto">
-        <div className="text-center mb-12">
-          <h2 className="text-4xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none md:p-2">
+  <div className="text-center mb-6">
+          <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl xl:text-5xl/none md:p-2">
             Who we <span className="text-pink-600">Help</span>
           </h2>
-          <p className="text-gray-600 md:text-xl py-2 md:mb-16 max-w-2xl mx-auto text-lg">
-            Discover how our AI-powered platform transforms unique challenges
-            into opportunities across different fields and career stages.
+          <p className="text-gray-600 md:text-lg py-1 md:mb-6 max-w-2xl mx-auto text-base">
+            From students to leaders, our AI platform is tailored to your field and career stage.
           </p>
         </div>
 
-        <div className="max-w-6xl mx-auto">
+          <div className="max-w-6xl mx-auto">
           <div className="grid gap-6 md:grid-cols-3 mb-6 items-stretch">
             {personas.slice(0, 3).map((persona) => {
               const IconComponent = persona.icon;
@@ -115,8 +126,8 @@ export default function PersonaSection() {
             })}
           </div>
 
-          <div className="grid gap-6 md:grid-cols-2 max-w-3xl mx-auto items-stretch">
-            {personas.slice(3, 5).map((persona) => {
+          <div className="grid gap-6 md:grid-cols-3 max-w-6xl mx-auto items-stretch">
+            {personas.slice(3, 6).map((persona) => {
               const IconComponent = persona.icon;
               return (
                 <div

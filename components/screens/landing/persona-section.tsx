@@ -4,6 +4,7 @@ import {
   Briefcase,
   Lightbulb,
   Users,
+  Code,
 } from "lucide-react";
 
 const personas = [
@@ -87,20 +88,34 @@ const personas = [
     iconColor: "text-red-600",
     badgeColor: "bg-red-100 text-red-800",
   },
+  {
+    id: 6,
+    title: "Tech Builder",
+    icon: Code,
+    description:
+      "Build, develop, and design products faster with AI as your co-pilot in development.",
+    features: [
+      "Rapid prototyping",
+      "AI-assisted development",
+      "Collaborative tooling",
+      "Product integrations",
+    ],
+    color: "bg-red-50 border-red-200",
+    iconColor: "text-red-600",
+    badgeColor: "bg-red-100 text-red-800",
+  },
 ];
 
 export default function PersonaSection() {
   return (
-    <section className="w-full py-12 md:py-24 lg:py-32">
+  <section className="w-full py-8 md:py-12 lg:py-12">
       <div className="container px-4 md:px-6 mx-auto">
         <div className="text-center mb-12">
-          <h2 className="text-4xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none md:p-2">
+          <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl xl:text-5xl/none md:p-2">
             Find Your <span className="text-pink-600">Path</span> in CareerLink
           </h2>
           <p className="text-gray-600 md:text-xl py-2 md:mb-16 max-w-2xl mx-auto text-lg">
-            Whether you&apos;re just starting your journey or leading an
-            organization, CareerLink provides tailored resources and connections
-            for every stage of your professional development.
+            From students to leaders, our AI platform is tailored to your field and career stage.
           </p>
         </div>
 
@@ -154,8 +169,8 @@ export default function PersonaSection() {
             })}
           </div>
 
-          <div className="grid gap-6 md:grid-cols-2 max-w-3xl mx-auto items-stretch">
-            {personas.slice(3, 5).map((persona) => {
+          <div className="grid gap-6 md:grid-cols-3 max-w-6xl mx-auto items-stretch">
+            {personas.slice(3, 6).map((persona) => {
               const IconComponent = persona.icon;
               return (
                 <div

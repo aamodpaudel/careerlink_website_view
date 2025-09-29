@@ -2,23 +2,7 @@
 
 import { useState } from "react";
 import type React from "react";
-import {
-  Send,
-  ArrowLeft,
-  Home,
-  BrainCircuit,
-  CheckCircle2,
-  Sparkles,
-  Users,
-  Clock,
-  Target,
-  Mail,
-  Contact,
-  User,
-  Zap,
-  Calendar,
-  Wrench,
-} from "lucide-react";
+import { Send, ArrowLeft, Home, BrainCircuit, CheckCircle2, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -159,7 +143,7 @@ export default function RequestCirclePage() {
       <div className="relative z-10 py-8 px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl mx-auto">
           {/* Header */}
-          <div className="mb-8">
+          <div className="mb-4">
             <Button
               variant="ghost"
               onClick={() => router.push("/")}
@@ -169,20 +153,23 @@ export default function RequestCirclePage() {
               Back
             </Button>
 
-            <div className="text-center space-y-4">
-              <div className="inline-flex items-center justify-center w-16 h-16 min-w-16 min-h-16 bg-pink-600 rounded-full mb-4 shadow-lg flex-shrink-0">
-                <Sparkles className="h-8 w-8 text-white" />
-              </div>
-              <h1 className="text-4xl font-bold bg-gradient-to-r from-gray-900 via-gray-800 to-gray-900 bg-clip-text text-transparent">
-                {isSubmitted ? "Thank You!" : "Request for AI Training"}
-              </h1>
-              {!isSubmitted && (
-                <p className="text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed">
-                  Help us understand your needs better so we can create the
-                  perfect AI training circle for you. Please fill out the form
-                  below with as much detail as possible.
-                </p>
-              )}
+            {/* Pink rounded bar around header */}
+      <div className="max-w-3xl mx-auto">
+        <div className="bg-pink-50/90 border border-pink-100 rounded-2xl p-4 md:p-6 text-center">
+                  <h1 className="text-3xl md:text-4xl font-bold text-pink-700">
+                    {isSubmitted ? "Thank You!" : "Request for AI Training"}
+                  </h1>
+                  {!isSubmitted && (
+                    <>
+                      <p className="text-lg text-gray-800 max-w-2xl mx-auto leading-relaxed mt-3">
+                        Help us understand your needs better so we can create the
+                        perfect AI training circle for you. Please fill out the form
+                        below with as much detail as possible.
+                      </p>
+                      <p className="text-sm text-gray-500 mt-3">All fields are mandatory.</p>
+                    </>
+                  )}
+                </div>
             </div>
           </div>
 
@@ -262,20 +249,16 @@ function RequestForm({
   return (
     <Card className="border-0 shadow-xl bg-white/80 backdrop-blur-sm">
       <CardContent className="p-8">
-        <form onSubmit={handleSubmit} className="space-y-8">
+        <form onSubmit={handleSubmit} className="space-y-6">
           {/* Name Section */}
-          <div className="space-y-3">
+          <div className="space-y-2 -mt-1">
             <div className="flex items-center space-x-2">
-              <div className="w-8 h-8 min-w-8 min-h-8 bg-gradient-to-br from-yellow-500 to-yellow-600 rounded-full flex items-center justify-center flex-shrink-0">
-                <User className="h-4 w-4 text-white" />
-              </div>
               <Label
                 htmlFor="name"
                 className="text-base font-semibold text-gray-900"
               >
                 Your Name
               </Label>
-              <span className="text-pink-500">*</span>
             </div>
             <Input
               id="name"
@@ -291,16 +274,12 @@ function RequestForm({
           {/* Email Section */}
           <div className="space-y-3">
             <div className="flex items-center space-x-2">
-              <div className="w-8 h-8 min-w-8 min-h-8 bg-gradient-to-br from-blue-500 to-blue-600 rounded-full flex items-center justify-center flex-shrink-0">
-                <Mail className="h-4 w-4 text-white" />
-              </div>
               <Label
                 htmlFor="email"
                 className="text-base font-semibold text-gray-900"
               >
                 Your Email Address
               </Label>
-              <span className="text-pink-500">*</span>
             </div>
             <Input
               id="email"
@@ -316,13 +295,9 @@ function RequestForm({
           {/* Role Section */}
           <div className="space-y-3">
             <div className="flex items-center space-x-2">
-              <div className="w-8 h-8 min-w-8 min-h-8 bg-gradient-to-br from-green-500 to-green-600 rounded-full flex items-center justify-center flex-shrink-0">
-                <Contact className="h-4 w-4 text-white" />
-              </div>
               <Label className="text-base font-semibold text-gray-900">
                 Your Current Role
               </Label>
-              <span className="text-pink-500">*</span>
             </div>
             <Select
               value={formData.whoAreYou}
@@ -351,16 +326,12 @@ function RequestForm({
           {/* Purpose Section */}
           <div className="space-y-3">
             <div className="flex items-center space-x-2">
-              <div className="w-8 h-8 min-w-8 min-h-8 bg-gradient-to-br from-pink-500 to-pink-600 rounded-full flex items-center justify-center flex-shrink-0">
-                <Target className="h-4 w-4 text-white" />
-              </div>
               <Label
                 htmlFor="purpose"
                 className="text-base font-semibold text-gray-900"
               >
                 What do you hope to achieve with this training?
               </Label>
-              <span className="text-pink-500">*</span>
             </div>
             <Textarea
               id="purpose"
@@ -376,16 +347,12 @@ function RequestForm({
           {/* Circle Type Section */}
           <div className="space-y-3">
             <div className="flex items-center space-x-2">
-              <div className="w-8 h-8 min-w-8 min-h-8 bg-gradient-to-br from-purple-500 to-purple-600 rounded-full flex items-center justify-center flex-shrink-0">
-                <Users className="h-4 w-4 text-white" />
-              </div>
               <Label
                 htmlFor="whatIsNeeded"
                 className="text-base font-semibold text-gray-900"
               >
                 What kind of real world problems do you want to solve?
               </Label>
-              <span className="text-pink-500">*</span>
             </div>
             <Textarea
               id="whatIsNeeded"
@@ -403,13 +370,9 @@ function RequestForm({
           {/* AI Usage Section */}
           <div className="space-y-3">
             <div className="flex items-center space-x-2">
-              <div className="w-8 h-8 min-w-8 min-h-8 bg-gradient-to-br from-indigo-500 to-indigo-600 rounded-full flex items-center justify-center flex-shrink-0">
-                <Wrench className="h-4 w-4 text-white" />
-              </div>
               <Label className="text-base font-semibold text-gray-900">
                 How would you like to use AI in your work?
               </Label>
-              <span className="text-pink-500">*</span>
             </div>
             <Select
               value={formData.aiUsage}
@@ -435,14 +398,10 @@ function RequestForm({
           {/* AI Hours Section */}
           <div className="space-y-3">
             <div className="flex items-center space-x-2">
-              <div className="w-8 h-8 min-w-8 min-h-8 bg-gradient-to-br from-teal-500 to-teal-600 rounded-full flex items-center justify-center flex-shrink-0">
-                <Clock className="h-4 w-4 text-white" />
-              </div>
               <Label className="text-base font-semibold text-gray-900">
                 On average, how many hours per week do you use AI tools (e.g.,
                 ChatGPT, Copilot, Midjourney)?
               </Label>
-              <span className="text-pink-500">*</span>
             </div>
             <Select
               value={formData.aiHours}
@@ -468,13 +427,9 @@ function RequestForm({
           {/* Training Start Section */}
           <div className="space-y-3">
             <div className="flex items-center space-x-2">
-              <div className="w-8 h-8 min-w-8 min-h-8 bg-gradient-to-br from-orange-500 to-orange-600 rounded-full flex items-center justify-center flex-shrink-0">
-                <Calendar className="h-4 w-4 text-white" />
-              </div>
               <Label className="text-base font-semibold text-gray-900">
                 When would you like to begin your training?
               </Label>
-              <span className="text-pink-500">*</span>
             </div>
             <p className="text-sm text-gray-600 mb-2">
               We typically expect a commitment of 2 hrs/week for 4 weeks.
@@ -505,13 +460,9 @@ function RequestForm({
           {/* Training Preference Section */}
           <div className="space-y-3">
             <div className="flex items-center space-x-2">
-              <div className="w-8 h-8 min-w-8 min-h-8 bg-gradient-to-br from-cyan-500 to-cyan-600 rounded-full flex items-center justify-center flex-shrink-0">
-                <Users className="h-4 w-4 text-white" />
-              </div>
               <Label className="text-base font-semibold text-gray-900">
                 Do you prefer remote or on-site training?
               </Label>
-              <span className="text-pink-500">*</span>
             </div>
             <Select
               value={formData.trainingPreference}

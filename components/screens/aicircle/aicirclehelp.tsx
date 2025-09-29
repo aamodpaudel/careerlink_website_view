@@ -29,7 +29,7 @@ export default function AICircleHelp() {
       id="ai-section"
     >
       <div className="container px-4 ">
-        <h2 className="md:text-center text-4xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none mb-4 max-w-5xl mx-auto">
+        <h2 className="md:text-center text-3xl font-bold tracking-tighter sm:text-4xl xl:text-5xl/none mb-4 max-w-5xl mx-auto">
           What Makes{" "}
           <span className="text-pink-600 dark:text-pink-400">AI Circles</span>{" "}
           Unique?

@@ -3,16 +3,16 @@ import { Check } from "lucide-react";
 const philosophyData = [
   {
     title: "Define Your Goals",
-    description: "Because knowing where you're headed is step one.",
+    description: "Because knowing where you're headed to is step one in every journey.",
   },
   {
     title: "Understand Your Position",
-    description: "Because every journey starts from where you are.",
+    description: "Because every journey starts from where you are currently, your level.",
   },
   {
-    title: "Navigate The Steps",
+    title: "Navigate The Steps with AI",
     description:
-      "Whether it's picking the right courses, preparing for college applications, finding mentors, or unlocking career opportunities.",
+      "Because picking the right AI resources can unlock ample opportunities.",
   },
 ];
 
@@ -25,8 +25,8 @@ export default function Philosophy() {
             The <span className="text-pink-600">CareerGPS</span> Philosophy
           </h2>
           <p className="text-gray-600 max-w-3xl mx-auto">
-            Building a career is like traveling to a destination with a purpose.
-            You wouldn&apos;t set off on a journey without a map or GPS—so why
+            Building a career using AI is like traveling to a destination with a purpose.
+            You wouldn&apos;t set off on a journey without a map or GPS, so why
             should your career be any different?
           </p>
         </div>

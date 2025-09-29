@@ -95,35 +95,37 @@ export default function HomePage() {
               <div className="space-y-6">
                 <div className="flex items-center justify-between">
                   <h3 className="font-semibold text-gray-900 text-lg">
-                    Circle Impact
+                    AI Learning with Flexibility
                   </h3>
                 </div>
 
-                <div className="grid grid-cols-1">
-                  {stats.map((stat, index) => {
-                    const Icon = stat.icon;
-                    return (
-                      <div
-                        key={index}
-                        className="flex items-center space-x-3 p-3 bg-white rounded-lg border border-gray-100"
-                      >
-                        <div
-                          className={`w-8 h-8 ${stat.bg} rounded-full flex items-center justify-center`}
-                        >
-                          <Icon className={`h-4 w-4 ${stat.color}`} />
-                        </div>
-                        <div>
-                          <p className="text-md font-bold text-foreground">
-                            {stat.value}
-                            {stat.suffix}
-                          </p>
-                          <p className="text-sm font-medium text-muted-foreground">
-                            {stat.label}
-                          </p>
-                        </div>
-                      </div>
-                    );
-                  })}
+                <div className="space-y-3">
+                  <div className="flex items-center space-x-4 p-4 bg-background/60 rounded-2xl border border-pink-600 transition-all duration-300 group hover:bg-pink-50">
+                    <div className="inline-flex items-center justify-center rounded-2xl bg-white border border-pink-600 text-pink-600 px-3 py-1.5 min-w-[48px] font-semibold transition-colors duration-300">
+                      <span className="text-sm">1</span>
+                    </div>
+                    <div className="flex-1">
+                      <p className="text-sm font-medium text-muted-foreground">Variety of circles based on complexity level</p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center space-x-4 p-4 bg-background/60 rounded-2xl border border-pink-600 transition-all duration-300 group hover:bg-pink-50">
+                    <div className="inline-flex items-center justify-center rounded-2xl bg-white border border-pink-600 text-pink-600 px-3 py-1.5 min-w-[48px] font-semibold transition-colors duration-300">
+                      <span className="text-sm">2</span>
+                    </div>
+                    <div className="flex-1">
+                      <p className="text-sm font-medium text-muted-foreground">Adjustable starting date according to your schedule</p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center space-x-4 p-4 bg-background/60 rounded-2xl border border-pink-600 transition-all duration-300 group hover:bg-pink-50">
+                    <div className="inline-flex items-center justify-center rounded-2xl bg-white border border-pink-600 text-pink-600 px-3 py-1.5 min-w-[48px] font-semibold transition-colors duration-300">
+                      <span className="text-sm">3</span>
+                    </div>
+                    <div className="flex-1">
+                      <p className="text-sm font-medium text-muted-foreground">Location preferences & learning modality set by you</p>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>

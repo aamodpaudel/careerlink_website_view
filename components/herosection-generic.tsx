@@ -166,8 +166,8 @@ export default function GenericHeroSection({
                 src={imageSrc}
                 alt={imageAlt || "Hero Image"}
                 width={600}
-                height={400}
-                className="w-full rounded-xl object-cover"
+                height={20}
+                className="w-full rounded-xl object-cover object-top"
               />
             )}
           </div>

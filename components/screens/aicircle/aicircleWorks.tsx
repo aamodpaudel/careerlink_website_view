@@ -27,13 +27,12 @@ const steps = [
 export default function AICircleWork() {
   return (
     <section className="container py-12 md:py-24 max-w-7xl mx-auto">
-      <h2 className="md:text-center text-4xl font-bold tracking-tighter sm:text-5xl xl:text-6xl mb-4">
+      <h2 className="md:text-center text-3xl font-bold tracking-tighter sm:text-4xl xl:text-5xl/none mb-4">
         How <span className="text-pink-600 dark:text-pink-400">AI Circle</span>{" "}
         Works
       </h2>
       <p className="md:text-center text-muted-foreground md:text-xl mb-16 max-w-3xl mx-auto">
-        Blending digital intelligence with human expertise to guide your career
-        growth journey
+        Blending digital intelligence with human expertise to enhance your productivity
       </p>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">

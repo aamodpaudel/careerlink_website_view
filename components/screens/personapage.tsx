@@ -155,15 +155,21 @@ export default function PersonaPage({ data }: PersonaPageProps) {
                             className="flex items-center space-x-4 p-2 bg-white/60 rounded-2xl border border-gray-200/30 transition-all duration-300 group hover:bg-white/80"
                           >
                             <div
-                              className={`w-8 h-8 flex items-center justify-center rounded-2xl ${stat.color} group-hover:scale-110 transition-transform duration-300`}
+                              className={`w-8 h-8 flex items-center justify-center rounded-2xl ${
+                                [
+                                  'bg-pink-100 text-pink-600',
+                                  'bg-pink-200 text-pink-700',
+                                  'bg-pink-300 text-pink-800',
+                                ][index % 3]
+                              } group-hover:scale-110 transition-transform duration-300`}
                             >
-                              <stat.icon className={stat.iconsize} />
+                              {/* If icon is () => null, nothing will render, but the dot will show */}
                             </div>
                             <div className="flex-1 text-left">
-                              <p className="text-lg font-bold text-gray-900">
+                              <p className="text-lg font-medium text-gray-900">
                                 {stat.value}
                               </p>
-                              <p className="text-sm font-medium text-gray-600">
+                              <p className="text-sm font-normal text-gray-600">
                                 {stat.label}
                               </p>
                             </div>

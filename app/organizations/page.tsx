@@ -41,9 +41,9 @@ export default function BusinessGPS() {
     <>
       <Herosection />
       <ImpactSection />
-      <BusinessGPSHelp />
-      <OrganizationSection />
-      <ToolsSection />
+  <BusinessGPSHelp />
+  <ToolsSection />
+  <OrganizationSection />
       <BusinessPromo />
     </>
   );

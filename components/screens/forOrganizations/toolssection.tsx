@@ -14,7 +14,7 @@ const tools = [
   {
     name: "Notion AI",
     category: "Productivity & Automation",
-    categoryColor: "bg-blue-100 text-blue-800",
+    categoryColor: "bg-pink-100 text-pink-600",
     description:
       "AI-powered workspace that helps you write, plan, and organize with intelligent assistance for notes, docs, and project management.",
     link: "https://notion.so",
@@ -22,7 +22,7 @@ const tools = [
   {
     name: "Jasper AI",
     category: "Content Generation",
-    categoryColor: "bg-green-100 text-green-800",
+    categoryColor: "bg-pink-100 text-pink-600",
     description:
       "Jasper is the AI platform that unifies the brand experience, accelerates content velocity, and automates marketing processes.",
     link: "https://jasper.ai",
@@ -30,7 +30,7 @@ const tools = [
   {
     name: "ChatGPT",
     category: "Conversational AI & Chatbots",
-    categoryColor: "bg-purple-100 text-purple-800",
+    categoryColor: "bg-pink-100 text-pink-600",
     description:
       "AI-powered conversational agent that can assist with a variety of tasks, from answering questions to providing recommendations.",
     link: "https://chat.openai.com",
@@ -38,7 +38,7 @@ const tools = [
   {
     name: "Grammarly",
     category: "Content Generation",
-    categoryColor: "bg-orange-100 text-orange-800",
+    categoryColor: "bg-pink-100 text-pink-600",
     description:
       "AI writing assistant that helps improve your writing with grammar checks, tone suggestions, and clarity improvements.",
     link: "https://grammarly.com",
@@ -46,7 +46,7 @@ const tools = [
   {
     name: "Otter.ai",
     category: "Audio Generation",
-    categoryColor: "bg-teal-100 text-teal-800",
+    categoryColor: "bg-pink-100 text-pink-600",
     description:
       "AI-powered meeting transcription and note-taking that captures, transcribes, and summarizes your conversations.",
     link: "https://otter.ai",
@@ -54,7 +54,7 @@ const tools = [
   {
     name: "Synthesia",
     category: "Video Generation",
-    categoryColor: "bg-red-100 text-red-800",
+    categoryColor: "bg-pink-100 text-pink-600",
     description:
       "AI-powered video generation platform that enables you to create professional videos in minutes using text and voice.",
     link: "https://www.synthesia.io/",
@@ -65,13 +65,12 @@ export default function ToolsSection() {
   return (
     <div className="relative z-10 py-20 px-4 bg-white">
       <div className="max-w-6xl mx-auto">
-        <div className="text-center mb-16">
-          <h2 className="md:text-center text-4xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none max-w-4xl mx-auto md:p-4">
+        <div className="text-center mb-12">
+          <h2 className="text-left md:text-center text-3xl font-bold tracking-tighter sm:text-4xl xl:text-5xl/none mb-2 md:mb-6 max-w-4xl mx-auto md:p-4">
             AI Tools for <span className="text-pink-600">Organizations </span>
           </h2>
-          <p className="md:text-center text-muted-foreground md:text-xl mt-4 md:mb-12 max-w-2xl mx-auto text-lg">
-            Discover powerful AI tools to streamline your workflow and boost
-            productivity
+          <p className="max-w-2xl text-left md:text-center text-muted-foreground text-lg md:text-xl md:mb-16 mx-auto">
+            Powerful AI tools to streamline organization workflow & productivity
           </p>
         </div>
 

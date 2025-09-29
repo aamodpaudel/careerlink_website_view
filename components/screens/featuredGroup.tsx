@@ -75,14 +75,14 @@ export default function FeaturedGroups({
 
   return (
     <div className="min-h-screen">
-      <section className="py-16">
+  <section className="pt-20 py-16">
         <div className="container mx-auto px-4">
           {show_title && (
             <div className="mb-12 text-center">
-              <h2 className="mb-4 text-4xl font-bold tracking-tight text-gray-900 md:text-6xl">
-                Featured{" "}
-                <span className="text-pink-600">{titleCase(group_type)}s</span>
-              </h2>
+                <h2 className="mb-4 text-3xl font-bold tracking-tight text-gray-900 md:text-5xl">
+                  Featured{" "}
+                  <span className="text-pink-600">{titleCase(group_type)}s</span>
+                </h2>
               <p className="mx-auto max-w-2xl text-lg text-gray-600">
                 Join our curated selection of {group_type}s led by industry
                 experts and connect with like-minded professionals

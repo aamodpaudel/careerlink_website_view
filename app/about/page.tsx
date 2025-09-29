@@ -1,6 +1,6 @@
-import EmpoweringSection from "@/components/screens/about/empoweringSection";
 import Philosophy from "@/components/screens/about/philosophy";
 import WhySection from "@/components/screens/about/whySection";
+import StoryJourney from "@/components/screens/about/storyJourney";
 import Contact from "@/components/screens/contact";
 import Head from "next/head";
 export const metadata = {
@@ -26,9 +26,9 @@ export const metadata = {
 export default function About() {
   return (
     <>
-      <WhySection />
-      <Philosophy />
-      <EmpoweringSection />
+  <WhySection />
+  <StoryJourney />
+  <Philosophy />
       <Head>
         <title>About Careerlink - AI Careers & Training</title>
         <meta
