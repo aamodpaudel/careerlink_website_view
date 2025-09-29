@@ -17,3 +17,5 @@ export const YOUTUBE_URL = "https://www.youtube.com/@careerlink-ai";
 export const CAREER_AGENTS_URL = "https://gps.careerlink.ai/careeragents";
 export const CAREER_ASSESSMENT_URL =
   "https://gps.careerlink.ai/careergps/ai-career-navigator-30bca01bbe";
+export const EXPLAINER_VIDEO_URL =
+  "https://starleaders-dev.s3.amazonaws.com/media/videos/e29c0791ae40603494af8c2c296d61a72cd70c19-video.mp4";

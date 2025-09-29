@@ -2,7 +2,7 @@
 
 
 import { Button } from "@/components/ui/button";
-import { CAREERLINK_VIDEO_URL, COMMUNITY_URL } from "@/consts";
+import { CAREERLINK_VIDEO_URL, COMMUNITY_URL, EXPLAINER_VIDEO_URL } from "@/consts";
 
 import { motion } from "framer-motion";
 import { useRef } from "react";
@@ -170,7 +170,7 @@ export default function HeroSectionBanner() {
                   poster="/thumbnail2.png"
                   controls
                 >
-                  <source src="https://drive.google.com/file/d/1VvlEWc-i3dHivs_3oSW7bHYOw-pzUKwD/view?usp=sharing" type="video/mp4" />
+                  <source src={EXPLAINER_VIDEO_URL} type="video/mp4" />
                   Your browser does not support the video tag.
                 </video>
               </div>
