@@ -1,6 +1,6 @@
 import React from "react";
 import { Heart } from "lucide-react";
-import Image from "next/image";
+// ...existing code...
 
 export default function WhySection() {
   return (
