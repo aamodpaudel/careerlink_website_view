@@ -8,10 +8,9 @@ const items = [
       <>
         <p>
           We all stand at the same crossroads, facing a fog of endless career
-          possibilities.
-          The <strong>traditional map</strong>, relying on luck, limited advice,
-          and unequal access, is broken, leaving incredible potential untapped
-          and futures uncertain.
+          possibilities. The <strong>traditional map</strong>, relying on luck,
+          limited advice, and unequal access, is broken, leaving incredible
+          potential untapped and futures uncertain.
         </p>
       </>
     ),
@@ -22,11 +21,11 @@ const items = [
     text: (
       <>
         <p>
-          We believe the first step isn't just looking at the map; it's
-          understanding the traveler.
-          Our <strong>AI Copilots and Coaches</strong> act as your personal
-          compass, evaluating your unique strengths and passions to reveal
-          career destinations you were meant to explore.
+          We believe the first step isn&apos;t just looking at the map;
+          it&apos;s understanding the traveler. Our{" "}
+          <strong>AI Copilots and Coaches</strong> act as your personal compass,
+          evaluating your unique strengths and passions to reveal career
+          destinations you were meant to explore.
         </p>
       </>
     ),
@@ -36,9 +35,11 @@ const items = [
     title: "Charting Your Course",
     text: (
       <>
-        <p>Clarity is about focus. Once your destination is in sight, we help you chart the most effective route.
-          You select specific <strong>AI use cases</strong> that directly align with your career objectives, turning broad
-          ambition into a concrete, actionable plan.
+        <p>
+          Clarity is about focus. Once your destination is in sight, we help you
+          chart the most effective route. You select specific{" "}
+          <strong>AI use cases</strong> that directly align with your career
+          objectives, turning broad ambition into a concrete, actionable plan.
         </p>
       </>
     ),
@@ -49,8 +50,9 @@ const items = [
     text: (
       <>
         <p>
-          A great journey is never taken alone. Our <strong>Career Circles</strong> connect you with peers on a similar path.
-          Here, you develop skills collaboratively, solve real-world
+          A great journey is never taken alone. Our{" "}
+          <strong>Career Circles</strong> connect you with peers on a similar
+          path. Here, you develop skills collaboratively, solve real-world
           challenges together, and build a network that moves forward with you
           in your journey.
         </p>
@@ -63,11 +65,11 @@ const items = [
     text: (
       <>
         <p>
-          A plan is only as good as the action you take. We provide the tools
-          to build your future, brick by brick.
-          With curated <strong>AI tools and industry-standard prompt books</strong>,
-          you can practice, iterate, and master the skills that turn your
-          career vision into reality.
+          A plan is only as good as the action you take. We provide the tools to
+          build your future, brick by brick. With curated{" "}
+          <strong>AI tools and industry-standard prompt books</strong>, you can
+          practice, iterate, and master the skills that turn your career vision
+          into reality.
         </p>
       </>
     ),
@@ -78,9 +80,9 @@ const items = [
     text: (
       <>
         <p>
-          Careerlink was built to replace confusion with confidence. We are
-          your personal assistant in the age of AI, democratizing the
-          resources you need to not just find a path, but to create it.
+          Careerlink was built to replace confusion with confidence. We are your
+          personal assistant in the age of AI, democratizing the resources you
+          need to not just find a path, but to create it.
         </p>
         <p>
           <strong>Your journey starts now.</strong>

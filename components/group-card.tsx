@@ -88,7 +88,7 @@ export default function GroupCard({
     >
       <div
         className={cn(
-          "group relative overflow-hidden bg-white rounded-2xl transition-all duration-300",
+          "group relative overflow-hidden bg-white rounded-2xl transition-all duration-300 h-[600px] flex flex-col",
           isHovered
             ? "shadow-lg shadow-pink-500/5 border border-pink-100 -translate-y-1"
             : "shadow-md shadow-black/5 border border-black/5 translate-y-0"
@@ -144,7 +144,7 @@ export default function GroupCard({
           </div>
         </div>
 
-        <div className="p-6">
+        <div className="p-6 flex-1 flex flex-col">
           <h3
             className={cn(
               "mb-2 text-lg font-semibold line-clamp-1 transition-colors duration-300 text-slate-800"
@@ -153,7 +153,7 @@ export default function GroupCard({
             {circle.name || circle.title}
           </h3>
 
-          <div className="mb-3 space-y-2">
+          <div className="mb-3 space-y-2 flex-shrink-0">
             {circle.topics_detailed && circle.topics_detailed.length > 0 && (
               <div className="flex flex-wrap gap-1.5">
                 {circle.topics_detailed?.slice(0, 2).map((topic) => (
@@ -201,7 +201,7 @@ export default function GroupCard({
 
           {/* Description intentionally removed per design request */}
 
-          <div className="mb-5 grid grid-cols-2 gap-4">
+          <div className="mb-5 grid grid-cols-2 gap-4 flex-grow">
             {circle.start_date && (
               <div className="flex items-center gap-2.5">
                 <div className="flex h-8 w-8 items-center justify-center rounded-full bg-amber-50">
@@ -255,7 +255,7 @@ export default function GroupCard({
             )}
           </div>
 
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between mt-auto flex-shrink-0">
             {circle.leader ? (
               <div className="flex items-center gap-3">
                 <div className="relative h-10 w-10 overflow-hidden rounded-full border border-gray-100">

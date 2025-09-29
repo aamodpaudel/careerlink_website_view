@@ -1,7 +1,3 @@
-import CircleIcon from "@/components/icons/circle";
-import CompassIcon from "@/components/icons/compass-gps";
-import NewspaperIcon from "@/components/icons/newspaper";
-// Unused imports removed
 import PersonaPage from "@/components/screens/personapage";
 import type { Metadata } from "next";
 

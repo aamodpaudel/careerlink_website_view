@@ -6,16 +6,18 @@ export default function WhyDetails() {
       <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
         <div className="space-y-6 text-muted-foreground leading-relaxed">
           <p>
-            Growing up, we all face the same challenge—standing at the crossroads
-            of our future, uncertain about which path to take. High school,
-            college, and beyond bring overwhelming decisions with endless
-            possibilities.
+            Growing up, we all face the same challenge—standing at the
+            crossroads of our future, uncertain about which path to take. High
+            school, college, and beyond bring overwhelming decisions with
+            endless possibilities.
           </p>
 
           <p>
-            After graduation, the questions only grow bigger: <strong>
-              "What's next?"
-            </strong>{" "}and <strong>"How do I make the most of my potential?"</strong>
+            After graduation, the questions only grow bigger:{" "}
+            <strong>&lsquo;What&apos;s next?&rsquo;</strong> and{" "}
+            <strong>
+              &lsquo;How do I make the most of my potential?&rsquo;
+            </strong>
             The struggle to find the right opportunities never truly fades.
           </p>
 
@@ -29,7 +31,8 @@ export default function WhyDetails() {
             <div className="absolute left-0 top-0 w-1 h-full bg-pink-600 rounded-full"></div>
             <p className="pl-4 font-medium text-foreground">
               I experienced this challenge at every stage of my journey—and I
-              wasn't alone. That's why I created <span className="text-pink-600 font-semibold">Careerlink</span>: a
+              wasn&apos;t alone. That&apos;s why I created{" "}
+              <span className="text-pink-600 font-semibold">Careerlink</span>: a
               platform where everyone, regardless of background, can access
               mentorship, clear guidance, and the right opportunities to
               succeed.
