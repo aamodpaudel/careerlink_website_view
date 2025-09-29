@@ -169,7 +169,7 @@ export default function HeroSectionBanner() {
                   className="w-full h-full object-cover rounded-xl"
                   poster="/thumbnail2.png"
                   controls
-                > 
+                >
                   <source src="https://drive.google.com/file/d/1VvlEWc-i3dHivs_3oSW7bHYOw-pzUKwD/view?usp=sharing" type="video/mp4" />
                   Your browser does not support the video tag.
                 </video>

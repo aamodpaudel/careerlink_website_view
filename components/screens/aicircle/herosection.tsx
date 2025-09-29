@@ -1,7 +1,39 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-  // Removed unused stats variable
+import { COMMUNITY_URL } from "@/consts";
+import { ArrowRight, Globe, Users, Calendar, Rocket } from "lucide-react";
+import Link from "next/link";
+
+
+export default function HomePage() {
+  // Dynamic stats data
+  const stats = [
+    {
+      icon: Users,
+      value: 10,
+      suffix: "+",
+      label: "Circles in Progress",
+      bg: "bg-pink-100",
+      color: "text-pink-600",
+    },
+    {
+    value: 20,
+      suffix: "+",
+      label: "Upcoming Circles",
+      bg: "bg-blue-100",
+      color: "text-blue-600",
+    },
+    {
+      icon: Globe,
+      value: 25,
+      suffix: "+",
+      label: "Countries Covered",
+      bg: "bg-green-100",
+      color: "text-green-600",
+    },
+    {
+      icon: Rocket,
       value: 1500,
       suffix: "+",
       label: "Learners Impacted",
