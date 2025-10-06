@@ -65,7 +65,7 @@ export default function Navbar() {
         </Link>
 
         <div className="flex items-center">
-          <nav className="hidden items-center space-x-5 text-lg md:flex">
+          <nav className="hidden items-center space-x-3 md:space-x-4 lg:space-x-5 text-base md:text-lg lg:flex">
             {navLinks.map((link) =>
               link.hasSubmenu ? (
                 <DropdownMenu key={link.href}>
@@ -107,10 +107,10 @@ export default function Navbar() {
             )}
           </nav>
 
-          <div className="hidden md:block ml-5">
+          <div className="hidden lg:block ml-3 md:ml-4 lg:ml-5">
             <Button
               asChild
-              className="bg-white text-pink-600 border border-pink-600 hover:bg-pink-50 hover:text-pink-700 transition-all duration-200 px-6"
+              className="bg-white text-pink-600 border border-pink-600 hover:bg-pink-50 hover:text-pink-700 transition-all duration-200 px-3 md:px-4 lg:px-6"
               variant="outline"
             >
               <Link
@@ -125,7 +125,7 @@ export default function Navbar() {
           </div>
 
           <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
-            <SheetTrigger asChild className="md:hidden hover:cursor-pointer">
+            <SheetTrigger asChild className="lg:hidden hover:cursor-pointer">
               <Menu className="h-5 w-5 text-gray-700" />
             </SheetTrigger>
             <SheetContent side="right" className="w-80 p-0">
