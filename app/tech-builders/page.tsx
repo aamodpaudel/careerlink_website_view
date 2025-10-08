@@ -33,7 +33,7 @@ export const metadata: Metadata = {
 const techBuildersData = {
   badge: {
     icon: "code",
-    text: "For Tech Builders",
+    text: "For Software Developers",
   },
   hero: {
     title: "Build, Develop & Design",

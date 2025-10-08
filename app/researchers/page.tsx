@@ -33,7 +33,7 @@ export const metadata: Metadata = {
 const researchersData = {
   badge: {
     icon: "book-open",
-    text: "For Academic Researchers",
+    text: "For Researchers/Educators",
   },
   hero: {
     title: "Accelerate Your",

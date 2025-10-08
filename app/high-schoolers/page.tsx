@@ -33,7 +33,7 @@ export const metadata: Metadata = {
 const highSchoolData = {
   badge: {
     icon: "graduation-cap",
-    text: "For High School Students",
+    text: "For Students - Schools/Colleges",
   },
   hero: {
     title: "Maximize Your",
