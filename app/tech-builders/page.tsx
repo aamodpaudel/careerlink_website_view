@@ -37,7 +37,7 @@ const techBuildersData = {
   },
   hero: {
     title: "Build, Develop & Design",
-  highlightedText: "10x Faster",
+    highlightedText: "10x Faster",
     subtitle:
       "Supercharge your development workflow with AI tools that accelerate coding, debugging, and product innovation in the modern tech landscape.",
   },
@@ -104,6 +104,7 @@ const techBuildersData = {
         label: " AI-Powered MVP Building for Beginners",
         color: "bg-pink-100 text-pink-600",
         iconsize: "w-5 h-5",
+        link: "https://gps.careerlink.ai/circle/building-full-stack-web-applications-with-windsurf-ide-python-and-reactjs-5051450559",
       },
       {
         icon: () => null,
@@ -111,6 +112,7 @@ const techBuildersData = {
         label: "Leveraging AI Agents to complete complex work",
         color: "bg-pink-200 text-pink-700",
         iconsize: "w-5 h-5",
+        link: "https://gps.careerlink.ai/circle/mastering-python-for-intelligent-automation-acdb65cf45",
       },
       {
         icon: () => null,
@@ -118,6 +120,7 @@ const techBuildersData = {
         label: "Everyday AI Skills for the Modern Workplace",
         color: "bg-pink-300 text-pink-800",
         iconsize: "w-5 h-5",
+        link: "https://gps.careerlink.ai/circle/prompt-engineering-everyday-ai-skills-for-the-modern-workplace-1d3a0f5092",
       },
     ],
   },

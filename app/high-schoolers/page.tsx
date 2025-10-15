@@ -1,13 +1,27 @@
 import PersonaPage from "@/components/screens/personapage";
+import { link } from "fs";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "High School Students - Careerlink | College & Career Planning",
-  description: "Navigate college applications and career planning with AI-powered guidance tailored for high school students. Start your career journey with Careerlink.",
-  keywords: ["Careerlink", "High School", "College Planning", "Career Planning", "AI Guidance", "Students", "AI Community", "AI Hub", "AI Circle", "TSC"],
+  description:
+    "Navigate college applications and career planning with AI-powered guidance tailored for high school students. Start your career journey with Careerlink.",
+  keywords: [
+    "Careerlink",
+    "High School",
+    "College Planning",
+    "Career Planning",
+    "AI Guidance",
+    "Students",
+    "AI Community",
+    "AI Hub",
+    "AI Circle",
+    "TSC",
+  ],
   openGraph: {
     title: "High School Students - Careerlink | College & Career Planning",
-    description: "Navigate college applications and career planning with AI-powered guidance tailored for high school students. Start your career journey with Careerlink.",
+    description:
+      "Navigate college applications and career planning with AI-powered guidance tailored for high school students. Start your career journey with Careerlink.",
     url: "https://careerlink.ai/high-schoolers",
     type: "website",
     images: [
@@ -15,19 +29,22 @@ export const metadata: Metadata = {
         url: "https://starleaders-dev.s3.amazonaws.com/media/group_cover_images/careerlink-banner_r4cW46Q.png",
         width: 1200,
         height: 630,
-        alt: "Careerlink for High School Students"
-      }
-    ]
+        alt: "Careerlink for High School Students",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "High School Students - Careerlink | College & Career Planning",
-    description: "Navigate college applications and career planning with AI-powered guidance tailored for high school students. Start your career journey with Careerlink.",
-    images: ["https://starleaders-dev.s3.amazonaws.com/media/group_cover_images/careerlink-banner_r4cW46Q.png"]
+    description:
+      "Navigate college applications and career planning with AI-powered guidance tailored for high school students. Start your career journey with Careerlink.",
+    images: [
+      "https://starleaders-dev.s3.amazonaws.com/media/group_cover_images/careerlink-banner_r4cW46Q.png",
+    ],
   },
   alternates: {
-    canonical: "https://careerlink.ai/high-schoolers"
-  }
+    canonical: "https://careerlink.ai/high-schoolers",
+  },
 };
 
 const highSchoolData = {
@@ -104,6 +121,7 @@ const highSchoolData = {
         label: "Analyzing handwritten spirals for early diagnosis",
         color: "bg-blue-100 text-blue-600",
         iconsize: "w-5 h-5",
+        link: "https://gps.careerlink.ai/circle/parkinsons-detection-analyzing-handwritten-spirals-for-early-diagnosis-9679c144b6",
       },
       {
         icon: () => null,
@@ -111,6 +129,7 @@ const highSchoolData = {
         label: "How to Enhance AI Models?",
         color: "bg-green-100 text-green-600",
         iconsize: "w-5 h-5",
+        link: "https://gps.careerlink.ai/circle/an-intro-to-ai-fine-tuning-how-to-enhance-ai-models-ca1709c815",
       },
       {
         icon: () => null,
@@ -118,6 +137,7 @@ const highSchoolData = {
         label: "Analyzing satellite images for environmental monitoring",
         color: "bg-purple-100 text-purple-600",
         iconsize: "w-4 h-4",
+        link: "https://gps.careerlink.ai/circle/landslide-detection-analyzing-satellite-images-for-environmental-monitoring-4f9ffd6c58",
       },
     ],
   },

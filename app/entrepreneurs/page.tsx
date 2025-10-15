@@ -1,4 +1,5 @@
 import PersonaPage from "@/components/screens/personapage";
+import { link } from "fs";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -105,6 +106,7 @@ const entrepreneursData = {
         label: "For Startup Founders and Entrepreneurs",
         color: "bg-pink-100 text-pink-600",
         iconsize: "w-5 h-5",
+        link: "https://gps.careerlink.ai/circle/turn-ai-into-business-opportunity-startup-founders-and-entrepreneurs-f268189269",
       },
       {
         icon: () => null,
@@ -112,6 +114,7 @@ const entrepreneursData = {
         label: "Designing, Deploying, Working with AI Agents in Enterprise",
         color: "bg-pink-200 text-pink-700",
         iconsize: "w-5 h-5",
+        link: "https://gps.careerlink.ai/circle/building-ai-ready-teams-designing-deploying-and-working-with-ai-agents-in-the-enterprise-a93cc92e8f",
       },
       {
         icon: () => null,
@@ -119,6 +122,7 @@ const entrepreneursData = {
         label: "AI-Powered MVP Building for Beginners",
         color: "bg-pink-300 text-pink-800",
         iconsize: "w-5 h-5",
+        link: "https://gps.careerlink.ai/circle/building-full-stack-web-applications-with-windsurf-ide-python-and-reactjs-5051450559",
       },
     ],
   },

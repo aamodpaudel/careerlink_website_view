@@ -15,6 +15,7 @@ export interface Stat {
   label: string;
   color: string;
   iconsize: string;
+  link?: string;
 }
 
 export interface PersonaPageData {
@@ -50,7 +51,6 @@ export interface PersonaPageData {
   };
   showCareerChargePromo?: boolean;
 }
-
 
 import { Card, CardContent } from "@/components/ui/card";
 import {
@@ -149,32 +149,54 @@ export default function PersonaPage({ data }: PersonaPageProps) {
                       </div>
 
                       <div className="grid grid-cols-1">
-                        {data.stats.items.map((stat, index) => (
-                          <div
-                            key={index}
-                            className="flex items-center space-x-4 p-2 bg-white/60 rounded-2xl border border-gray-200/30 transition-all duration-300 group hover:bg-white/80"
-                          >
-                            <div
-                              className={`w-8 h-8 flex items-center justify-center rounded-2xl ${
-                                [
-                                  'bg-pink-100 text-pink-600',
-                                  'bg-pink-200 text-pink-700',
-                                  'bg-pink-300 text-pink-800',
-                                ][index % 3]
-                              } group-hover:scale-110 transition-transform duration-300`}
-                            >
-                              {/* If icon is () => null, nothing will render, but the dot will show */}
+                        {data.stats.items.map((stat, index) => {
+                          const StatContent = (
+                            <>
+                              <div
+                                className={`w-8 h-8 flex items-center justify-center rounded-2xl ${
+                                  [
+                                    "bg-pink-100 text-pink-600",
+                                    "bg-pink-200 text-pink-700",
+                                    "bg-pink-300 text-pink-800",
+                                  ][index % 3]
+                                } group-hover:scale-110 transition-transform duration-300`}
+                              >
+                                {/* If icon is () => null, nothing will render, but the dot will show */}
+                              </div>
+                              <div className="flex-1 text-left">
+                                <p className="text-lg font-medium text-gray-900">
+                                  {stat.value}
+                                </p>
+                                <p className="text-sm font-normal text-gray-600">
+                                  {stat.label}
+                                </p>
+                              </div>
+                            </>
+                          );
+
+                          const baseClasses =
+                            "flex items-center space-x-4 p-2 bg-white/60 rounded-2xl border border-gray-200/30 transition-all duration-300 group hover:bg-white/80";
+
+                          if (stat.link) {
+                            return (
+                              <a
+                                key={index}
+                                href={stat.link}
+                                className={`${baseClasses} cursor-pointer hover:shadow-sm`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                              >
+                                {StatContent}
+                              </a>
+                            );
+                          }
+
+                          return (
+                            <div key={index} className={baseClasses}>
+                              {StatContent}
                             </div>
-                            <div className="flex-1 text-left">
-                              <p className="text-lg font-medium text-gray-900">
-                                {stat.value}
-                              </p>
-                              <p className="text-sm font-normal text-gray-600">
-                                {stat.label}
-                              </p>
-                            </div>
-                          </div>
-                        ))}
+                          );
+                        })}
                       </div>
                     </div>
                   </div>
@@ -189,7 +211,7 @@ export default function PersonaPage({ data }: PersonaPageProps) {
       <section className="md:py-16 lg:py-20">
         <div className="container mx-auto px-4 max-w-7xl">
           <div className="grid lg:grid-cols-2 gap-16 items-start">
-            {/* Left Side - Challenges */}  
+            {/* Left Side - Challenges */}
             <div className="space-y-8">
               <div className="relative">
                 <Image

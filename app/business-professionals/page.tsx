@@ -104,6 +104,7 @@ const businessProfessionalsData = {
         label: "Designing, Deploying, Working with AI Agents in Enterprise",
         color: "bg-pink-100 text-pink-600",
         iconsize: "w-5 h-5",
+        link: " https://gps.careerlink.ai/circle/building-ai-ready-teams-designing-deploying-and-working-with-ai-agents-in-the-enterprise-a93cc92e8f",
       },
       {
         icon: () => null,
@@ -111,6 +112,7 @@ const businessProfessionalsData = {
         label: "at Home and Work Using AI",
         color: "bg-pink-200 text-pink-700",
         iconsize: "w-5 h-5",
+        link: "https://gps.careerlink.ai/circle/become-productive-at-home-and-work-using-ai-da933d0f16",
       },
       {
         icon: () => null,
@@ -118,6 +120,7 @@ const businessProfessionalsData = {
         label: "Everyday AI Skills for the Modern Workplace",
         color: "bg-pink-300 text-pink-800",
         iconsize: "w-5 h-5",
+        link: "https://gps.careerlink.ai/circle/prompt-engineering-everyday-ai-skills-for-the-modern-workplace-1d3a0f5092",
       },
     ],
   },
