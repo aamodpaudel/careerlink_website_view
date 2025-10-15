@@ -8,39 +8,23 @@ import Link from "next/link";
 
 export default function HomePage() {
   // Dynamic stats data
-  // const stats = [
-  //   {
-  //     icon: Users,
-  //     value: 10,
-  //     suffix: "+",
-  //     label: "Circles in Progress",
-  //     bg: "bg-pink-100",
-  //     color: "text-pink-600",
-  //   },
-  //   {
-  //   value: 20,
-  //     suffix: "+",
-  //     label: "Upcoming Circles",
-  //     bg: "bg-blue-100",
-  //     color: "text-blue-600",
-  //   },
-  //   {
-  //     icon: Globe,
-  //     value: 25,
-  //     suffix: "+",
-  //     label: "Countries Covered",
-  //     bg: "bg-green-100",
-  //     color: "text-green-600",
-  //   },
-  //   {
-  //     icon: Rocket,
-  //     value: 1500,
-  //     suffix: "+",
-  //     label: "Learners Impacted",
-  //     bg: "bg-purple-100",
-  //     color: "text-purple-600",
-  //   },
-  // ];
+  const stats = [
+    {
+      value: 25,
+      suffix: "+",
+      label: "Countries Covered",
+    },
+    {
+      value: 1500,
+      suffix: "+",
+      label: "Learners Impacted",
+    },
+    {
+      value: 10,
+      suffix: "+",
+      label: "Circle Leaders",
+    },
+  ];
 
   return (
     <section className="pt-16 pb-20 bg-white">
@@ -94,37 +78,21 @@ export default function HomePage() {
               <div className="space-y-6">
                 <div className="flex items-center justify-between">
                   <h3 className="font-semibold text-gray-900 text-lg">
-                    AI Learning with Flexibility
+                    Our Global Impact
                   </h3>
                 </div>
 
                 <div className="space-y-3">
-                  <div className="flex items-center space-x-4 p-4 bg-background/60 rounded-2xl border border-pink-600 transition-all duration-300 group hover:bg-pink-50">
-                    <div className="inline-flex items-center justify-center rounded-2xl bg-white border border-pink-600 text-pink-600 px-3 py-1.5 min-w-[48px] font-semibold transition-colors duration-300">
-                      <span className="text-sm">1</span>
+                  {stats.map((stat, index) => (
+                    <div key={index} className="flex items-center space-x-4 px-4 py-2 bg-background/60 rounded-2xl border border-border/30 transition-all duration-300 group">
+                      <div className="inline-flex items-center justify-center rounded-2xl bg-white border border-pink-600 text-pink-600 px-3 py-1.5 min-w-[64px] font-semibold transition-colors duration-300 group-hover:bg-pink-50">
+                        <span className="text-sm">{stat.value}{stat.suffix}</span>
+                      </div>
+                      <div className="flex-1">
+                        <p className="text-sm font-medium text-muted-foreground">{stat.label}</p>
+                      </div>
                     </div>
-                    <div className="flex-1">
-                      <p className="text-sm font-medium text-muted-foreground">Variety of circles based on complexity level</p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center space-x-4 p-4 bg-background/60 rounded-2xl border border-pink-600 transition-all duration-300 group hover:bg-pink-50">
-                    <div className="inline-flex items-center justify-center rounded-2xl bg-white border border-pink-600 text-pink-600 px-3 py-1.5 min-w-[48px] font-semibold transition-colors duration-300">
-                      <span className="text-sm">2</span>
-                    </div>
-                    <div className="flex-1">
-                      <p className="text-sm font-medium text-muted-foreground">Adjustable starting date according to your schedule</p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center space-x-4 p-4 bg-background/60 rounded-2xl border border-pink-600 transition-all duration-300 group hover:bg-pink-50">
-                    <div className="inline-flex items-center justify-center rounded-2xl bg-white border border-pink-600 text-pink-600 px-3 py-1.5 min-w-[48px] font-semibold transition-colors duration-300">
-                      <span className="text-sm">3</span>
-                    </div>
-                    <div className="flex-1">
-                      <p className="text-sm font-medium text-muted-foreground">Location preferences & learning modality set by you</p>
-                    </div>
-                  </div>
+                  ))}
                 </div>
               </div>
             </div>
