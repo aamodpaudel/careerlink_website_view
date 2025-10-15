@@ -36,7 +36,7 @@ export default function Navbar() {
         { href: "/tech-builders", label: "Software Developers" },
         { href: "/business-professionals", label: "Working Professionals" },
         { href: "/entrepreneurs", label: "Entrepreneurs" },
-        { href: "/organization-leader", label: "Organizational Leader" },
+        { href: "/organizations", label: "Organizational Leader" },
       ],
     },
     { href: "/organizations", label: "For Organizations", hasSubmenu: false },
