@@ -6,6 +6,7 @@ import { CAREERLINK_VIDEO_URL, COMMUNITY_URL, EXPLAINER_VIDEO_URL } from "@/cons
 
 import { motion } from "framer-motion";
 import { useRef } from "react";
+import Image from "next/image";
 import GetStarted from "./getstarted";
 import Link from "next/link";
 // Removed icon imports for Learn.Apply.Grow stats; using numeric text instead
@@ -45,6 +46,27 @@ export default function HeroSectionBanner() {
       color: "bg-pink-600 text-white",
     },
   ];
+
+  const backedByData = [
+    {
+      src: "/images/nvidia-inception.png",
+      alt: "NVIDIA Inception",
+      width: 180,
+      height: 45,
+    },
+    {
+      src: "/images/aws-startups.png",
+      alt: "AWS Startups",
+      width: 180,
+      height: 45,
+    },
+    {
+      src: "/images/perplexity.png",
+      alt: "Perplexity",
+      width: 180,
+      height: 45,
+    },
+  ];
   return (
     <>
       {/* Hero Section */}
@@ -60,7 +82,8 @@ export default function HeroSectionBanner() {
                   <span className=" text-pink-600"> AI</span>
                 </h1>
                 <p className="text-xl text-gray-600 leading-relaxed">
-                 Learn in expert-led circles, apply AI to everyday tasks, & join the next generation of AI-powered professionals today.
+                  Learn in expert-led circles, apply AI to everyday tasks, &
+                  join the next generation of AI-powered professionals today.
                 </p>
               </div>
 
@@ -115,7 +138,6 @@ export default function HeroSectionBanner() {
                           <span className="text-sm">{stat.value}</span>
                         </div>
                         <div className="flex-1">
-                          
                           <p className="text-sm font-medium text-muted-foreground">
                             {stat.label}
                           </p>
@@ -130,10 +152,39 @@ export default function HeroSectionBanner() {
         </div>
       </section>
 
+      {/* Backed by Section */}
+      <section className="w-full py-12">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center">
+            <h3 className="text-4xl sm:text-5xl font-bold tracking-tight mb-6 text-gray-900">
+              <span className="text-pink-600">Backed</span> by
+            </h3>
+            <p className="text-lg text-gray-600 mb-8">
+              Our platform is supported by leading companies in the AI
+              industry.
+            </p>
+            <div className="flex items-center justify-center gap-12 md:gap-16 flex-wrap">
+              {backedByData.map((company, index) => (
+                <div key={index} className="group cursor-pointer">
+                  <div className="bg-white rounded-xl p-4 md:p-6 lg:p-8 shadow-sm border border-gray-100 hover:shadow-md hover:border-gray-200 transition-all duration-300 group-hover:scale-105">
+                    <Image
+                      src={company.src}
+                      alt={company.alt}
+                      width={company.width}
+                      height={company.height}
+                      className="h-20 lg:h-24 w-auto object-contain opacity-80 group-hover:opacity-100 transition-opacity duration-300"
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
       <GetStarted />
 
-    {/* Video Section - two videos side-by-side */}
-  <section className="w-full mt-2 mb-20 md:mb-24">
+      <section className="w-full mt-2 mb-20 md:mb-24">
         <motion.div
           className="w-full relative"
           initial="hidden"
@@ -142,7 +193,10 @@ export default function HeroSectionBanner() {
         >
           <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-stretch gap-6 px-4">
             <div className="flex-1 bg-white/80 rounded-2xl p-4 sm:p-6 shadow-lg">
-              <h3 className="text-2xl font-bold tracking-tighter sm:text-3xl xl:text-4xl/none mb-6 text-center"><span className="text-pink-600">Why </span> <span className="text-black">use Careerlink?</span></h3>
+              <h3 className="text-2xl font-bold tracking-tighter sm:text-3xl xl:text-4xl/none mb-6 text-center">
+                <span className="text-pink-600">Why </span>{" "}
+                <span className="text-black">use Careerlink?</span>
+              </h3>
               <div className="relative w-full aspect-video rounded-xl overflow-hidden mt-8">
                 <video
                   ref={videoRef}
@@ -163,7 +217,10 @@ export default function HeroSectionBanner() {
             </div>
 
             <div className="flex-1 bg-white/80 rounded-2xl p-4 sm:p-6 shadow-lg">
-              <h3 className="text-2xl font-bold tracking-tighter sm:text-3xl xl:text-4xl/none mb-6 text-center"><span className="text-pink-600">How </span> <span className="text-black">to use it?</span></h3>
+              <h3 className="text-2xl font-bold tracking-tighter sm:text-3xl xl:text-4xl/none mb-6 text-center">
+                <span className="text-pink-600">How </span>{" "}
+                <span className="text-black">to use it?</span>
+              </h3>
               <div className="relative w-full aspect-video rounded-xl overflow-hidden mt-8">
                 <video
                   className="w-full h-full object-cover rounded-xl"
