@@ -92,42 +92,8 @@ export default function PersonaSection() {
         </div>
 
           <div className="max-w-6xl mx-auto">
-          <div className="grid gap-4 sm:gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 mb-6 items-stretch">
-            {personas.slice(0, 3).map((persona) => {
-              const IconComponent = persona.icon;
-              return (
-                <div
-                  key={persona.id}
-                  className={`${persona.color} h-full flex flex-col transition-shadow duration-300 rounded-lg border`}
-                >
-                  <div className="text-center p-4 sm:p-6 flex-grow flex flex-col">
-                    <div className="mx-auto mb-4 p-2 sm:p-3 rounded-full bg-white shadow-sm w-fit">
-                      <IconComponent
-                        className={`h-6 w-6 sm:h-8 sm:w-8 ${persona.iconColor}`}
-                      />
-                    </div>
-                    {/* <div
-                      className={`${persona.badgeColor} mb-2 w-fit mx-auto px-3 py-1 rounded-full text-sm font-medium`}
-                    >
-                      Persona {persona.id}
-                    </div> */}
-                    <h3 className="text-lg sm:text-xl font-bold mb-2 leading-tight break-words">{persona.title}</h3>
-                    <p className="text-sm sm:text-base text-gray-600 flex-grow mb-4 leading-relaxed break-words">
-                      {persona.description}
-                    </p>
-                    <Button asChild className="w-full sm:w-auto bg-white text-gray-900 border border-gray-200 hover:bg-gray-50 font-medium">
-                      <Link href={persona.href} className="mx-auto mt-auto">
-                        Explore →
-                      </Link>
-                    </Button>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-
-          <div className="grid gap-4 sm:gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 max-w-6xl mx-auto items-stretch">
-            {personas.slice(3, 6).map((persona) => {
+          <div className="grid gap-4 sm:gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 items-stretch">
+            {personas.map((persona) => {
               const IconComponent = persona.icon;
               return (
                 <div
