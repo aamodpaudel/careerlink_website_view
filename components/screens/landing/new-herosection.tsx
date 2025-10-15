@@ -1,8 +1,11 @@
 "use client";
 
-
 import { Button } from "@/components/ui/button";
-import { CAREERLINK_VIDEO_URL, COMMUNITY_URL, EXPLAINER_VIDEO_URL } from "@/consts";
+import {
+  CAREERLINK_VIDEO_URL,
+  COMMUNITY_URL,
+  EXPLAINER_VIDEO_URL,
+} from "@/consts";
 
 import { motion } from "framer-motion";
 import { useRef } from "react";
@@ -10,8 +13,6 @@ import Image from "next/image";
 import GetStarted from "./getstarted";
 import Link from "next/link";
 // Removed icon imports for Learn.Apply.Grow stats; using numeric text instead
-
-
 
 export default function HeroSectionBanner() {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -36,8 +37,7 @@ export default function HeroSectionBanner() {
     },
     {
       value: "30+",
-      label:
-        "Real-world AI use cases across career stages",
+      label: "Real-world AI use cases across career stages",
       color: "bg-pink-600 text-white",
     },
     {
@@ -153,15 +153,15 @@ export default function HeroSectionBanner() {
       </section>
 
       {/* Backed by Section */}
-      <section className="w-full py-12">
+      <section className="w-full py-5 md:py-12">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
-            <h3 className="text-4xl sm:text-5xl font-bold tracking-tight mb-6 text-gray-900">
+            {/* <h3 className="text-4xl sm:text-5xl font-bold tracking-tight mb-6 text-gray-900">
               <span className="text-pink-600">Backed</span> by
-            </h3>
-            <p className="text-lg text-gray-600 mb-8">
-              Our platform is supported by leading companies in the AI
-              industry.
+            </h3> */}
+            <p className="text-lg md:text-xl  text-gray-600 mb-8">
+              Our platform is supported by leading companies and programs in the
+              AI industry.
             </p>
             <div className="flex items-center justify-center gap-12 md:gap-16 flex-wrap">
               {backedByData.map((company, index) => (
