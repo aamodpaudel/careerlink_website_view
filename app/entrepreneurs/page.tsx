@@ -1,5 +1,4 @@
 import PersonaPage from "@/components/screens/personapage";
-import { link } from "fs";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
