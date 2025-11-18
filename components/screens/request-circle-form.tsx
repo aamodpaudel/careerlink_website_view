@@ -85,7 +85,7 @@ export default function RequestCirclePage() {
   const router = useRouter();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
-  const [joinCommunity, setJoinCommunity] = useState(false);
+  const [joinCommunity, setJoinCommunity] = useState(true);
   const [showSignupDialog, setShowSignupDialog] = useState(false);
   const [isSigningUp, setIsSigningUp] = useState(false);
   const [recaptchaValue, setRecaptchaValue] = useState<string | null>(null);
@@ -329,10 +329,10 @@ export default function RequestCirclePage() {
               <div className="relative z-[9999] w-full max-w-md bg-white rounded-lg shadow-xl p-6 max-h-[85vh] overflow-y-auto">
                 <div className="mb-4">
                   <h2 className="text-xl font-semibold text-gray-900">
-                    Join CareerLink Community
+                    Join Careerlink Community
                   </h2>
                   <p className="text-sm text-gray-600 mt-1">
-                    Create your account to join the CareerLink community at{" "}
+                    Create your account to join the Careerlink community at{" "}
                     {COMMUNITY_URL.split("//")[1]}.
                   </p>
                 </div>
@@ -429,7 +429,8 @@ export default function RequestCirclePage() {
                       <ReCAPTCHA
                         ref={recaptchaRef}
                         sitekey={
-                          process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY || ""
+                          process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY ||
+                          "6Lcu1BwqAAAAAPqM3FQnsXRanER5upjMT7Y2RWrq"
                         }
                         onChange={(value) => setRecaptchaValue(value)}
                         onExpired={() => setRecaptchaValue(null)}
@@ -600,7 +601,6 @@ function RequestForm({
                     className="py-3"
                   >
                     <div className="flex items-center space-x-3">
-                      <span className="text-lg">{option.icon}</span>
                       <span>{option.label}</span>
                     </div>
                   </SelectItem>
@@ -789,7 +789,7 @@ function RequestForm({
                   htmlFor="join-community"
                   className="text-sm font-medium text-gray-900 cursor-pointer"
                 >
-                  I want to join the CareerLink community
+                  I wish to join the CareerLink community
                 </Label>
                 <p className="text-xs text-gray-600 mt-1">
                   Get access to exclusive resources, networking opportunities,
