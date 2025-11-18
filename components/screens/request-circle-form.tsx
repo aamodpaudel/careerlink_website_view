@@ -2,11 +2,19 @@
 
 import { useState } from "react";
 import type React from "react";
-import { Send, ArrowLeft, Home, BrainCircuit, CheckCircle2, Zap } from "lucide-react";
+import {
+  Send,
+  ArrowLeft,
+  Home,
+  BrainCircuit,
+  CheckCircle2,
+  Zap,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { Checkbox } from "@/components/ui/checkbox";
 import {
   Select,
   SelectContent,
@@ -26,18 +34,24 @@ import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { requestCircle } from "@/services/api/postService";
-import { CAREER_ASSESSMENT_URL } from "@/consts";
+import { CAREER_ASSESSMENT_URL, COMMUNITY_URL } from "@/consts";
 import Link from "next/link";
+import ReCAPTCHA from "react-google-recaptcha";
+import { useRef } from "react";
 
 const trainingStartOptions = [
-  { value: "september-2025", label: "September 2025" },
-  { value: "october-2025", label: "October 2025" },
   { value: "november-2025", label: "November 2025" },
   { value: "december-2025", label: "December 2025" },
   { value: "january-2026", label: "January 2026" },
   { value: "february-2026", label: "February 2026" },
   { value: "march-2026", label: "March 2026" },
   { value: "april-2026", label: "April 2026" },
+  { value: "may-2026", label: "May 2026" },
+  { value: "june-2026", label: "June 2026" },
+  { value: "july-2026", label: "July 2026" },
+  { value: "august-2026", label: "August 2026" },
+  { value: "september-2026", label: "September 2026" },
+  { value: "october-2026", label: "October 2026" },
 ];
 
 const aiUsageOptions = [
@@ -71,6 +85,18 @@ export default function RequestCirclePage() {
   const router = useRouter();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [joinCommunity, setJoinCommunity] = useState(false);
+  const [showSignupDialog, setShowSignupDialog] = useState(false);
+  const [isSigningUp, setIsSigningUp] = useState(false);
+  const [recaptchaValue, setRecaptchaValue] = useState<string | null>(null);
+  const recaptchaRef = useRef<ReCAPTCHA>(null);
+  const [signupData, setSignupData] = useState({
+    email: "",
+    first_name: "",
+    last_name: "",
+    password: "",
+    confirmPassword: "",
+  });
   const [formData, setFormData] = useState({
     email: "",
     name: "",
@@ -107,6 +133,17 @@ export default function RequestCirclePage() {
           "Your request has been submitted successfully! We'll review it and get back to you soon."
         );
         setIsSubmitted(true);
+
+        if (joinCommunity) {
+          setSignupData({
+            email: formData.email,
+            first_name: formData.name.split(" ")[0],
+            last_name: formData.name.split(" ").slice(1).join(" "),
+            password: "",
+            confirmPassword: "",
+          });
+          setShowSignupDialog(true);
+        }
       })
       .catch(() => {
         toast.error("Failed to submit your request. Please try again later.");
@@ -126,6 +163,91 @@ export default function RequestCirclePage() {
       trainingPreference: "",
       purpose: "",
     });
+  };
+
+  const handleSignupSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+
+    if (signupData.password !== signupData.confirmPassword) {
+      toast.error("Passwords do not match");
+      return;
+    }
+
+    if (!recaptchaValue) {
+      toast.error("Please complete the reCAPTCHA verification");
+      return;
+    }
+
+    setIsSigningUp(true);
+
+    try {
+      // Step 1: Register user
+      const registerResponse = await fetch(
+        `${COMMUNITY_URL}/api/v1/register/`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            email: signupData.email,
+            password: signupData.password,
+            recaptcha_response: recaptchaValue,
+            first_name: signupData.first_name,
+            last_name: signupData.last_name,
+            username: signupData.email,
+            profile_type: "individual",
+          }),
+        }
+      );
+
+      if (!registerResponse.ok) {
+        const errorData = await registerResponse.json().catch(() => ({}));
+        throw new Error(errorData.message || "Registration failed");
+      }
+
+      // Step 2: Get access token
+      const tokenResponse = await fetch(`${COMMUNITY_URL}/api/v1/token/`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          username: signupData.email,
+          password: signupData.password,
+        }),
+      });
+
+      if (!tokenResponse.ok) {
+        throw new Error("Failed to get access token");
+      }
+
+      const tokenData = await tokenResponse.json();
+      const accessToken = tokenData.data?.access;
+      const refreshToken = tokenData.data?.refresh;
+
+      if (!accessToken) {
+        throw new Error("No access token received");
+      }
+
+      toast.success("Successfully signed up for the community!");
+      setShowSignupDialog(false);
+
+      // Step 3: Redirect to community URL with access token
+      window.location.href = `${COMMUNITY_URL}?accessToken=${accessToken}&refreshToken=${refreshToken}`;
+    } catch (error) {
+      console.error("Signup error:", error);
+      toast.error(
+        error instanceof Error
+          ? error.message
+          : "Failed to sign up. Please try again."
+      );
+      // Reset reCAPTCHA on error
+      recaptchaRef.current?.reset();
+      setRecaptchaValue(null);
+    } finally {
+      setIsSigningUp(false);
+    }
   };
 
   const isFormValid =
@@ -154,22 +276,24 @@ export default function RequestCirclePage() {
             </Button>
 
             {/* Pink rounded bar around header */}
-      <div className="max-w-3xl mx-auto">
-        <div className="bg-pink-50/90 border border-pink-100 rounded-2xl p-4 md:p-6 text-center">
-                  <h1 className="text-3xl md:text-4xl font-bold text-pink-700">
-                    {isSubmitted ? "Thank You!" : "Request for AI Training"}
-                  </h1>
-                  {!isSubmitted && (
-                    <>
-                      <p className="text-lg text-gray-800 max-w-2xl mx-auto leading-relaxed mt-3">
-                        Help us understand your needs better so we can create the
-                        perfect AI training circle for you. Please fill out the form
-                        below with as much detail as possible.
-                      </p>
-                      <p className="text-sm text-gray-500 mt-3">All fields are mandatory.</p>
-                    </>
-                  )}
-                </div>
+            <div className="max-w-3xl mx-auto">
+              <div className="bg-pink-50/90 border border-pink-100 rounded-2xl p-4 md:p-6 text-center">
+                <h1 className="text-3xl md:text-4xl font-bold text-pink-700">
+                  {isSubmitted ? "Thank You!" : "Request for AI Training"}
+                </h1>
+                {!isSubmitted && (
+                  <>
+                    <p className="text-lg text-gray-800 max-w-2xl mx-auto leading-relaxed mt-3">
+                      Help us understand your needs better so we can create the
+                      perfect AI training circle for you. Please fill out the
+                      form below with as much detail as possible.
+                    </p>
+                    <p className="text-sm text-gray-500 mt-3">
+                      All fields are mandatory.
+                    </p>
+                  </>
+                )}
+              </div>
             </div>
           </div>
 
@@ -190,7 +314,165 @@ export default function RequestCirclePage() {
               aiUsageOptions={aiUsageOptions}
               aiHoursOptions={aiHoursOptions}
               trainingPreferenceOptions={trainingPreferenceOptions}
+              joinCommunity={joinCommunity}
+              setJoinCommunity={setJoinCommunity}
             />
+          )}
+
+          {/* Community Signup Modal */}
+          {showSignupDialog && (
+            <div className="fixed inset-0 z-[9998] flex items-center justify-center p-4">
+              {/* Backdrop */}
+              <div className="absolute inset-0 bg-black/80" />
+
+              {/* Modal Content */}
+              <div className="relative z-[9999] w-full max-w-md bg-white rounded-lg shadow-xl p-6 max-h-[85vh] overflow-y-auto">
+                <div className="mb-4">
+                  <h2 className="text-xl font-semibold text-gray-900">
+                    Join CareerLink Community
+                  </h2>
+                  <p className="text-sm text-gray-600 mt-1">
+                    Create your account to join the CareerLink community at{" "}
+                    {COMMUNITY_URL.split("//")[1]}.
+                  </p>
+                </div>
+
+                <form onSubmit={handleSignupSubmit} className="space-y-3">
+                  <div className="space-y-2">
+                    <Label htmlFor="signup-first-name">First Name</Label>
+                    <Input
+                      id="signup-first-name"
+                      type="text"
+                      value={signupData.first_name}
+                      onChange={(e) =>
+                        setSignupData({
+                          ...signupData,
+                          first_name: e.target.value,
+                        })
+                      }
+                      required
+                      className="h-10"
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="signup-last-name">Last Name</Label>
+                    <Input
+                      id="signup-last-name"
+                      type="text"
+                      value={signupData.last_name}
+                      onChange={(e) =>
+                        setSignupData({
+                          ...signupData,
+                          last_name: e.target.value,
+                        })
+                      }
+                      required
+                      className="h-10"
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="signup-email">Email</Label>
+                    <Input
+                      id="signup-email"
+                      type="email"
+                      value={signupData.email}
+                      onChange={(e) =>
+                        setSignupData({ ...signupData, email: e.target.value })
+                      }
+                      required
+                      className="h-10"
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="signup-password">Password</Label>
+                    <Input
+                      id="signup-password"
+                      type="password"
+                      value={signupData.password}
+                      onChange={(e) =>
+                        setSignupData({
+                          ...signupData,
+                          password: e.target.value,
+                        })
+                      }
+                      required
+                      className="h-10"
+                      minLength={8}
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="signup-confirm-password">
+                      Confirm Password
+                    </Label>
+                    <Input
+                      id="signup-confirm-password"
+                      type="password"
+                      value={signupData.confirmPassword}
+                      onChange={(e) =>
+                        setSignupData({
+                          ...signupData,
+                          confirmPassword: e.target.value,
+                        })
+                      }
+                      required
+                      className="h-10"
+                      minLength={8}
+                    />
+                  </div>
+
+                  {/* Google reCAPTCHA */}
+                  <div className="space-y-2">
+                    <Label>Verification</Label>
+                    <div className="flex justify-center scale-[0.85] origin-center -mx-4">
+                      {/* @ts-expect-error - React 19 compatibility issue with react-google-recaptcha types */}
+
+                      <ReCAPTCHA
+                        ref={recaptchaRef}
+                        sitekey={
+                          process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY || ""
+                        }
+                        onChange={(value) => setRecaptchaValue(value)}
+                        onExpired={() => setRecaptchaValue(null)}
+                        onErrored={() => {
+                          setRecaptchaValue(null);
+                          toast.error("reCAPTCHA error. Please try again.");
+                        }}
+                      />
+                    </div>
+                  </div>
+
+                  <div className="flex gap-3 pt-2">
+                    <Button
+                      type="button"
+                      variant="outline"
+                      onClick={() => {
+                        setShowSignupDialog(false);
+                        recaptchaRef.current?.reset();
+                        setRecaptchaValue(null);
+                      }}
+                      className="flex-1"
+                      disabled={isSigningUp}
+                    >
+                      Cancel
+                    </Button>
+                    <Button
+                      type="submit"
+                      className="flex-1 bg-pink-600 hover:bg-pink-700"
+                      disabled={isSigningUp || !recaptchaValue}
+                    >
+                      {isSigningUp ? (
+                        <div className="flex items-center justify-center space-x-2">
+                          <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                          <span>Signing Up...</span>
+                        </div>
+                      ) : (
+                        "Sign Up"
+                      )}
+                    </Button>
+                  </div>
+                </form>
+              </div>
+            </div>
           )}
 
           {/* Footer */}
@@ -232,6 +514,8 @@ type RequestFormProps = {
   aiUsageOptions: { value: string; label: string }[];
   aiHoursOptions: { value: string; label: string }[];
   trainingPreferenceOptions: { value: string; label: string }[];
+  joinCommunity: boolean;
+  setJoinCommunity: (value: boolean) => void;
 };
 
 function RequestForm({
@@ -245,6 +529,8 @@ function RequestForm({
   aiUsageOptions,
   aiHoursOptions,
   trainingPreferenceOptions,
+  joinCommunity,
+  setJoinCommunity,
 }: RequestFormProps) {
   return (
     <Card className="border-0 shadow-xl bg-white/80 backdrop-blur-sm">
@@ -485,6 +771,40 @@ function RequestForm({
                 ))}
               </SelectContent>
             </Select>
+          </div>
+
+          {/* Community Checkbox */}
+          <div className="pt-2">
+            <div className="flex items-start space-x-3 bg-blue-50/50 border border-blue-100 rounded-lg p-4">
+              <Checkbox
+                id="join-community"
+                checked={joinCommunity}
+                onCheckedChange={(checked) =>
+                  setJoinCommunity(checked as boolean)
+                }
+                className="mt-1"
+              />
+              <div className="flex-1">
+                <Label
+                  htmlFor="join-community"
+                  className="text-sm font-medium text-gray-900 cursor-pointer"
+                >
+                  I want to join the CareerLink community
+                </Label>
+                <p className="text-xs text-gray-600 mt-1">
+                  Get access to exclusive resources, networking opportunities,
+                  and career guidance at{" "}
+                  <a
+                    href={COMMUNITY_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-pink-600 hover:text-pink-700 underline"
+                  >
+                    {COMMUNITY_URL.slice(8)}
+                  </a>
+                </p>
+              </div>
+            </div>
           </div>
 
           {/* Submit Button */}
