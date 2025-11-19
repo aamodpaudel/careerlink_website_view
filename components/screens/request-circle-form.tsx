@@ -789,7 +789,7 @@ function RequestForm({
                   htmlFor="join-community"
                   className="text-sm font-medium text-gray-900 cursor-pointer"
                 >
-                  I wish to join the CareerLink community
+                  I wish to join the Careerlink community
                 </Label>
                 <p className="text-xs text-gray-600 mt-1">
                   Get access to exclusive resources, networking opportunities,
