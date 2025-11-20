@@ -789,19 +789,11 @@ function RequestForm({
                   htmlFor="join-community"
                   className="text-sm font-medium text-gray-900 cursor-pointer"
                 >
-                  I wish to join the Careerlink community
+                  Become part of the CarerlinkAI community
                 </Label>
                 <p className="text-xs text-gray-600 mt-1">
-                  Get access to exclusive resources, networking opportunities,
-                  and career guidance at{" "}
-                  <a
-                    href={COMMUNITY_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-pink-600 hover:text-pink-700 underline"
-                  >
-                    {COMMUNITY_URL.slice(8)}
-                  </a>
+                  Learn in expert-led circles and apply AI to everyday tasks
+                  with other AI enthusiasts globally!
                 </p>
               </div>
             </div>
