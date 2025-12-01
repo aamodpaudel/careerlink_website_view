@@ -40,6 +40,7 @@ export default function Navbar() {
       ],
     },
     { href: "/organizations", label: "For Organizations", hasSubmenu: false },
+    { href: "/careers", label: "Careers", hasSubmenu: false },
     { href: "/about", label: "About Us", hasSubmenu: false },
   ];
 
