@@ -63,7 +63,7 @@ export default function HeroSectionBanner() {
       icon: Briefcase,
       title: "AI Internships & Jobs",
       description: "For students & early-stage job seekers",
-      href: "/jobs",
+      href: "/careers",
     },
   ];
 
