@@ -1,9 +1,7 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
 import {
   CAREERLINK_VIDEO_URL,
-  COMMUNITY_URL,
   EXPLAINER_VIDEO_URL,
 } from "@/consts";
 
@@ -12,6 +10,7 @@ import { useRef } from "react";
 import Image from "next/image";
 import GetStarted from "./getstarted";
 import Link from "next/link";
+import { BookOpen, Users, Briefcase } from "lucide-react";
 // Removed icon imports for Learn.Apply.Grow stats; using numeric text instead
 
 export default function HeroSectionBanner() {
@@ -44,6 +43,27 @@ export default function HeroSectionBanner() {
       value: "100+",
       label: "Different AI-driven career circles completed",
       color: "bg-pink-600 text-white",
+    },
+  ];
+
+  const quickActionsData = [
+    {
+      icon: BookOpen,
+      title: "AI Skills Training",
+      description: "For individuals who want to learn essential AI skills",
+      href: "/aitraining",
+    },
+    {
+      icon: Users,
+      title: "Need Interns for R&D Projects",
+      description: "For entrepreneurs & organizations needing AI R&D help",
+      href: "/entrepreneurs",
+    },
+    {
+      icon: Briefcase,
+      title: "AI Internships & Jobs",
+      description: "For students & early-stage job seekers",
+      href: "/careers",
     },
   ];
 
@@ -86,30 +106,6 @@ export default function HeroSectionBanner() {
                   join the next generation of AI-powered professionals today.
                 </p>
               </div>
-
-              <div className="flex flex-col sm:flex-row gap-4">
-                <Button
-                  asChild
-                  size="lg"
-                  className="bg-[#db2777] hover:bg-[#be185d] text-white px-8 py-3 font-medium"
-                >
-                  <Link
-                    href={COMMUNITY_URL + "/circles"}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Enroll in a Circle
-                  </Link>
-                </Button>
-                <Button
-                  asChild
-                  size="lg"
-                  variant="outline"
-                  className="bg-white border border-pink-600 text-pink-600 hover:bg-pink-50 px-8 py-3 font-medium"
-                >
-                  <Link href="/apply-aitraining">Apply for AI Training</Link>
-                </Button>
-              </div>
             </div>
 
             {/* Right side box */}
@@ -148,6 +144,58 @@ export default function HeroSectionBanner() {
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Quick Actions Section */}
+      <section className="py-12 bg-gradient-to-b from-white to-gray-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+              Get <span className="text-pink-600">Started</span> with Careerlink
+            </h2>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+            {quickActionsData.map((action, index) => {
+              const Icon = action.icon;
+              return (
+                <a
+                  key={index}
+                  href={action.href}
+                  className="bg-white rounded-2xl p-8 shadow-lg border border-gray-100 hover:shadow-xl hover:border-pink-200 transition-all duration-300 group flex flex-col cursor-pointer"
+                >
+                  <div className="mb-4">
+                    <div className="w-14 h-14 bg-pink-100 rounded-xl flex items-center justify-center mb-4 group-hover:bg-pink-600 transition-colors duration-300">
+                      <Icon className="w-7 h-7 text-pink-600 group-hover:text-white transition-colors duration-300" />
+                    </div>
+                  </div>
+                  <h3 className="text-2xl font-bold text-gray-900 mb-3">
+                    {action.title}
+                  </h3>
+                  <p className="text-gray-600 mb-6 leading-relaxed flex-grow">
+                    {action.description}
+                  </p>
+                  <span className="text-pink-600 font-semibold text-lg hover:text-pink-700 inline-flex items-center group/link mt-auto">
+                    Learn More
+                    <svg
+                      className="w-5 h-5 ml-2 group-hover/link:translate-x-1 transition-transform"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M9 5l7 7-7 7"
+                      />
+                    </svg>
+                  </span>
+                </a>
+              );
+            })}
           </div>
         </div>
       </section>
