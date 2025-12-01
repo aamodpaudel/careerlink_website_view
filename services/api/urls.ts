@@ -13,6 +13,7 @@ const apiEndpoints = {
   featuredJobs: "api/v1/jobs/featured/",
   newsletter: "api/v1/newsletter/",
   requestCircle: "api/v1/request-circle/",
+  jobRequest: "api/v1/job-requests/",
 };
 
 export type EndpointsType = keyof typeof apiEndpoints;

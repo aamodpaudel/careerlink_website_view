@@ -30,6 +30,7 @@ import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
+import { submitJobRequest } from "@/services/api/postService";
 
 const projectDurationOptions = [
   { value: "1-3-months", label: "1-3 months" },
@@ -171,18 +172,28 @@ export default function SubmitRDProjectForm() {
     setIsSubmitting(true);
 
     try {
-      // TODO: Replace with actual API endpoint
-      const response = await fetch("/api/submit-rd-project", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(formData),
+      await submitJobRequest({
+        organization_name: formData.organizationName,
+        contact_name: formData.contactName,
+        email: formData.email,
+        phone: formData.phone,
+        organization_type: formData.organizationType,
+        website: formData.website,
+        project_title: formData.projectTitle,
+        project_description: formData.projectDescription,
+        project_goals: formData.projectGoals,
+        team_size: formData.teamSize,
+        duration: formData.duration,
+        start_timeline: formData.startTimeline,
+        budget_range: formData.budgetRange,
+        compensation_type: formData.compensationType,
+        mentor_name: formData.mentorName,
+        mentor_role: formData.mentorRole,
+        mentor_email: formData.mentorEmail,
+        required_skills: formData.requiredSkills,
+        preferred_background: formData.preferredBackground,
+        additional_notes: formData.additionalNotes,
       });
-
-      if (!response.ok) {
-        throw new Error("Failed to submit project");
-      }
 
       setIsSubmitted(true);
       toast.success("Project submitted successfully!");
