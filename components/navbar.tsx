@@ -134,7 +134,7 @@ export default function Navbar() {
               <div className="border-b p-4">
                 <Image
                   src="/svg/careerlink.svg"
-                  alt="CareerLink Logo"
+                  alt="Careerlink Logo"
                   width={130}
                   height={32}
                   className="h-8 w-auto"

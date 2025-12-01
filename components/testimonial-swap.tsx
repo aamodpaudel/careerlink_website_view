@@ -128,7 +128,7 @@ export function TestimonialSwap({
 export default function TestimonialSection({
   testimonials,
   title = "What Our Community Says",
-  subtitle = "Hear from professionals who have transformed their careers with CareerLink",
+  subtitle = "Hear from professionals who have transformed their careers with Careerlink",
   autoSwap = true,
   swapInterval = 6000,
 }: {

@@ -4,9 +4,9 @@ import { Briefcase, Users, Rocket } from "lucide-react";
 import { Job } from "@/types/jobs";
 
 export const metadata = {
-  title: "Careers - Join Our Team | CareerLink",
+  title: "Careers - Join Our Team | Careerlink",
   description:
-    "Explore exciting internship opportunities at CareerLink. Join our team of innovators and help shape the future of AI-driven career development.",
+    "Explore exciting internship opportunities at Careerlink. Join our team of innovators and help shape the future of AI-driven career development.",
 };
 
 export default async function CareersPage() {
@@ -28,13 +28,54 @@ export default async function CareersPage() {
         <div className="container mx-auto px-4 md:px-6">
           <div className="max-w-4xl mx-auto text-center">
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-gray-900">
-              Build Your <span className="text-pink-600">Future</span> with Careerlink
+              Build Your <span className="text-pink-600">Future</span> with
+              Careerlink
             </h1>
             <p className="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto">
               Join our mission to empower students and professionals worldwide
               with AI-driven career development tools. We&apos;re looking for
               passionate interns ready to make an impact.
             </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Jobs Listing Section */}
+      <section className="py-12 md:py-16">
+        <div className="container mx-auto px-4 md:px-6">
+          <div className="max-w-7xl mx-auto">
+            <div className="mb-8 text-center">
+              <h2 className="text-3xl md:text-4xl font-bold mb-4 text-gray-900">
+                Open Positions
+              </h2>
+              <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+                Explore our current internship opportunities and find the
+                perfect fit for your skills and interests.
+              </p>
+            </div>
+
+            {error ? (
+              <div className="bg-red-50 border border-red-200 rounded-lg p-6 text-center">
+                <p className="text-red-600 font-medium">{error}</p>
+              </div>
+            ) : jobs.length === 0 ? (
+              <div className="bg-gray-50 border border-gray-200 rounded-lg p-12 text-center">
+                <Briefcase className="h-16 w-16 text-gray-400 mx-auto mb-4" />
+                <h3 className="text-xl font-semibold text-gray-700 mb-2">
+                  No Open Positions
+                </h3>
+                <p className="text-gray-600">
+                  We don&apos;t have any open positions at the moment. Check
+                  back soon!
+                </p>
+              </div>
+            ) : (
+              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {jobs.map((job) => (
+                  <JobCard key={job.id} job={job} />
+                ))}
+              </div>
+            )}
           </div>
         </div>
       </section>
@@ -84,46 +125,6 @@ export default async function CareersPage() {
                 </p>
               </div>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Jobs Listing Section */}
-      <section className="py-12 md:py-16">
-        <div className="container mx-auto px-4 md:px-6">
-          <div className="max-w-7xl mx-auto">
-            <div className="mb-8">
-              <h2 className="text-3xl md:text-4xl font-bold mb-4 text-gray-900">
-                Open Positions
-              </h2>
-              <p className="text-lg text-gray-600">
-                Explore our current internship opportunities and find the
-                perfect fit for your skills and interests.
-              </p>
-            </div>
-
-            {error ? (
-              <div className="bg-red-50 border border-red-200 rounded-lg p-6 text-center">
-                <p className="text-red-600 font-medium">{error}</p>
-              </div>
-            ) : jobs.length === 0 ? (
-              <div className="bg-gray-50 border border-gray-200 rounded-lg p-12 text-center">
-                <Briefcase className="h-16 w-16 text-gray-400 mx-auto mb-4" />
-                <h3 className="text-xl font-semibold text-gray-700 mb-2">
-                  No Open Positions
-                </h3>
-                <p className="text-gray-600">
-                  We don&apos;t have any open positions at the moment. Check
-                  back soon!
-                </p>
-              </div>
-            ) : (
-              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {jobs.map((job) => (
-                  <JobCard key={job.id} job={job} />
-                ))}
-              </div>
-            )}
           </div>
         </div>
       </section>

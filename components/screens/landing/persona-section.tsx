@@ -112,7 +112,7 @@ export default function PersonaSection() {
       <div className="container px-4 md:px-6 mx-auto">
         <div className="text-center mb-12">
           <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl xl:text-5xl/none md:p-2">
-            Find Your <span className="text-pink-600">Path</span> in CareerLink
+            Find Your <span className="text-pink-600">Path</span> in Careerlink
           </h2>
           <p className="text-gray-600 md:text-xl py-2 md:mb-16 max-w-2xl mx-auto text-lg">
             From students to leaders, our AI platform is tailored to your field and career stage.
