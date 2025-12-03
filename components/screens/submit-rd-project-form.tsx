@@ -371,7 +371,7 @@ export default function SubmitRDProjectForm() {
                     name="contactName"
                     value={formData.contactName}
                     onChange={handleInputChange}
-                    placeholder="John Doe"
+                    placeholder="Your full name"
                     className={cn(errors.contactName && "border-red-500")}
                   />
                   {errors.contactName && (

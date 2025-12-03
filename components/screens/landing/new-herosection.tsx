@@ -105,6 +105,26 @@ export default function HeroSectionBanner() {
                   join the next generation of AI-powered professionals today.
                 </p>
               </div>
+
+              {/* Backed by logos */}
+              <div className="mt-10">
+                <p className="text-sm font-medium text-gray-600 mb-5 tracking-wide">
+                  Trusted & Supported by Industry Leaders
+                </p>
+                <div className="flex items-center gap-6 flex-wrap">
+                  {backedByData.map((company, index) => (
+                    <div key={index}>
+                      <Image
+                        src={company.src}
+                        alt={company.alt}
+                        width={company.width * 1.5}
+                        height={company.height * 1.5}
+                        className="h-16 w-auto object-contain opacity-70"
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
             </div>
 
             {/* Right side box */}
@@ -195,36 +215,6 @@ export default function HeroSectionBanner() {
                 </a>
               );
             })}
-          </div>
-        </div>
-      </section>
-
-      {/* Backed by Section */}
-      <section className="w-full py-5 md:py-12">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center">
-            {/* <h3 className="text-4xl sm:text-5xl font-bold tracking-tight mb-6 text-gray-900">
-              <span className="text-pink-600">Backed</span> by
-            </h3> */}
-            <p className="text-lg md:text-xl  text-gray-600 mb-8">
-              Our platform is supported by leading companies and programs in the
-              AI industry.
-            </p>
-            <div className="flex items-center justify-center gap-12 md:gap-16 flex-wrap">
-              {backedByData.map((company, index) => (
-                <div key={index} className="group cursor-pointer">
-                  <div className="bg-white rounded-xl p-4 md:p-6 lg:p-8 shadow-sm border border-gray-100 hover:shadow-md hover:border-gray-200 transition-all duration-300 group-hover:scale-105">
-                    <Image
-                      src={company.src}
-                      alt={company.alt}
-                      width={company.width}
-                      height={company.height}
-                      className="h-20 lg:h-24 w-auto object-contain opacity-80 group-hover:opacity-100 transition-opacity duration-300"
-                    />
-                  </div>
-                </div>
-              ))}
-            </div>
           </div>
         </div>
       </section>
