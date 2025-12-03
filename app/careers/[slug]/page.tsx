@@ -15,13 +15,14 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { COMMUNITY_URL } from "@/consts";
 
 interface JobDetailsPageProps {
-  params: {
+  params: Promise<{
     slug: string;
-  };
+  }>;
 }
 
 export default async function JobDetailsPage({ params }: JobDetailsPageProps) {
-  const job = await fetchJobBySlug(params.slug);
+  const { slug } = await params;
+  const job = await fetchJobBySlug(slug);
 
   if (!job) {
     notFound();

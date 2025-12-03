@@ -9,7 +9,6 @@ import { motion } from "framer-motion";
 import { useRef } from "react";
 import Image from "next/image";
 import GetStarted from "./getstarted";
-import Link from "next/link";
 import { BookOpen, Users, Briefcase } from "lucide-react";
 // Removed icon imports for Learn.Apply.Grow stats; using numeric text instead
 
