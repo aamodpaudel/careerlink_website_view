@@ -1,6 +1,8 @@
 import React from "react";
-import { BarChart2, Lightbulb, User } from "lucide-react";
+import { BarChart2, Lightbulb, User, Mail, ArrowRight } from "lucide-react";
 import CardWithIcon from "@/components/card-with-icon";
+import Link from "next/link";
+import { Card, CardContent } from "@/components/ui/card";
 
 const features = [
   {
@@ -40,6 +42,39 @@ export default function BusinessGPSHelp() {
           <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3 max-w-8xl mx-auto">
             <CardWithIcon items={features} />
           </div>
+        </div>
+
+        {/* Contact Section */}
+        <div className="mt-16 max-w-3xl mx-auto">
+          <div className="text-center mb-8">
+            <h3 className="text-3xl md:text-4xl font-bold tracking-tight">
+              Ready to Transform Your <span className="text-pink-600">Organization?</span>
+            </h3>
+            <p className="mt-4 text-lg text-muted-foreground">
+              Let&apos;s discuss how AI can drive your business forward
+            </p>
+          </div>
+
+          <Card className="shadow-lg border-muted/40">
+            <CardContent className="p-8">
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a
+                  href="mailto:contact@careerlink.ai"
+                  className="inline-flex items-center gap-2 px-6 py-3 bg-muted hover:bg-muted/80 text-foreground font-medium rounded-lg transition-all duration-200 border border-border"
+                >
+                  <Mail className="w-5 h-5" />
+                  contact@careerlink.ai
+                </a>
+                <Link
+                  href="/about#contact"
+                  className="inline-flex items-center gap-2 px-6 py-3 bg-pink-600 hover:bg-pink-700 text-white font-medium rounded-lg transition-all duration-200"
+                >
+                  Contact Us
+                  <ArrowRight className="w-5 h-5" />
+                </Link>
+              </div>
+            </CardContent>
+          </Card>
         </div>
       </div>
     </section>
