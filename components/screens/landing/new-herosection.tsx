@@ -54,7 +54,7 @@ export default function HeroSectionBanner() {
     },
     {
       icon: Users,
-      title: "Need Interns for R&D Projects",
+      title: "Need Talent for AI Project",
       description: "For entrepreneurs & organizations needing AI R&D help",
       href: "/submit-rd-project",
     },
