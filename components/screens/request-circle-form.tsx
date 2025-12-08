@@ -424,8 +424,6 @@ export default function RequestCirclePage() {
                   <div className="space-y-2">
                     <Label>Verification</Label>
                     <div className="flex justify-center scale-[0.85] origin-center -mx-4">
-                      {/* @ts-expect-error - React 19 compatibility issue with react-google-recaptcha types */}
-
                       <ReCAPTCHA
                         ref={recaptchaRef}
                         sitekey={
