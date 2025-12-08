@@ -168,7 +168,7 @@ export default function HeroSectionBanner() {
       </section>
 
       {/* Quick Actions Section */}
-      <section className="py-12 bg-gradient-to-b from-white to-gray-50">
+      <section className="bg-gradient-to-b from-white to-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
@@ -183,23 +183,23 @@ export default function HeroSectionBanner() {
                 <a
                   key={index}
                   href={action.href}
-                  className="bg-white rounded-2xl p-8 shadow-lg border border-gray-100 hover:shadow-xl hover:border-pink-200 transition-all duration-300 group flex flex-col cursor-pointer"
+                  className="bg-white rounded-xl p-6 shadow-lg border border-gray-100 hover:shadow-xl hover:border-pink-200 transition-all duration-300 group flex flex-col cursor-pointer"
                 >
-                  <div className="mb-4">
-                    <div className="w-14 h-14 bg-pink-100 rounded-xl flex items-center justify-center mb-4 group-hover:bg-pink-600 transition-colors duration-300">
-                      <Icon className="w-7 h-7 text-pink-600 group-hover:text-white transition-colors duration-300" />
+                  <div className="mb-3">
+                    <div className="w-12 h-12 bg-pink-100 rounded-lg flex items-center justify-center mb-3 group-hover:bg-pink-600 transition-colors duration-300">
+                      <Icon className="w-6 h-6 text-pink-600 group-hover:text-white transition-colors duration-300" />
                     </div>
                   </div>
-                  <h3 className="text-2xl font-bold text-gray-900 mb-3">
+                  <h3 className="text-xl font-bold text-gray-900 mb-2">
                     {action.title}
                   </h3>
-                  <p className="text-gray-600 mb-6 leading-relaxed flex-grow">
+                  <p className="text-gray-600 text-sm mb-4 leading-relaxed flex-grow">
                     {action.description}
                   </p>
-                  <span className="text-pink-600 font-semibold text-lg hover:text-pink-700 inline-flex items-center group/link mt-auto">
+                  <span className="text-pink-600 font-semibold text-base hover:text-pink-700 inline-flex items-center group/link mt-auto">
                     Learn More
                     <svg
-                      className="w-5 h-5 ml-2 group-hover/link:translate-x-1 transition-transform"
+                      className="w-4 h-4 ml-2 group-hover/link:translate-x-1 transition-transform"
                       fill="none"
                       stroke="currentColor"
                       viewBox="0 0 24 24"
