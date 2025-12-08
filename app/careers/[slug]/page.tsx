@@ -58,9 +58,8 @@ export default async function JobDetailsPage({ params }: JobDetailsPageProps) {
 
   const isApplicationOpen = () => {
     const now = new Date();
-    const openDate = new Date(job.application_open_date);
     const closeDate = new Date(job.application_close_date);
-    return now >= openDate && now <= closeDate;
+    return now <= closeDate;
   };
 
   return (
@@ -207,7 +206,10 @@ export default async function JobDetailsPage({ params }: JobDetailsPageProps) {
                             ✓ Applications are open
                           </p>
                         </div>
-                        <Link href={`${COMMUNITY_URL}/job/${job.slug}`} target="_blank">
+                        <Link
+                          href={`${COMMUNITY_URL}/job/${job.slug}`}
+                          target="_blank"
+                        >
                           <Button className="w-full bg-pink-600 hover:bg-pink-700 text-white">
                             Apply Now
                           </Button>
