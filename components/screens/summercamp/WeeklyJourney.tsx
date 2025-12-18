@@ -1,5 +1,5 @@
 import React from "react";
-import { Code, Brain, Award } from "lucide-react";
+import { Code, Brain, Award, Zap, Trophy } from "lucide-react";
 
 const WeeklyJourney = () => {
   const weeks = [
@@ -158,6 +158,80 @@ const WeeklyJourney = () => {
         "Final portfolio preparation • Update LinkedIn and GitHub profiles",
       icon: Award,
     },
+    {
+      week: "Week 5",
+      title: "Specialization and Advanced Topics",
+      description: "Dive deeper into specialized AI areas and advanced techniques",
+      sessions: [
+        {
+          title: "Session 9: Advanced AI Techniques (2 hours)",
+          topics: [
+            "Neural Networks: Understanding layers, activation functions, and backpropagation",
+            "Convolutional Neural Networks (CNNs) for image processing",
+            "Recurrent Neural Networks (RNNs) and LSTMs for sequential data",
+            "Transfer Learning and Pre-trained Models",
+          ],
+          activities: [
+            "Build and train a simple neural network using TensorFlow/Keras",
+            "Experiment with CNNs on image classification tasks",
+            "Implement an RNN for text generation or prediction",
+          ],
+        },
+        {
+          title: "Session 10: Specialization Deep Dive (2 hours)",
+          topics: [
+            "Natural Language Processing (NLP) fundamentals",
+            "Computer Vision applications and techniques",
+            "Reinforcement Learning basics",
+            "Ethics in specialized AI domains",
+          ],
+          activities: [
+            "Create a sentiment analysis model using NLP",
+            "Develop a computer vision project for object detection",
+            "Build a simple reinforcement learning agent",
+          ],
+        },
+      ],
+      homework: "Implement a specialized AI model • Research advanced techniques",
+      icon: Zap,
+    },
+    {
+      week: "Week 6",
+      title: "Final Project and Showcase",
+      description: "Complete your masterpiece and present to industry experts",
+      sessions: [
+        {
+          title: "Session 11: Project Completion (2 hours)",
+          topics: [
+            "Final project debugging and optimization",
+            "Code review and best practices",
+            "Performance evaluation and metrics",
+            "Deployment considerations",
+          ],
+          activities: [
+            "Debug and optimize your final project",
+            "Conduct code review with peers",
+            "Evaluate project performance and iterate",
+          ],
+        },
+        {
+          title: "Session 12: Showcase and Networking (2 hours)",
+          topics: [
+            "Effective project presentation techniques",
+            "Industry networking and career advice",
+            "Future AI trends and opportunities",
+            "Portfolio building and next steps",
+          ],
+          activities: [
+            "Present your project to mentors and peers",
+            "Network with industry professionals",
+            "Receive feedback and plan future projects",
+          ],
+        },
+      ],
+      homework: "Finalize portfolio • Prepare for future AI opportunities",
+      icon: Trophy,
+    },
   ];
 
   return (
@@ -167,12 +241,12 @@ const WeeklyJourney = () => {
           <h2 className="text-left md:text-center text-4xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none mb-6 max-w-3xl mx-auto">
             Your{" "}
             <span className="text-pink-600 dark:text-pink-400 relative">
-              4-Week{" "}
+              6-Week{" "}
             </span>
             Journey
           </h2>
           <p className="max-w-3xl text-left md:text-center text-muted-foreground text-lg md:text-xl mb-16 mx-auto">
-            Our 4-week intensive program focuses on one project. Not sure about
+            Our 6-week intensive program focuses on one project. Not sure about
             where to begin? Contact us directly or choose any level!
           </p>
         </div>

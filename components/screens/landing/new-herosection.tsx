@@ -6,15 +6,19 @@ import {
 } from "@/consts";
 
 import { motion } from "framer-motion";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
 import GetStarted from "./getstarted";
 import { BookOpen, Users, Briefcase } from "lucide-react";
+import Banner from "@/components/banner";
 // Removed icon imports for Learn.Apply.Grow stats; using numeric text instead
 
 export default function HeroSectionBanner() {
   const videoRef = useRef<HTMLVideoElement>(null);
-
+  const [showBanner, setShowBanner] = useState(true);
+  const handleBannerClick = () => {
+    window.open("https://careerlink.ai/aisummercamp", "_blank");
+  };
   const videoVariants = {
     hidden: { opacity: 0, y: 50 },
     visible: {
@@ -88,8 +92,16 @@ export default function HeroSectionBanner() {
   ];
   return (
     <>
+    {showBanner && (
+        <Banner
+          onClose={() => setShowBanner(false)}
+          onClick={handleBannerClick}
+          title= "AI Summer Camp 2026 for High School Students"
+          subtitle="Hands-on AI Learning for Students: Build apps, master deep learning, and become an AI innovator in just 6 weeks."
+        />
+      )}
       {/* Hero Section */}
-      <section className="pt-16 pb-20 bg-white">
+      <section className="pt-8 md:mt-12 md:pt-16 pb-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             {/* Left side */}

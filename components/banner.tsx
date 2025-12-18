@@ -21,7 +21,7 @@ const Banner: React.FC<BannerProps> = ({
 }) => {
   return (
     <div
-      className="block md:absolute md:top-24 md:left-1/2 md:transform md:-translate-x-1/2 z-50 rounded-2xl bg-gradient-to-r from-purple-600 via-blue-600 to-indigo-700 text-white py-4 px-4 cursor-pointer hover:from-purple-700 hover:via-blue-700 hover:to-indigo-800 transition-all duration-300 w-[95%] max-w-7xl shadow-lg"
+      className="relative block md:absolute md:top-24 md:left-1/2 md:transform md:-translate-x-1/2 z-50 rounded-2xl bg-gradient-to-r from-pink-600 to-purple-600 text-white py-4 px-4 cursor-pointer hover:from-pink-700 hover:to-purple-700 transition-all duration-300 w-[95%] max-w-7xl shadow-lg"
       onClick={onClick}
     >
       <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-3 md:gap-6">
@@ -53,17 +53,18 @@ const Banner: React.FC<BannerProps> = ({
             Learn More
             <ArrowRight className="ml-1 h-4 w-4" />
           </Button>
-          <Button
+         
+          {/* <Button
             variant="ghost"
             size="sm"
-            className="text-white hover:bg-white/20 p-1"
+            className="absolute top-2 right-2 text-white hover:bg-white/20 p-1"
             onClick={(e) => {
               e.stopPropagation();
               onClose();
             }}
           >
             <X className="h-4 w-4" />
-          </Button>
+          </Button> */}
         </div>
       </div>
     </div>

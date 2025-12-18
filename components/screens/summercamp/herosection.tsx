@@ -10,20 +10,20 @@ const SUMMER_CAMP_CIRCLE_URL =
 const heroconfig = {
   title: {
     sections: [
-      { text: "Pioneers Academy for " },
-      { text: "High School", highlight: true },
-      { text: "" },
+      { text: "AI Summer Camp 2026 " },
+      { text: "for the " },
+      { text: "High School Students", highlight: true},
     ],
   },
   description: (
-    <p className="mb-2 text-sm sm:text-base break-words">
-      Hands-on AI Summer Bootcamp for Students in High School. Today&apos;s AI
+    <p className="mb-2 text-sm sm:text-base break-words text-justify">
+      Hands-on AI Summercamp for Students in High School. Today&apos;s AI
       enthusiasts in school are tomorrow&apos;s AI developers, leaders &
       entrepreneurs in industry. Build meaningful AI applications, master
-      deep-learning fundamentals, and become an AI innovator in just 4 weeks.
-      Gain mentorship from AI researchers at{" "}
+      deep-learning fundamentals, and become an innovator in just 6 weeks.
+      Gain mentorship from researchers at{" "}
       <span className="font-semibold text-pink-600 break-words">
-        top US universities & Fortune 500 companies
+        Top Universities & Industry Experts from Microsoft
       </span>
       .
     </p>
@@ -41,7 +41,7 @@ const heroconfig = {
       <span className="text-base md:text-lg font-semibold">Apply Now -</span>
       <s className="text-base md:text-lg">$800</s>
       <span className="text-base md:text-lg">$600</span>
-      <span className="text-sm md:text-base">- 25% off Early Registration</span>
+      <span className="text-sm md:text-base">- 25% off until 31st January</span>
     </div>
   ),
   ctaUrl: SUMMER_CAMP_CIRCLE_URL,
@@ -58,28 +58,28 @@ const Features = [
       <Calendar className="w-6 h-6 md:w-8 md:h-8 text-pink-600 mx-auto mb-2 md:mb-3" />
     ),
     title: "Duration",
-    description: "4 weeks - 8 sessions",
+    description: "6 weeks - 2 hour sessions/week",
   },
   {
     icon: (
       <Users className="w-6 h-6 md:w-8 md:h-8 text-pink-600 mx-auto mb-2 md:mb-3" />
     ),
     title: "Class Size",
-    description: "Limited to 10 Students",
+    description: "Limited to 10 Learners on Each of the Project",
   },
   {
     icon: (
       <Award className="w-6 h-6 md:w-8 md:h-8 text-pink-600 mx-auto mb-2 md:mb-3" />
     ),
     title: "Certificate",
-    description: "Included with Course",
+    description: "Included after Course & Project Completion",
   },
   {
     icon: (
       <DollarSign className="w-6 h-6 md:w-8 md:h-8 text-pink-600 mx-auto mb-2 md:mb-3" />
     ),
     title: "Cost",
-    description: "$600 after 25% off",
+    description: "$600 after 25% discount on Early Registration",
   },
 ];
 const HeroSection = () => {
@@ -103,17 +103,17 @@ const HeroSection = () => {
             <div className="text-center flex items-center justify-center gap-2">
               <Clock className="w-4 h-4 md:w-5 md:h-5 text-pink-600 flex-shrink-0" />
               <span className="text-sm sm:text-base md:text-lg text-pink-600">
-                Courses are already running for{" "}
-                <span className="font-semibold">June</span>
+                Seats are already filling up for the cohort of{" "}
+                <span className="font-semibold">June-July</span>
               </span>
             </div>
             <div className="text-center">
               <span className="text-sm sm:text-base md:text-lg text-pink-600">
-                Upcoming Courses will start for:
+                Two learning cohorts (6 weeks each) available in the month of:{" "}
               </span>
             </div>
             <div className="flex flex-wrap justify-center gap-2 sm:gap-3 md:gap-4 mb-6">
-              {["July", "August", "September"].map((month) => (
+              {["June-July", "July-August"].map((month) => (
                 <div
                   key={month}
                   className="bg-white min-w-24 text-center text-slate-800 px-3 py-1.5 rounded-sm shadow-sm text-sm sm:text-base md:text-lg font-medium whitespace-nowrap"

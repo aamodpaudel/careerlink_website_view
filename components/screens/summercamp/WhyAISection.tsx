@@ -16,12 +16,13 @@ const WhyAISection = () => {
   }];
   return (
     <section className="py-20 px-4 bg-pink-50 rounded-2xl">
-      <div className="max-w-6xl mx-auto">
+      <div className="max-w-5xl mx-auto">
         <div className="text-center mb-16">
-          <h2 className="text-left md:text-center text-4xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none mb-6 max-w-3xl mx-auto">
-            Why AI Skills Are Essential for{" "}
+          <h2 className="text-left md:text-center text-5xl font-bold tracking-tighter sm:text-5xl xl:text-5xl/none mb-5 max-w-3xl mx-auto">
+            Why AI Skills Are Necessary {" "}
             <span className="text-pink-600 dark:text-pink-400 relative">
-              High Schoolers
+              <br></br>
+              for High School Students?
             </span>
           </h2>
           <p className="max-w-3xl text-left md:text-center text-muted-foreground text-lg md:text-xl mb-16 mx-auto">
