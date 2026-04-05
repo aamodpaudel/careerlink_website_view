@@ -92,7 +92,7 @@ export default function HeroSectionBanner() {
   ];
   return (
     <>
-    {showBanner && (
+      {showBanner && (
         <Banner
           onClose={() => setShowBanner(false)}
           onClick={handleBannerClick}
@@ -100,136 +100,7 @@ export default function HeroSectionBanner() {
           subtitle="Hands-on AI Learning for Students: Build apps, master deep learning, and become an AI innovator in just 6 weeks."
         />
       )}
-      {/* Hero Section */}
-      <section className="pt-8 md:mt-12 md:pt-16 pb-20 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
-            {/* Left side */}
-            <div className="space-y-8">
-              <div className="space-y-6">
-                <h1 className="text-5xl lg:text-6xl font-bold text-gray-900 leading-tight text-balance">
-                  Future-proof your{" "}
-                  <span className=" text-pink-600">Career</span> with
-                  <span className=" text-pink-600"> AI</span>
-                </h1>
-                <p className="text-xl text-gray-600 leading-relaxed">
-                  Learn in expert-led circles, apply AI to everyday tasks, &
-                  join the next generation of AI-powered professionals today.
-                </p>
-              </div>
 
-              {/* Backed by logos */}
-              <div className="mt-10">
-                <p className="text-sm font-medium text-gray-600 mb-5 tracking-wide">
-                  Trusted & Supported by Industry Leaders
-                </p>
-                <div className="flex items-center gap-6 flex-wrap">
-                  {backedByData.map((company, index) => (
-                    <div key={index}>
-                      <Image
-                        src={company.src}
-                        alt={company.alt}
-                        width={company.width * 1.5}
-                        height={company.height * 1.5}
-                        className="h-16 w-auto object-contain opacity-70"
-                      />
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            {/* Right side box */}
-            <div className="relative">
-              <div className="relative bg-gray-50 rounded-3xl p-8  border border-gray-20 transition-all duration-500">
-                <div className="absolute inset-0 bg-gradient-to-r from-pink-600/20 via-green-600/20 to-blue-600/20 rounded-3xl blur-xl -z-10" />
-
-                <div className="space-y-6">
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <p className="font-semibold text-foreground text-lg">
-                        Our Impact in Numbers
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="">
-                    {statsData.map((stat, index) => (
-                      <div
-                        key={index}
-                        className="flex items-center space-x-4 p-4 bg-background/60 rounded-2xl border border-border/30 transition-all duration-300 group"
-                      >
-                        <div
-                          className={`inline-flex items-center justify-center rounded-2xl bg-white border border-pink-600 text-pink-600 px-3 py-1.5 min-w-[64px] font-semibold transition-colors duration-300 group-hover:bg-pink-50`}
-                        >
-                          <span className="text-sm">{stat.value}</span>
-                        </div>
-                        <div className="flex-1">
-                          <p className="text-sm font-medium text-muted-foreground">
-                            {stat.label}
-                          </p>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Quick Actions Section */}
-      <section className="bg-gradient-to-b from-white to-gray-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-              Get <span className="text-pink-600">Started</span> with Careerlink
-            </h2>
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-            {quickActionsData.map((action, index) => {
-              const Icon = action.icon;
-              return (
-                <a
-                  key={index}
-                  href={action.href}
-                  className="bg-white rounded-xl p-6 shadow-lg border border-gray-100 hover:shadow-xl hover:border-pink-200 transition-all duration-300 group flex flex-col cursor-pointer"
-                >
-                  <div className="mb-3">
-                    <div className="w-12 h-12 bg-pink-100 rounded-lg flex items-center justify-center mb-3 group-hover:bg-pink-600 transition-colors duration-300">
-                      <Icon className="w-6 h-6 text-pink-600 group-hover:text-white transition-colors duration-300" />
-                    </div>
-                  </div>
-                  <h3 className="text-xl font-bold text-gray-900 mb-2">
-                    {action.title}
-                  </h3>
-                  <p className="text-gray-600 text-sm mb-4 leading-relaxed flex-grow">
-                    {action.description}
-                  </p>
-                  <span className="text-pink-600 font-semibold text-base hover:text-pink-700 inline-flex items-center group/link mt-auto">
-                    Learn More
-                    <svg
-                      className="w-4 h-4 ml-2 group-hover/link:translate-x-1 transition-transform"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M9 5l7 7-7 7"
-                      />
-                    </svg>
-                  </span>
-                </a>
-              );
-            })}
-          </div>
-        </div>
-      </section>
 
       <GetStarted />
 

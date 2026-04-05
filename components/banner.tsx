@@ -1,6 +1,4 @@
-import { Zap, X, ArrowRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
+import { ArrowRight, X } from "lucide-react";
 
 type BannerProps = {
   onClose: () => void;
@@ -21,50 +19,37 @@ const Banner: React.FC<BannerProps> = ({
 }) => {
   return (
     <div
-      className="relative block md:absolute md:top-24 md:left-1/2 md:transform md:-translate-x-1/2 z-50 rounded-2xl bg-gradient-to-r from-pink-600 to-purple-600 text-white py-4 px-4 cursor-pointer hover:from-pink-700 hover:to-purple-700 transition-all duration-300 w-[95%] max-w-7xl shadow-lg"
+      className="relative block md:absolute md:top-24 md:left-1/2 md:-translate-x-1/2 z-50 w-[95%] max-w-5xl cursor-pointer"
       onClick={onClick}
     >
-      <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-3 md:gap-6">
-        <div className="flex flex-col md:flex-row items-start md:items-center space-y-2 md:space-y-0 md:space-x-4 w-full">
-          <div className="flex items-center space-x-2">
-            <Zap className="h-6 w-6 text-yellow-300 animate-pulse" />
-            <Badge className="bg-yellow-400 text-purple-900 hover:bg-yellow-300 font-bold">
-              LIMITED TIME
-            </Badge>
-          </div>
-
-          <div className="hidden md:block">
-            <h3 className="font-bold text-lg">{title}</h3>
-            <p className="text-sm opacity-90">{subtitle}</p>
-          </div>
-
-          <div className="md:hidden">
-            <h3 className="font-bold text-base">{mobileTitle || title}</h3>
-            <p className="text-xs opacity-90">{mobileSubtitle || subtitle}</p>
+      <div className="flex items-center justify-between gap-4 border border-[#db2777]/50 ring-1 ring-[#db2777]/20 shadow-[0_0_12px_0_rgba(219,39,119,0.15)] backdrop-blur-sm rounded-xl px-4 py-3 bg-background/80 hover:ring-[#db2777]/40 hover:shadow-[0_0_18px_0_rgba(219,39,119,0.25)] transition-all duration-200">
+        {/* Left: label + text */}
+        <div className="flex items-start gap-3 min-w-0">
+          <span className="hidden sm:inline-flex flex-shrink-0 mt-0.5 text-[10px] font-semibold tracking-widest uppercase text-[#db2777] border border-[#db2777]/40 rounded px-1.5 py-0.5">
+            New
+          </span>
+          <div className="min-w-0">
+            <p className="font-semibold text-sm text-foreground leading-snug">
+              {title}
+            </p>
+            <p className="text-xs text-muted-foreground mt-0.5 leading-snug">
+              {subtitle}
+            </p>
           </div>
         </div>
 
-        <div className="flex items-center space-x-2 self-end md:self-auto">
-          <Button
-            variant="secondary"
-            size="sm"
-            className="bg-white text-pink-600 hover:bg-gray-100 font-semibold hidden md:inline-flex"
+        {/* Right: CTA + close */}
+        <div className="flex items-center gap-3 flex-shrink-0">
+          <span className="text-sm font-medium text-[#db2777] flex items-center gap-1 hover:underline whitespace-nowrap">
+            Learn more <ArrowRight className="w-3.5 h-3.5" />
+          </span>
+          <button
+            className="text-muted-foreground hover:text-foreground transition-colors"
+            onClick={(e) => { e.stopPropagation(); onClose(); }}
+            aria-label="Dismiss"
           >
-            Learn More
-            <ArrowRight className="ml-1 h-4 w-4" />
-          </Button>
-         
-          {/* <Button
-            variant="ghost"
-            size="sm"
-            className="absolute top-2 right-2 text-white hover:bg-white/20 p-1"
-            onClick={(e) => {
-              e.stopPropagation();
-              onClose();
-            }}
-          >
-            <X className="h-4 w-4" />
-          </Button> */}
+            <X className="w-4 h-4" />
+          </button>
         </div>
       </div>
     </div>

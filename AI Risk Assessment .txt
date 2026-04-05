@@ -1,0 +1,237 @@
+﻿Q1: Confirmation of Your Role
+Here is your profile information. Please confirm these are correct so we can calibrate your report.
+* Role: [High School Student] 
+* Industry: [Education/General]
+* Career Stage: [Entry/Student]
+Q2: Why is AI Career Assessment Important to You? : I worry about AI taking computer jobs and so struggling whether I should apply to CS major
+Q3: If you had a perfect AI assistant, how much of your weekly tasks could AI do for you?
+* 0 - 25%: My work is almost entirely human-dependent (physical, emotional, or high-stakes).
+* 26 - 50%: Some of my routine work is automatable, but the "core" requires my touch.
+* 51 - 75%: A large portion of my daily output is digital and predictable.
+* 76 - 100%: Almost my entire tasks can possibly be handled by AI.
+Q4: How often do you use AI tools to get things done?
+* Rarely (Passenger) - I rarely use them, or I only use them for simple web searches.
+* Daily (Co-Pilot) - I use them daily to help me write, brainstorm, or solve problems faster.
+* Power User (Captain) - I’ve customized my tools or connected them to handle my work automatically.
+Q5: AI technology and tools can hallucinate, and can often provide biased or even misleading information. How easily you can determine any critical mistake made by AI and intervene.
+* I might miss it because I have no idea how AI works
+* I'd catch big ones but based on common sense
+* I'd spot it instantly because I have a good understanding of how AI works under the hood
+Q6: With AI career disruption, where do you want to go next?
+* I want to stay safe. (Future-Proofing)
+* I want to get ahead. (The Leap)
+* I want to change paths. (The Pivot)
+* I want to be a boss by creating something big. (The Build)
+Q7: Tell us your specific dream or biggest worry from AI in your career.
+Report
+Your AI Career Risk Profile - 80
+The Score Interpretation:
+* 0 – 25: The Pilot - You’re in control. You have successfully integrated AI. You are a "Director of Intelligence."
+* 26 – 50: The Navigator -  You’re doing okay, but stay alert. You are safe for now, but need to increase your "Skill Offset" to stay ahead.
+* 51 – 75: The Passenger - You’re drifting toward being replaced. A large portion of your value is being commoditized.
+* 76 – 100: High Risk - You need to make a move immediately. Your current workflow is likely to be fully automated within 12–18 months.
+________________
+How to calculate AI career risk assessment score?
+
+
+The score is calculated using four distinct variables:
+Risk = industry risk - protection/shied
+Opportunity = industry opportunity + energy
+$$Risk Score = (I * 0.50) + (V * 0.50) - (S * 0.20) - (O * 0.20)
+
+
+Opportunity Score ($P$):  (I * 0.50) + (V * 0.50) + (S*20) + (O*20) - do not display this
+
+
+   * High score = High potential for career "Leap" or "Build."
+   * (Note: We use $100-S$ because lower skill points in our survey actually mean higher actual proficiency).
+
+
+Where:
+   * I (Industry Multiplier): The baseline risk of your specific field.
+   * V (Volume of Automation in the role): The percentage of your work an AI can do.
+   * S (Skill Offset): Your proficiency in working with the right AI tools.
+   * O (Oversight/Expertise): Your ability to audit and fact-check AI output.
+1. Industry Multiplier ($I$) — 30% Weight
+This is based on which industry/area is more vulnerable to AI in high level trend. For industry like health
+
+
+Industry Archetype
+	Base I
+	The 2026 Reality
+	Pure Digital Execution (Junior Dev, Data Entry, Translation)
+	90
+	High Displacement. AI can perform the core "output" with 95%+ accuracy.
+	Creative & Content (Copywriting, Design, Marketing)
+	80
+	Commoditization. Execution is now cheap; value has moved to "Taste" and "Strategy."
+	Predictive Finance & Ops (Analysts, Accountants, Logistics)
+	75
+	Automation. AI is better at finding patterns and "The Truth" in data than humans are.
+	Strategic Leadership (Product Managers, Founders, CISOs)
+	50
+	Unshackled. AI removes the "Technical Debt," allowing for pure vision and speed.
+	High-Stakes Human (Healthcare, Skilled Trades, Legal Trial)
+	30
+	Protected. Physical world constraints or legal liability provide a safety buffer.
+	
+
+
+
+Offset based on high exposure or lowest exposure
+If the User's Context (Q2) is...
+	Offset
+	Logic
+	"The Launch" (Student / Entry Level)
+	+15
+	The Entry Barrier. Companies are automating the "Junior" rungs of the ladder.
+	"The Pivot" (Changing Careers)
+	+10
+	The Learning Gap. You are entering a field without "Legacy Intuition," making you more AI-dependent.
+	"The Climb" (Growing in current field)
+	+5
+	The Hollow Middle. Mid-level management is being compressed by AI reporting.
+	"The Build" (Entrepreneur / Founder)
+	-15
+	The Efficiency Tailbrand. High industry risk is actually a "low-cost" benefit for a builder.
+	
+
+
+
+
+
+This an be a a overall section in CareerGPS report
+
+
+Category
+	Risk Score
+	Example Roles
+	Why? (The Logic)
+	The "Efficiency" Leaders
+	20
+	Product Managers, Founders, Org Leaders
+	Unshackled. AI removes technical dependencies (coding/data), allowing them to focus purely on vision.
+	The "Human" High-Stakes
+	40
+	Teachers, Healthcare, Skilled Trades
+	Protected. High empathy or physical requirements that AI cannot currently replicate at scale.
+	The "Process" Pros
+	60
+	Marketing, HR, Ops, Finance
+	Hybrid. AI can do the "busy work," but humans are still needed to steer the strategy.
+	The "Technical" Grunts
+	80
+	Software Devs, Data Analysts
+	Exposed. Large portions of their "output" (code/reports) are now generated instantly by AI.
+	The "Entry-Level" Gate
+	100
+	Students, Interns, Junior Roles
+	Critical. They are fighting to prove value in a world where AI can do "junior work" for free.
+	
+
+
+
+Determined by the "Role" confirmed in Phase 1.
+   * Software Developer / CS Student: 85 pts
+   * Business / Marketing / Ops Professional: 75 pts
+   * High School / General College Student: 70 pts
+   * Academia / Research / Educator: 60 pts
+   * Entrepreneur / Org Leader: 50 pts
+   * Product manager: 
+2. Volume of Automation ($V$) — 40% Weight (this is based on personal job responsibility)
+Determined by Q3 (The Percentage Question).
+   * 81% – 100% Automation: 100 pts
+   * 51% – 80% Automation: 75 pts
+   * 21% – 50% Automation: 40 pts
+   * 0% – 20% Automation: 10 pts
+3. Skill Offset ($S$) — 20% Weight
+Determined by Q4 (The Driver Test). Note: Higher skill reduces risk.
+   * The Passenger (Low Usage): 100 pts (High Risk)
+   * The Co-Pilot (Daily User): 50 pts (Medium Risk)
+   * The Captain (Builder/Automator): 0 pts (Low Risk)
+4. Oversight/Expertise ($O$) — 10% Weight
+Determined by Q5 (The Fact-Check Test).
+   * I might miss it: 100 pts
+   * I’d catch the big ones: 50 pts
+   * I’d catch it instantly: 0 pts
+
+
+________________
+
+
+ Practical Example: The "Vulnerable" vs. "Resilient" Marketer
+User A: Traditional Marketer
+   * Industry ($I$): 75
+   * Volume ($V$): 75 (Does 60% manual copywriting/reporting)
+   * Skill ($S$): 100 (Doesn't use AI tools yet)
+   * Oversight ($O$): 50 (Knows the field, but trusts tools too much)
+   * Calculation: $(75 \times 0.35) + (75 \times 0.40) + (100 \times 0.15) + (50 \times 0.10) = \mathbf{76.25}$
+   * Status: 🔴 Critical Transformation Required
+User B: AI-Native Marketer
+   * Industry ($I$): 75
+   * Volume ($V$): 10 (Uses AI to do 90% of the work, but his actual daily job is now pure strategy/relationships)
+   * Skill ($S$): 0 (Builds his own agents)
+   * Oversight ($O$): 0 (Subject matter expert)
+   * Calculation: $(75 \times 0.35) + (10 \times 0.40) + (0 \times 0.15) + (0 \times 0.10) = \mathbf{30.25}$
+   * Status: 🟢 The Pilot (Low Risk)
+   * 
+
+
+
+
+
+Scenario
+	Risk
+	Opportunity
+	Recommendation
+	Data Entry
+	85+
+	< 40
+	The Pivot: Your role is a "Dead End." Move your skills to a new industry before the floor disappears.
+	Product Manager
+	40
+	80+
+	The Leap: You are "Unshackled." Use AI to take on 3x more responsibility and ask for a major raise.
+	High School Student
+	75
+	90+
+	The Launch: Don't study "How to code"; study "How to Architect Systems using AI."
+	
+
+
+
+
+
+User Profile
+	Base
+	Offset
+	Final I
+	Risk Level
+	CS Student (Launch)
+	90
+	+15
+	105
+	🔴 Critical Transformation
+	Marketing Ops (Climb)
+	75
+	+5
+	80
+	🟠 High Transition Risk
+	UX Designer (Pivot)
+	80
+	+10
+	90
+	🔴 Critical Transformation
+	PM / Founder (Build)
+	50
+	-15
+	35
+	🟢 The Pilot Zone
+	Surgeon (Climb)
+	30
+	+5
+	35
+	🟢 The Pilot Zone
+	When the score is generated, the tool should explain why the Industry Multiplier is what it is:
+   * If Final $I$ > 80: "Your field is in the Saturation Zone. AI is currently capable of your core tasks. To move from 'Risk' to 'Opportunity,' you must shift your focus from doing to directing."
+   * If Final $I$ < 50: "Your field is in the Leverage Zone. You have high 'Human Immunity.' AI isn't coming for your job; it's giving you a 10x speed boost. Use this to focus on high-stakes strategy."

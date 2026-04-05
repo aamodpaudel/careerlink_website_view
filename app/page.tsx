@@ -2,6 +2,7 @@ import CareerChargePromo from "@/components/screens/careerChargePromo";
 import FeaturedGroups from "@/components/screens/featuredGroup";
 import AISolutions from "@/components/screens/landing/ai-solutions";
 import HeroSectionBanner from "@/components/screens/landing/new-herosection";
+import SearchEngineHero from "@/components/screens/landing/search-engine-hero";
 import TestimonialSection from "@/components/testimonial-swap";
 
 const testimonialData = [
@@ -28,6 +29,7 @@ const testimonialData = [
 export default function Home() {
   return (
     <>
+      <SearchEngineHero />
       <HeroSectionBanner />
       <AISolutions />
       <FeaturedGroups domain_type="community" group_type="circle" />
